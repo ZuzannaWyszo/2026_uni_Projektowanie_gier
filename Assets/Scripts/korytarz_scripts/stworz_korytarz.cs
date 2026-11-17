@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.UIElements;
 using static korytarzInstantiate;
 
@@ -17,33 +18,66 @@ public class korytarzInstantiate : MonoBehaviour
     public int liczba_drzwi;
     public Vector3 Poz_start;
     private bool pierwsze;
-    public List<_pokoj> data_pokoje = new List<_pokoj>();
+    public List<typ_pokoj> data_pokoje = new List<typ_pokoj>();
     private List<GameObject> instancje = new List<GameObject>();
 
     System.Random rnd = new System.Random();
 
+
+    private List<typ_pokoj> graf_pokoi = new List<typ_pokoj>();
+
     void Start()
     {
-        data_pokoje.Add(new _pokoj(p1, -1));
-        data_pokoje.Add(new _pokoj(p2, 2));
-        data_pokoje.Add(new _pokoj(p3, 2));
+        data_pokoje.Add(new typ_pokoj(p1, -1));
+        data_pokoje.Add(new typ_pokoj(p2, 2));
+        data_pokoje.Add(new typ_pokoj(p3, 2));
         stworz_korytwarz();
-
-
-
     }
-    public class _pokoj
+
+    public class typ_pokoj
     {
         public GameObject p;
         public int ilosc; //ilosc pokoi, -1 jezeli dowolna ilosc 
         public List<int> lista_p = new List<int>(); //lista pokoi przyzanczonych
-        public _pokoj(GameObject p, int ilosc)
+        public typ_pokoj(GameObject p, int ilosc)
         {
             this.p = p;
             this.ilosc = ilosc;
         }
     }
 
+    public class _pokoj
+    {
+        public GameObject p; 
+        public _pokoj parent;
+        public _pokoj child;
+        public int _key; //<- ID obiejktow jakie mozna otrzymac po rozwiazaniu zagadki 
+        public int _lock;// <- ID objektu ktory odblokowuje do niego drzwi 
+        public Vector3 grid_placement;
+
+        int[,] Matrix; 
+        /*public AdjacencyMatrixGraph(int numVertices) : base(numVertices)
+        {
+
+        }*/
+
+        private void GenerateEmptyMarix(int numVertices)
+        {
+
+        }
+    }
+
+
+    public abstract class Graph_pokoje
+    {
+        protected readonly int NumVertices;
+        public Graph_pokoje(int numVertices)
+        {
+            this.NumVertices = numVertices;
+        }
+        public abstract void AddEdge(int v1, int v2, int czy_zablokowane);
+        public abstract void Display();
+    }
 
     // Update is called once per frame
     void Update()
@@ -55,7 +89,7 @@ public class korytarzInstantiate : MonoBehaviour
     {
         destroy_korytarz();
         int n_pokoi = liczba_drzwi * 2;
-        _pokoj[] kol_pokoi = new _pokoj[n_pokoi]; //lista kolejnosci pokoi
+        typ_pokoj[] kol_pokoi = new typ_pokoj[n_pokoi]; //lista kolejnosci pokoi
         List<int> pom = new List<int>(); //lista indeksow pokoi nieprzydzielonych
 
         if (sprawdz_dane(n_pokoi, data_pokoje))
@@ -65,7 +99,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
     }
 
-    void generuj_korytarz(_pokoj[] kol_pokoi)
+    void generuj_korytarz(typ_pokoj[] kol_pokoi)
     {
         Debug.Log($"Tworzenie korytarza z {k_z_drzwi} drzwiami oraz {k_bez_drzwi} segmentami pomiedzy." +
             $"\n Te wartosci zmienia sie w inspektorze.");
@@ -85,6 +119,7 @@ public class korytarzInstantiate : MonoBehaviour
             int indx_p = 0; //index pokoi
             for (var j = 0; j < liczba_drzwi; j++)
             {
+                
                 //segmenty pomiedzy drzwiami
                 for (var i = 0; i < liczba_pomiedzy; i++)
                 {
@@ -127,6 +162,7 @@ public class korytarzInstantiate : MonoBehaviour
                 GameObject b = Instantiate(k_bez_drzwi, new Vector3(Poz_start.x, Poz_start.y, odleglosc), Quaternion.identity);
                 odleglosc += size_kor.z / 2;
                 instancje.Add(b);
+                
             }
         }
         else
@@ -135,14 +171,14 @@ public class korytarzInstantiate : MonoBehaviour
         }
     }
 
-    void przyznacz_pokoje_all(List<int> pom, List<_pokoj> data_pokoje,int n_pokoi, _pokoj[] kol_pokoi)
+    void przyznacz_pokoje_all(List<int> pom, List<typ_pokoj> data_pokoje,int n_pokoi, typ_pokoj[] kol_pokoi)
     {
         for (int i = 0; i < n_pokoi; i++)
         {
             pom.Add(i);
             kol_pokoi[i] = null;
         }
-        List<_pokoj> p_rand = new List<_pokoj>();
+        List<typ_pokoj> p_rand = new List<typ_pokoj>();
         foreach (var p in data_pokoje)
         {
             if (p.ilosc >= 0)
@@ -166,7 +202,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
     }
 
-    void przyznacz_pokoj(_pokoj _p, List<int> wolne, int n)
+    void przyznacz_pokoj(typ_pokoj _p, List<int> wolne, int n)
     {
         int num;
         int j1 = 0;
@@ -183,7 +219,7 @@ public class korytarzInstantiate : MonoBehaviour
             _p.lista_p.Add(num);
         }
     }
-    void przyznacz_losowo(List<_pokoj> l_pokoje, List<int> wolne, int liczba_p)
+    void przyznacz_losowo(List<typ_pokoj> l_pokoje, List<int> wolne, int liczba_p)
     {
         int i;
         foreach (int w in wolne)
@@ -193,10 +229,10 @@ public class korytarzInstantiate : MonoBehaviour
            
         }
     }
-    bool sprawdz_dane(int n_pokoi, List<_pokoj> data_pokoje)
+    bool sprawdz_dane(int n_pokoi, List<typ_pokoj> data_pokoje)
     {
         int pom = 0; 
-        foreach (_pokoj var in data_pokoje)
+        foreach (typ_pokoj var in data_pokoje)
         {
             if (var.ilosc > 0) { pom += var.ilosc; }
         }
@@ -212,7 +248,7 @@ public class korytarzInstantiate : MonoBehaviour
             Destroy(var);
         }
         instancje.Clear(); 
-        foreach (_pokoj var in data_pokoje)
+        foreach (typ_pokoj var in data_pokoje)
         {
             var.lista_p.Clear();
         }
