@@ -6,6 +6,13 @@ TagManager:
   tags:
   - CinemachineTarget
   - door_btn
+  - door
+  - door_left
+  - door_right
+  - wall_left
+  - wall_right
+  - sprite_left
+  - sprite_right
   layers:
   - Default
   - TransparentFX

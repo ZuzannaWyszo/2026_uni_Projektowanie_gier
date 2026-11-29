@@ -13,7 +13,7 @@ public class button_kor : MonoBehaviour
             if (kor)
             {
 
-                kor.stworz_korytwarz();
+                kor.stworz_korytarz_z_graf();
                 //kor.destroy_korytarz();
             }
             else

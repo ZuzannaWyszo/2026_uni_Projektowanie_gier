@@ -4,6 +4,9 @@ public class instantiate_door : MonoBehaviour
 {
     public Animator doorAnimator;
     public bool isOpen = false;
+    private string unlock_key = string.Empty;
+    private string dropped_key = string.Empty;
+
     void Start()
     {
         doorAnimator = GetComponentInChildren<Animator>(true);
@@ -34,5 +37,19 @@ public class instantiate_door : MonoBehaviour
         else { Debug.Log("door animator not asigned"); }
     }
 
-   
+    void set_keys(string dropped_key,string unlock_key)
+    {
+        this.dropped_key = dropped_key;
+        this.unlock_key = unlock_key;
+    }
+    string get_dropped_key()
+    {
+        return dropped_key;
+    }
+    string get_unlock_key()
+    {
+        return unlock_key;
+    }
+
+
 }

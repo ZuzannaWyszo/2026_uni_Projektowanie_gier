@@ -17,4 +17,11 @@ public class korytarz_segment : MonoBehaviour
         }
     
     }
+    public void keys(string dropped_key, string unlock_key)
+    {
+        
+    }
+
+    
+
 }
