@@ -128,7 +128,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c214b48b4bc14b944988b3bc15991564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleController
-  puzzleCamera: {fileID: 8769819091011540536}
   dystansKlikniecia: 10
 --- !u!114 &7976562668398190815
 MonoBehaviour:
@@ -142,6 +141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a846df13858dbf649b248b4c70cf3535, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipesGenerator
+  isSolved: 0
   width: 4
   height: 4
   tileSize: 0.42
@@ -175,7 +175,7 @@ Transform:
   m_GameObject: {fileID: 2112998894227660044}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.1, z: -11}
+  m_LocalPosition: {x: 0, y: 0, z: -11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

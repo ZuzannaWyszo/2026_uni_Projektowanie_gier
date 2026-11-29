@@ -1,7 +1,9 @@
-﻿using System;
+﻿using StarterAssets;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.LightTransport;
@@ -25,6 +27,7 @@ public class korytarzInstantiate : MonoBehaviour
     public int liczba_drzwi;
     public Vector3 Player_start;
     public Vector3 Poz_start;
+    private Vector3 Poz_start_player;
     private bool pierwsze;
     public List<typ_pokoj> data_pokoje = new List<typ_pokoj>();
     private List<GameObject> instancje = new List<GameObject>();
@@ -39,8 +42,8 @@ public class korytarzInstantiate : MonoBehaviour
     void Start()
     {
         data_pokoje.Add(new typ_pokoj(p1, -1));
-        data_pokoje.Add(new typ_pokoj(p2, 5));
-        data_pokoje.Add(new typ_pokoj(p3, 5));
+        data_pokoje.Add(new typ_pokoj(p2, 2));
+        data_pokoje.Add(new typ_pokoj(p3, 3));
 
         //stworz_korytwarz();
         stworz_korytarz_z_graf();
@@ -78,8 +81,7 @@ public class korytarzInstantiate : MonoBehaviour
         public int id;
         public Vector2 location;
         public int _key=0; //<- ID obiejktow jakie mozna otrzymac po rozwiazaniu zagadki 
-        public int _lock=0;// <- ID objektu ktory odblokowuje do niego drzwi 
-        public Vector3 grid_placement;
+        public int _lock=0;// <- ID objektu ktory odblokowuje do pokoju drzwi (gdy = 0 to nie potrzeba klucza) 
 
         public _pokoj(int id, Vector2 location, GameObject _p)
         {
@@ -171,12 +173,13 @@ public class korytarzInstantiate : MonoBehaviour
 
 
         //instancjonowanie korytarza
-        for (int i = 0; i < grid_s; i++)
+        for (int i = -1; i < grid_s; i++)
         {
             Vector2 pom = new Vector2(i, -1);
             float buffer_x = pom[0] * (width_room[0] + width_korytarz[0]);
             float buffer_z = pom[1] * (width_room[2] + width_korytarz[0]);
             GameObject c = Instantiate(k_bez_drzwi, new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z + (width_room[2] + width_korytarz[0]) / 2), Quaternion.identity);
+            adjust_wall(c, true, true);
 
             float scale = (width_room[2] + width_korytarz[0] - width_korytarz[2]) / width_korytarz_bez_drzwi[2];
             c.gameObject.transform.localScale = new Vector3(1, 1, scale);
@@ -192,6 +195,11 @@ public class korytarzInstantiate : MonoBehaviour
                 {
                     set_room(new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z), pokoje[pom], pokoje.Count);
 
+                    if (pokoje[pom].location== pokoj_pocz)
+                    {
+                        Poz_start_player = new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z);
+                    }
+
                 }
                 //korytarz
                 GameObject b = Instantiate(k_z_drzwi, new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z), Quaternion.identity);
@@ -199,14 +207,34 @@ public class korytarzInstantiate : MonoBehaviour
                 adjust_doors(b, graf_grid, pom);
 
                 c = Instantiate(k_bez_drzwi, new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z + (width_room[2] + width_korytarz[0]) / 2), Quaternion.identity);
+
+                if (j == grid_s - 1)
+                {
+                    adjust_wall(c, true, false);
+                }
+                else adjust_wall(c, false, false); 
+
                 c.gameObject.transform.localScale = new Vector3(1, 1, scale);
+                
+
                 instancje.Add(b);
                 instancje.Add(c);
             }
 
         }
+        ustaw_gracz(Poz_start_player);
 
     }
+
+    private void ustaw_gracz(Vector3 pos)
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            player.transform.position = pos;
+        }
+    }
+
     private void adjust_doors(GameObject b, Dictionary<Vector2, float> graf_grid, Vector2 pom)
     {
         Vector2 pom2 = new Vector2(pom[0] + 1, pom[1]);
@@ -224,12 +252,23 @@ public class korytarzInstantiate : MonoBehaviour
         }
 
     }
+    private void adjust_wall(GameObject kor,bool extra_wall,bool right)
+    {
+        Transform wall = find_child(kor, "extra_wall");
+        if (extra_wall)
+        {
+            if (right){ wall.localPosition = new Vector3(0f, 0f, -2.6f);}
+            else wall.localPosition = new Vector3(0f, 0f, 2.6f);
+        }
+        else Destroy(wall.gameObject);
+    }
 
     private Transform find_child(GameObject b, string tag) {
         Transform[] children = b.GetComponentsInChildren<Transform>();
         foreach (Transform child in children)
         {
-            if (child.CompareTag(tag)) { //Debug.Log("Found: " + child.name); 
+            if (child.CompareTag(tag)) { 
+                //Debug.Log("Found: " + child.name); 
                 return child; }
         }
         return null;
@@ -263,10 +302,6 @@ public class korytarzInstantiate : MonoBehaviour
                 }
             }
         }
-        
-    
-
-
         return adjacency;
     }
 

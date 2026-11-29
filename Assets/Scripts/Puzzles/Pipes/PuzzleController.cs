@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PuzzleController : MonoBehaviour
 {
-    public CinemachineCamera puzzleCamera;
+    private CinemachineCamera puzzleCamera;
 
     public float dystansKlikniecia = 10f;
 
@@ -17,6 +17,7 @@ public class PuzzleController : MonoBehaviour
 
     void Start()
     {
+        puzzleCamera = GetComponentInChildren<CinemachineCamera>();
         player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
@@ -60,11 +61,15 @@ public class PuzzleController : MonoBehaviour
         {
             if (Mouse.current.leftButton.wasPressedThisFrame && Camera.main != null)
             {
-                Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0f));
+                Ray ray = Camera.main.ScreenPointToRay(
+                    new Vector3(Screen.width / 2f, Screen.height / 2f, 0f)
+                );
 
                 if (Physics.Raycast(ray, out RaycastHit hit, dystansKlikniecia))
                 {
-                    if (hit.collider.gameObject == this.gameObject || hit.collider.GetComponentInParent<PipePiece>() != null)
+                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+
+                    if (hit.collider.gameObject == this.gameObject || (pipe != null && pipe.transform.IsChildOf(transform)))
                     {
                         EnterPuzzle();
                     }
@@ -73,25 +78,27 @@ public class PuzzleController : MonoBehaviour
         }
     }
 
-    void EnterPuzzle()
-    {
+     void EnterPuzzle()
+     {
         isInPuzzle = true;
-        puzzleCamera.Priority = 20;
+         puzzleCamera.Priority = 20;
 
-        fpsController.enabled = false;
-        starterInputs.cursorInputForLook = false;
+         fpsController.enabled = false;
+         starterInputs.cursorInputForLook = false;
 
-        if (charController != null)
-        {
-            charController.enabled = false; 
-            player.transform.position = puzzleCamera.transform.position - (puzzleCamera.transform.forward * 2f);
+         if (charController != null)
+         {
+             charController.enabled = false; 
+             player.transform.position = puzzleCamera.transform.position - (puzzleCamera.transform.forward * 2f);
+             player.transform.rotation = puzzleCamera.transform.rotation;
             charController.enabled = true; 
-        }
+         }
 
-        starterInputs.cursorLocked = false;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
+         starterInputs.cursorLocked = false;
+         Cursor.lockState = CursorLockMode.None;
+         Cursor.visible = true;
+     }
+    
 
     void ExitPuzzle()
     {
