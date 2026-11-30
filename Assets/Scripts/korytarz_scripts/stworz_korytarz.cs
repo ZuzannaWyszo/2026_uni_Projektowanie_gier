@@ -46,7 +46,7 @@ public class korytarzInstantiate : MonoBehaviour
     {
         data_pokoje.Add(new typ_pokoj(p1, -1));
         data_pokoje.Add(new typ_pokoj(p2, 2));
-        data_pokoje.Add(new typ_pokoj(p3, 3));
+        data_pokoje.Add(new typ_pokoj(p3, 5));
 
         //stworz_korytwarz();
         stworz_korytarz_z_graf();
@@ -71,7 +71,7 @@ public class korytarzInstantiate : MonoBehaviour
         foreach (typ_pokoj p in data_pokoje) {
             if (p.ilosc != -1) { i += p.ilosc; }
         }
-        Debug.Log("tyle bedzie pokoi: " + i);
+       // Debug.Log("tyle bedzie pokoi: " + i);
         return i;
     }
 
@@ -374,7 +374,7 @@ public class korytarzInstantiate : MonoBehaviour
         ///wybiera najmniejsza liczbe ktorej potega jest wieksza od ilosci pokoi
         int i = 0;
         while (i * i < il_pokoji) { i++; }
-        Debug.Log("grid " + i + "x" + i);
+       // Debug.Log("grid " + i + "x" + i);
         return i;
     }
 
