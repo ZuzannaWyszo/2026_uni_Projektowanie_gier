@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using System.Security.Cryptography;
+using NUnit.Framework;
 
 public class HotbarController : MonoBehaviour
 {
@@ -10,6 +12,10 @@ public class HotbarController : MonoBehaviour
 
     [Header("Equipment")]
     public ItemData[] items = new ItemData[5];
+
+    [Header("Equipment")]
+    public int key;
+    public ItemData key_item;
 
     [Header("Place of holding item")]
     public Transform itemHolder; // Obiekt ItemHolder umieszczony pod kamerą
@@ -25,6 +31,7 @@ public class HotbarController : MonoBehaviour
     {
         UpdateUI();
         SelectSlot(selectedSlot);
+        key = -1;
     }
 
     void Update()
@@ -108,4 +115,28 @@ public class HotbarController : MonoBehaviour
             }
         }
     }
+
+    public void set_key(int key)
+    {
+        this.key = key;
+        addItem(key_item);
+    }
+    public void addItem(ItemData item)
+    {
+        for (int i = 0; i < items.Length; i++) {
+
+            if (items[i] == item && item==key_item) {
+                return;
+            }
+            else if(items[i] == item){ Debug.Log("You have " + item.itemName + " in your inventory already"); return; }
+
+            if (items[i] == null)
+            {
+                items[i] = item;
+                Debug.Log(item.itemName+" dodany");
+            }
+        }
+        UpdateUI();
+    }
+   
 }

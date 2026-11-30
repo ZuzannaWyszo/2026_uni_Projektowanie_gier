@@ -4,6 +4,10 @@ public abstract class BasePuzzle : MonoBehaviour
 {
     [Header("Stan Zagadki")]
     public bool isSolved = false;
+    [Header("Klucz uzyskany po spelnieniu zagadki")]
+    public int key=-1;
+    public HotbarController inventory;
+
 
     //override
     protected virtual void OnPuzzleSolved()
@@ -11,6 +15,8 @@ public abstract class BasePuzzle : MonoBehaviour
         if (isSolved) return;
         isSolved = true;
 
-        Debug.Log("🎉 Zagadka rozwiązana! (Domyślna akcja bazowa)");
+        Debug.Log("🎉 Zagadka rozwiązana! (Domyślna akcja bazowa), otrzymujesz klucz "+key);
     }
+
+    
 }

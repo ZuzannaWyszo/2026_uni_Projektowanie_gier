@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
+using TMPro;
 using Unity.VisualScripting;
+using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.LightTransport;
@@ -11,6 +13,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.LookDev;
 using UnityEngine.UIElements;
 using static korytarzInstantiate;
+using static UnityEditor.PlayerSettings;
 
 public class korytarzInstantiate : MonoBehaviour
 {
@@ -78,10 +81,16 @@ public class korytarzInstantiate : MonoBehaviour
     {
         public GameObject _p;
         public GameObject instancja_p;
+
+
         public int id;
         public Vector2 location;
-        public int _key=0; //<- ID obiejktow jakie mozna otrzymac po rozwiazaniu zagadki 
-        public int _lock=0;// <- ID objektu ktory odblokowuje do pokoju drzwi (gdy = 0 to nie potrzeba klucza) 
+        public int _key = 0; //<- ID obiejktow jakie mozna otrzymac po rozwiazaniu zagadki 
+        public int _lock = 0;// <- ID objektu ktory odblokowuje do pokoju drzwi (gdy = 0 to nie potrzeba klucza) 
+        public Color key_color;
+        public Color lock_color;
+
+
 
         public _pokoj(int id, Vector2 location, GameObject _p)
         {
@@ -89,7 +98,72 @@ public class korytarzInstantiate : MonoBehaviour
             this.location = location;
             this._p = _p;
         }
+        public void set_colors(int ile_pokoi)
+        {
+            key_color = Color.HSVToRGB((float)(_key) / (float)(ile_pokoi), 1f, 1f);
+            lock_color = Color.HSVToRGB((float)(_lock) / (float)(ile_pokoi), 1f, 1f);
+        }
 
+        public void set_sprite_colors()
+        {
+            Transform pom_l = find_child(instancja_p, "sprite_left");
+            Transform pom_r = find_child(instancja_p, "sprite_right");
+            if (pom_l)
+            {
+                TextMeshPro sprite = pom_l.GetComponent<TextMeshPro>();
+                if (sprite)
+                {
+                    sprite.color = key_color;
+                    sprite.text = (String)("key " + _key);
+                }
+                else Debug.Log("sprite doesnt exist on door");
+
+            }
+            if (pom_r)
+            {
+                TextMeshPro sprite = pom_r.GetComponent<TextMeshPro>();
+                if (sprite)
+                {
+                    if (_lock != 0)
+                    {
+                        sprite.color = lock_color;
+                        sprite.text = (String)("unlock " + _lock);
+                    }
+                    else { sprite.text = (String)("START"); }
+                }
+                else Debug.Log("sprite doesnt exist on door");
+
+            }
+        }
+        public void set_door_keys()
+        {
+            door_key(find_child(instancja_p, "door_left"));
+            door_key(find_child(instancja_p, "door_right"));
+        }
+        private void door_key(Transform d)
+        {
+            if (d)
+            {
+                door_data door = d.GetComponent<door_data>();
+                if (door) { door.set_keys(_lock);
+                   // Debug.Log("lock " + _lock + ", key " + _key);
+                }
+                else Debug.Log("door_data doesnt exist on door");
+            }
+        }
+        private Transform find_child(GameObject b, string tag)
+        {
+            Transform[] children = b.GetComponentsInChildren<Transform>();
+            foreach (Transform child in children)
+            {
+                if (child.CompareTag(tag))
+                {
+                    //Debug.Log("Found: " + child.name); 
+                    return child;
+                }
+            }
+            return null;
+        }
 
     }
 
@@ -105,7 +179,12 @@ public class korytarzInstantiate : MonoBehaviour
 
     public void stworz_korytarz_z_graf()
     {
+        //resetowanie 
+        HotbarController inventory = GameObject.FindGameObjectWithTag("inventory").GetComponent<HotbarController>();
+        if (inventory == null) Debug.Log("cannot find inventory");
+        else inventory.key = -1;
         destroy_korytarz();
+
         int ile_pokoi = ilePokoi();
         int grid_s = grid_size(ile_pokoi);
         Dictionary<Vector2, float> graf_wagi = new Dictionary<Vector2, float>();
@@ -128,7 +207,7 @@ public class korytarzInstantiate : MonoBehaviour
             int random_miejsce = rnd.Next(grid_s);
             Vector2 miejsce_wylosowane = new Vector2(i, random_miejsce);
             pokoje[miejsce_wylosowane] = (new _pokoj(i, miejsce_wylosowane, p1));
-            graf_grid[miejsce_wylosowane] = 1;
+            graf_grid[miejsce_wylosowane] = 1; 
             wolne_miejsca_grid.Remove(miejsce_wylosowane);
         }
 
@@ -139,10 +218,11 @@ public class korytarzInstantiate : MonoBehaviour
             graf_grid[miejsce_wylosowane] = 1;
             wolne_miejsca_grid.RemoveAt(random_miejsce); }
 
-        Vector2 pokoj_pocz = pokoje.Keys.ElementAt(rnd.Next(pokoje.Count));
+        Vector2 pokoj_pocz = pokoje.Keys.ElementAt(rnd.Next(pokoje.Count)); // losowanie pokoju poczatkowego 
 
-        Debug.Log("grid:");
-        print_graf(graf_grid, grid_s);
+       // Debug.Log("grid:");print_graf(graf_grid, grid_s);
+
+        //stawianie kluczy do pokoi na postawie scieszki
         Dictionary<Vector2, List<Vector2>> graf_sasiedztw= graf_sasiedztwa(pokoje);
         List<Vector2> path= znajdz_droge(graf_sasiedztw, pokoj_pocz);
 
@@ -156,11 +236,9 @@ public class korytarzInstantiate : MonoBehaviour
                     pokoje[pokoj]._lock = key;
                     key++;
                     pokoje[pokoj]._key = key;
+                    pokoje[pokoj].set_colors(pokoje.Count);
                 }
-                else
-                {
-                    Debug.Log("nie istnieje pokoj " + pokoj);
-                }
+                else Debug.Log("nie istnieje pokoj " + pokoj);
             }
         }
         else { Debug.Log("no path..?"); }
@@ -197,7 +275,11 @@ public class korytarzInstantiate : MonoBehaviour
 
                     if (pokoje[pom].location== pokoj_pocz)
                     {
+
                         Poz_start_player = new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z);
+
+                        ustaw_gracz(Poz_start_player);
+
                     }
 
                 }
@@ -220,10 +302,8 @@ public class korytarzInstantiate : MonoBehaviour
                 instancje.Add(b);
                 instancje.Add(c);
             }
-
         }
-        ustaw_gracz(Poz_start_player);
-
+        
     }
 
     private void ustaw_gracz(Vector3 pos)
@@ -231,8 +311,19 @@ public class korytarzInstantiate : MonoBehaviour
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
+            //aby player sie nie ruszal podczas przeniesienia
+            CharacterController cc = player.GetComponent<CharacterController>();
+            FirstPersonController fps = player.GetComponent<FirstPersonController>();
+            fps.enabled = false;cc.enabled = false;
+
             player.transform.position = pos;
+
+            cc.enabled = true;fps.enabled = true;
+
+
         }
+        else Debug.Log("player not found");
+
     }
 
     private void adjust_doors(GameObject b, Dictionary<Vector2, float> graf_grid, Vector2 pom)
@@ -240,6 +331,8 @@ public class korytarzInstantiate : MonoBehaviour
         Vector2 pom2 = new Vector2(pom[0] + 1, pom[1]);
         Transform wall_r = find_child(b, "wall_right");
         Transform wall_l = find_child(b, "wall_left");
+
+        
 
         if (!graf_grid.ContainsKey(pom) || graf_grid.ContainsKey(pom) && graf_grid[pom] == -1)
         {
@@ -255,6 +348,7 @@ public class korytarzInstantiate : MonoBehaviour
     private void adjust_wall(GameObject kor,bool extra_wall,bool right)
     {
         Transform wall = find_child(kor, "extra_wall");
+        if (wall == null) { Debug.Log("cannot find child"); return; }
         if (extra_wall)
         {
             if (right){ wall.localPosition = new Vector3(0f, 0f, -2.6f);}
@@ -263,7 +357,7 @@ public class korytarzInstantiate : MonoBehaviour
         else Destroy(wall.gameObject);
     }
 
-    private Transform find_child(GameObject b, string tag) {
+    public Transform find_child(GameObject b, string tag) {
         Transform[] children = b.GetComponentsInChildren<Transform>();
         foreach (Transform child in children)
         {
@@ -315,21 +409,13 @@ public class korytarzInstantiate : MonoBehaviour
         return wynik;
     }
 
-    private void dfs(
-        Vector2 current,
-        Dictionary<Vector2, List<Vector2>> adjacency,
-        List<Vector2> wynik,
-        HashSet<Vector2> odwiedzone)
+    private void dfs( Vector2 current,Dictionary<Vector2, List<Vector2>> adjacency,List<Vector2> wynik,HashSet<Vector2> odwiedzone)
     {
-        // Jeśli wierzchołek już był odwiedzony, pomijamy jego zapis
         if (odwiedzone.Contains(current))
             return;
 
-        // Zapisujemy wierzchołek tylko raz
         odwiedzone.Add(current);
         wynik.Add(current);
-
-        // Przechodzimy do sąsiadów
         foreach (Vector2 sasiad in adjacency[current])
         {
             if (!odwiedzone.Contains(sasiad))
@@ -340,51 +426,24 @@ public class korytarzInstantiate : MonoBehaviour
     }
 
 
-    public void set_room(Vector3 pos, _pokoj pokoj, int ile_pokoi)
+    private void set_room(Vector3 pos, _pokoj pokoj, int ile_pokoi)
     {
        GameObject a = Instantiate(pokoj._p, pos, Quaternion.identity);
        pokoj.instancja_p = a;
        instancje.Add(a);
+       BasePuzzle puzzle = find_child(a, "puzzlebox").gameObject.GetComponent<BasePuzzle>();
 
-        //pomocnicze wizualizacje ktory klucz idzie do ktorych drzwi 
-        Transform pom_l =find_child(a, "sprite_left");
-        Transform pom_r = find_child(a, "sprite_right");
+       if (puzzle != null) { puzzle.key = pokoj._key; }
+       else Debug.Log("cant find puzzle script");
 
-        if (pom_l)
-        {
-            SpriteRenderer sprite = pom_l.GetComponent<SpriteRenderer>();
-            if (sprite)
-            {
-                sprite.color = Color.HSVToRGB((float)(pokoj._key) / (float)(ile_pokoi), 1f, 1f);
-            }
-            else
-            {
-                Debug.Log("sprite doesnt exist on door");
-            }
-        }
+       pokoj.set_door_keys();
+       pokoj.set_sprite_colors();
         
-            if (pom_r)
-            {
-                SpriteRenderer sprite = pom_r.GetComponent<SpriteRenderer>();
-                if (sprite)
-                {
-                if (pokoj._lock != 0)
-                    {
-                        sprite.color = Color.HSVToRGB((float)(pokoj._lock) / (float)(ile_pokoi), 1f, 1f);
-                    }
-                else { sprite.color = Color.HSVToRGB(0f, 0f, 0f); }
-                }
-                else
-                {
-                    Debug.Log("sprite doesnt exist on door");
-                }
-            }
-        
-        
-        
+
+ 
     }
 
-    public void print_graf(Dictionary<Vector2,float> pom,int n)
+    private void print_graf(Dictionary<Vector2,float> pom,int n)
     {
         string s = "\n";
         for (int i = 0; i < n; i++)
@@ -400,7 +459,7 @@ public class korytarzInstantiate : MonoBehaviour
         Debug.Log(s);
     }
 
-    public Vector3 get_width(GameObject pom)
+    private Vector3 get_width(GameObject pom)
     {
         //pobieranie wielkosci segemntow na podstawie box collider wewnatrz prefabu
         //instantianizacja i destrukcja po pobiorze wielkosci elementu
@@ -413,6 +472,7 @@ public class korytarzInstantiate : MonoBehaviour
 
     public void destroy_korytarz()
     {
+
         foreach (GameObject var in instancje)
         {
             Destroy(var);
@@ -424,5 +484,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         
     }
+
+   
 
 }

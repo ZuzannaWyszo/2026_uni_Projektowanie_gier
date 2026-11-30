@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class instantiate_door : MonoBehaviour
+public class door_data : MonoBehaviour
 {
-    public Animator doorAnimator;
-    public bool isOpen = false;
-    private string unlock_key = string.Empty;
-    private string dropped_key = string.Empty;
+    private Animator doorAnimator;
+    private bool isOpen = false;
+    public bool isUnlocked = false;
+    private int unlock_with_key; //gdy 0 to pokoj poczatkowy
 
     void Start()
     {
@@ -37,19 +37,24 @@ public class instantiate_door : MonoBehaviour
         else { Debug.Log("door animator not asigned"); }
     }
 
-    void set_keys(string dropped_key,string unlock_key)
+    public bool check_if_player_has_key(int player_key)
     {
-        this.dropped_key = dropped_key;
-        this.unlock_key = unlock_key;
+        if (player_key>= unlock_with_key)
+        {
+            return true;
+        }
+        return false;
     }
-    string get_dropped_key()
+    public void set_keys(int unlock_key)
     {
-        return dropped_key;
+        this.unlock_with_key = unlock_key;
     }
-    string get_unlock_key()
+    
+    public int get_unlock_key()
     {
-        return unlock_key;
+        return unlock_with_key;
     }
+
 
 
 }

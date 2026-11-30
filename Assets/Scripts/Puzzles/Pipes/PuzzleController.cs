@@ -10,6 +10,7 @@ public class PuzzleController : MonoBehaviour
     public float dystansKlikniecia = 10f;
 
     private GameObject player;
+    private HotbarController inventory;
     private StarterAssetsInputs starterInputs;
     private FirstPersonController fpsController;
     private CharacterController charController;
@@ -19,12 +20,15 @@ public class PuzzleController : MonoBehaviour
     {
         puzzleCamera = GetComponentInChildren<CinemachineCamera>();
         player = GameObject.FindGameObjectWithTag("Player");
+
         if (player != null)
         {
             starterInputs = player.GetComponent<StarterAssetsInputs>();
             fpsController = player.GetComponent<FirstPersonController>();
             charController = player.GetComponent<CharacterController>();
         }
+        inventory = GameObject.FindGameObjectWithTag("inventory").GetComponent<HotbarController>();
+        if (inventory == null) Debug.Log("cannot find inventory");
     }
 
     void Update()
@@ -52,6 +56,10 @@ public class PuzzleController : MonoBehaviour
                         if (generator != null)
                         {
                             generator.CheckWinCondition();
+                            if (generator.isSolved)
+                            {
+                                add_key(generator.key);
+                            }
                         }
                     }
                 }
@@ -112,4 +120,20 @@ public class PuzzleController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+
+    private void add_key(int key)
+    {
+        if (inventory != null)
+        {
+            if (inventory.key < key && key != -1)
+            {
+                inventory.key = key;
+            }
+            else if (key != -1)
+            {
+                Debug.Log("klucz nie zostal ustawiony");
+            }
+        }
+    }
 }
+

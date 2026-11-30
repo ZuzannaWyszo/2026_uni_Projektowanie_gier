@@ -1,4 +1,5 @@
 
+using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -8,56 +9,91 @@ using UnityEngine.InputSystem.UI;
 
 public class RaycastController : MonoBehaviour
 {
-    private Animator animacja_drzwi;
+    private HotbarController inventory;
+
     private InputSystemUIInputModule uiModule;
     private EventSystem eventSystem;
     public CinemachineCamera AdminCamera;
-    bool is_open = false;
+    private korytarzInstantiate korytarz_script;
 
     private bool AdminView = false;
     void Start()
     {
+        inventory = GameObject.FindGameObjectWithTag("inventory").GetComponent<HotbarController>();
+        if (inventory == null) Debug.Log("cannot find inventory");
+
         uiModule = FindObjectOfType<InputSystemUIInputModule>();
         eventSystem= FindObjectOfType<EventSystem>();
-        is_open = false;
+        korytarz_script = GetComponent<korytarzInstantiate>();
+        if (!korytarz_script) { Debug.Log("korytarzInstantiate not loaded"); }
     }
 
     void LateUpdate()
     {
-        if (uiModule == null || Mouse.current == null)
-            return;
-
-        if (Mouse.current.leftButton.wasPressedThisFrame && Camera.main != null)
+        if (AdminView == true)
         {
-            if (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)
+            if (Keyboard.current.zKey.wasPressedThisFrame)
             {
-                Debug.Log("Admin view!");
-                if (AdminCamera) {
-                    AdminCamera.Priority = 20;
-                    AdminView = true;
-                }
-               
+                AdminView = false;
+                AdminCamera.Priority = 5;
+                //if (adminUi) { adminUi.change_admin_text(true); }
             }
-            else
+            if (uiModule == null || Mouse.current == null) return;
+            if (Keyboard.current.xKey.wasPressedThisFrame)
             {
-
-                Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0f));
-
-                if (Physics.Raycast(ray, out RaycastHit hit))
+                korytarz_script.stworz_korytarz_z_graf();
+            }
+        }
+        else
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame && Camera.main != null)
+            {
+                if (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)
                 {
-                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
-
-                    if (hit.collider.gameObject.CompareTag("door_btn")|| hit.collider.gameObject.CompareTag("door"))
+                    Debug.Log("Admin view!");
+                    if (AdminCamera)
                     {
-                        Debug.Log("hit door");
-                        instantiate_door button = hit.collider.gameObject.GetComponentInParent<instantiate_door>();
-                        if (button != null)
+                        AdminCamera.Priority = 20;
+                        AdminView = true;
+                        //if (adminUi) { adminUi.change_admin_text(false); }
+                        
+                    }
+
+                }
+                else
+                {
+
+                    Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0f));
+
+                    if (Physics.Raycast(ray, out RaycastHit hit))
+                    {
+                        PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+
+                        if (hit.collider.gameObject.CompareTag("door_btn") || hit.collider.gameObject.CompareTag("door"))
                         {
-                            button.ToggleDoor();
-                        }
-                        else
-                        {
-                            Debug.Log("button not found");
+                            Debug.Log("hit door");
+                            door_data door = hit.collider.gameObject.GetComponentInParent<door_data>();
+                            
+                            if (door != null)
+                            {
+                                if (!door.isUnlocked)
+                                {
+                                    if (door.check_if_player_has_key(inventory.key))
+                                    {
+                                        door.isUnlocked = true;
+                                        door.ToggleDoor();
+                                        Debug.Log("masz klucz " + inventory.key + ", otworzyles drzwi o zamku " + door.get_unlock_key());
+                                    }
+                                    else Debug.Log("masz klucz "+inventory.key+", potrzebujesz klucza rownego lub wiekszego niz "+door.get_unlock_key());
+                                }
+                                else { door.ToggleDoor(); }
+                                
+                               
+                            }
+                            else
+                            {
+                                Debug.Log("button not found");
+                            }
                         }
                     }
                 }
