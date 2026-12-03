@@ -49,12 +49,12 @@ public class korytarzInstantiate : MonoBehaviour
 
         //stworz_korytwarz();
         stworz_korytarz_z_graf();
-
         //to losouje polozenia dla przeciwnika 
         Vector3 pozycja_przeciwnika = ustaw_miejsce_przeciwnika(true);
 
         //to mozesz zakomentowac jesli go sama ustawiasz: 
         ustaw_przeciwnik(pozycja_przeciwnika);
+
 
     }
 
@@ -188,7 +188,7 @@ public class korytarzInstantiate : MonoBehaviour
         Dictionary<Vector2, float> graf_wagi = new Dictionary<Vector2, float>();
         Dictionary<Vector2, float> graf_grid = new Dictionary<Vector2, float>();
         Dictionary<Vector2, _pokoj> pokoje = new Dictionary<Vector2, _pokoj>(); //przechowywa pokoje
-        List<Vector3> lista_pozycji_korytarza = new List<Vector3>();
+        //List<Vector3> lista_pozycji_korytarza = new List<Vector3>();
 
         ///przyznaczanie randomowo pokoi na siatce grid_s x grid_s
         List<Vector2> wolne_miejsca_grid = new List<Vector2>();
@@ -307,8 +307,9 @@ public class korytarzInstantiate : MonoBehaviour
                 instancje.Add(c);
             }
         }
-        
-        
+       
+
+
     }
 
     private void ustaw_gracz(Vector3 pos)
@@ -340,6 +341,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         if (!czy_losowe) return lista_pozycji_korytarza[0];
         int pos=rnd.Next(lista_pozycji_korytarza.Count);
+        Debug.Log("wyolosowana pozycja " + pos);
         return lista_pozycji_korytarza[pos];
     }
     public void ustaw_przeciwnik(Vector3 pos)
@@ -351,7 +353,7 @@ public class korytarzInstantiate : MonoBehaviour
             przeciwnik.transform.position = pos;
             GameObject b = Instantiate(przeciwnik, pos, Quaternion.identity);
             instancje.Add(b); //<- dodanie do listy wtedy gdy ma sie usuwać i na nowo instancjowac przy kazdym nowym korytarzu
-
+            Debug.Log("stawianie przeciwnika na " + pos);
 
         }
         else Debug.Log("przeciwnik not found");
@@ -510,7 +512,7 @@ public class korytarzInstantiate : MonoBehaviour
             Destroy(var);
         }
         instancje.Clear();
-        lista_pozycji_korytarza.Clear();
+        //lista_pozycji_korytarza.Clear();
 
 
 
