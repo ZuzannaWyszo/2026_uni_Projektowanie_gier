@@ -1571,13 +1571,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::main
   k_bez_drzwi: {fileID: 1171072309350103000, guid: 158718e8d381e6e408471d9b4812045e, type: 3}
   k_z_drzwi: {fileID: 2948033646459394453, guid: 309082fdf3838b24097b82e7f1e06338, type: 3}
-  pokoj: {fileID: 1171072309350103000, guid: 1290956aa18a74440945820d0d399926, type: 3}
-  z_drzwi: {fileID: 0}
+  przeciwnik: {fileID: 924657546019498980, guid: d9983fbb259d48f4cac3c735a5d2cef7, type: 3}
   p1: {fileID: 1171072309350103000, guid: fe26203636b98344598ffdcf2fa5a65b, type: 3}
-  p2: {fileID: 1171072309350103000, guid: 625a2a4fa636e0a418f65c8aa907d9c6, type: 3}
-  p3: {fileID: 1171072309350103000, guid: f4efe164892a05a45a3abd97e1042d1d, type: 3}
   liczba_pomiedzy: 2
-  liczba_drzwi: 3
+  liczba_drzwi: 2
   Player_start: {x: 0, y: 0, z: 0}
   Poz_start: {x: 0, y: 0, z: 0}
 --- !u!114 &1351024416
