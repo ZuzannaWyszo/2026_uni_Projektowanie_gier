@@ -28,11 +28,11 @@ public class korytarzInstantiate : MonoBehaviour
     public int liczba_drzwi;
     public Vector3 Player_start;
     public Vector3 Poz_start;
-    private Vector3 Poz_start_player;
+    public Vector3 Poz_start_player;
     private bool pierwsze;
     public List<typ_pokoj> data_pokoje = new List<typ_pokoj>();
     private List<GameObject> instancje = new List<GameObject>();
-    private List<Vector3> lista_pozycji_korytarza= new List<Vector3>();
+    public List<Vector3> lista_pozycji_korytarza= new List<Vector3>();
 
     private float szerokosc_korytarza = 5.38f;
 
@@ -307,7 +307,7 @@ public class korytarzInstantiate : MonoBehaviour
         Vector3 pozycja_przeciwnika = ustaw_miejsce_przeciwnika(true);
 
         //to mozesz zakomentowac jesli go sama ustawiasz: 
-        ustaw_przeciwnik(pozycja_przeciwnika);
+        //ustaw_przeciwnik(pozycja_przeciwnika);
 
 
     }
@@ -512,7 +512,7 @@ public class korytarzInstantiate : MonoBehaviour
             Destroy(var);
         }
         instancje.Clear();
-        //lista_pozycji_korytarza.Clear();
+        lista_pozycji_korytarza.Clear();
 
 
 
