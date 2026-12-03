@@ -32,7 +32,7 @@ public class korytarzInstantiate : MonoBehaviour
     private bool pierwsze;
     public List<typ_pokoj> data_pokoje = new List<typ_pokoj>();
     private List<GameObject> instancje = new List<GameObject>();
-    private List<Vector3> lista_pozycji_korytarza;
+    private List<Vector3> lista_pozycji_korytarza= new List<Vector3>();
 
     private float szerokosc_korytarza = 5.38f;
 
