@@ -19,12 +19,10 @@ public class korytarzInstantiate : MonoBehaviour
 {
     public GameObject k_bez_drzwi;
     public GameObject k_z_drzwi;
-    public GameObject pokoj;
-    public GameObject z_drzwi;
+
+    public GameObject przeciwnik;
 
     public GameObject p1;
-    public GameObject p2;
-    public GameObject p3;
 
     public int liczba_pomiedzy;
     public int liczba_drzwi;
@@ -34,6 +32,7 @@ public class korytarzInstantiate : MonoBehaviour
     private bool pierwsze;
     public List<typ_pokoj> data_pokoje = new List<typ_pokoj>();
     private List<GameObject> instancje = new List<GameObject>();
+    private List<Vector3> lista_pozycji_korytarza;
 
     private float szerokosc_korytarza = 5.38f;
 
@@ -44,12 +43,18 @@ public class korytarzInstantiate : MonoBehaviour
 
     void Start()
     {
-        data_pokoje.Add(new typ_pokoj(p1, -1));
-        data_pokoje.Add(new typ_pokoj(p2, 2));
-        data_pokoje.Add(new typ_pokoj(p3, 5));
+        data_pokoje.Add(new typ_pokoj(p1, 7));
+        //data_pokoje.Add(new typ_pokoj(p2, 2));
+        //data_pokoje.Add(new typ_pokoj(p3, 5));
 
         //stworz_korytwarz();
         stworz_korytarz_z_graf();
+
+        //to losouje polozenia dla przeciwnika 
+        Vector3 pozycja_przeciwnika = ustaw_miejsce_przeciwnika(true);
+
+        //to mozesz zakomentowac jesli go sama ustawiasz: 
+        ustaw_przeciwnik(pozycja_przeciwnika);
 
     }
 
@@ -57,7 +62,6 @@ public class korytarzInstantiate : MonoBehaviour
     {
         public GameObject p;
         public int ilosc; //ilosc pokoi, -1 jezeli dowolna ilosc 
-        public List<int> lista_p = new List<int>(); //lista pokoi przyzanczonych
         public typ_pokoj(GameObject p, int ilosc)
         {
             this.p = p;
@@ -169,12 +173,6 @@ public class korytarzInstantiate : MonoBehaviour
 
 
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
 
 
     public void stworz_korytarz_z_graf()
@@ -190,6 +188,7 @@ public class korytarzInstantiate : MonoBehaviour
         Dictionary<Vector2, float> graf_wagi = new Dictionary<Vector2, float>();
         Dictionary<Vector2, float> graf_grid = new Dictionary<Vector2, float>();
         Dictionary<Vector2, _pokoj> pokoje = new Dictionary<Vector2, _pokoj>(); //przechowywa pokoje
+        List<Vector3> lista_pozycji_korytarza = new List<Vector3>();
 
         ///przyznaczanie randomowo pokoi na siatce grid_s x grid_s
         List<Vector2> wolne_miejsca_grid = new List<Vector2>();
@@ -249,15 +248,18 @@ public class korytarzInstantiate : MonoBehaviour
         Vector3 width_korytarz_bez_drzwi = get_width(k_bez_drzwi);
 
 
-
+        Vector3 pos;
         //instancjonowanie korytarza
         for (int i = -1; i < grid_s; i++)
         {
             Vector2 pom = new Vector2(i, -1);
             float buffer_x = pom[0] * (width_room[0] + width_korytarz[0]);
             float buffer_z = pom[1] * (width_room[2] + width_korytarz[0]);
-            GameObject c = Instantiate(k_bez_drzwi, new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z + (width_room[2] + width_korytarz[0]) / 2), Quaternion.identity);
+            pos = new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z + (width_room[2] + width_korytarz[0]) / 2);
+            GameObject c = Instantiate(k_bez_drzwi, pos, Quaternion.identity);
             adjust_wall(c, true, true);
+
+            lista_pozycji_korytarza.Add(pos);
 
             float scale = (width_room[2] + width_korytarz[0] - width_korytarz[2]) / width_korytarz_bez_drzwi[2];
             c.gameObject.transform.localScale = new Vector3(1, 1, scale);
@@ -288,7 +290,9 @@ public class korytarzInstantiate : MonoBehaviour
                 b.TryGetComponent<korytarz_segment>(out korytarz_segment kor_segment);
                 adjust_doors(b, graf_grid, pom);
 
-                c = Instantiate(k_bez_drzwi, new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z + (width_room[2] + width_korytarz[0]) / 2), Quaternion.identity);
+                pos = new Vector3(Poz_start.x + buffer_x + (width_room[0] + width_korytarz[0]) / 2, Poz_start.y, buffer_z + (width_room[2] + width_korytarz[0]) / 2);
+                c = Instantiate(k_bez_drzwi,pos, Quaternion.identity);
+                lista_pozycji_korytarza.Add(pos);
 
                 if (j == grid_s - 1)
                 {
@@ -303,6 +307,7 @@ public class korytarzInstantiate : MonoBehaviour
                 instancje.Add(c);
             }
         }
+        
         
     }
 
@@ -323,6 +328,33 @@ public class korytarzInstantiate : MonoBehaviour
 
         }
         else Debug.Log("player not found");
+
+    }
+
+    public Vector3 ustaw_miejsce_przeciwnika(bool czy_losowe)
+    {
+        if (lista_pozycji_korytarza.Count == 0)
+        {
+            Debug.Log("nie ma jeszcze korytarza, lista opcji pusta");
+            return new Vector3(-1,-1,-1);
+        }
+        if (!czy_losowe) return lista_pozycji_korytarza[0];
+        int pos=rnd.Next(lista_pozycji_korytarza.Count);
+        return lista_pozycji_korytarza[pos];
+    }
+    public void ustaw_przeciwnik(Vector3 pos)
+    {
+        if (przeciwnik != null)
+        {
+            
+
+            przeciwnik.transform.position = pos;
+            GameObject b = Instantiate(przeciwnik, pos, Quaternion.identity);
+            instancje.Add(b); //<- dodanie do listy wtedy gdy ma sie usuwać i na nowo instancjowac przy kazdym nowym korytarzu
+
+
+        }
+        else Debug.Log("przeciwnik not found");
 
     }
 
@@ -477,12 +509,11 @@ public class korytarzInstantiate : MonoBehaviour
         {
             Destroy(var);
         }
-        instancje.Clear(); 
-        foreach (typ_pokoj var in data_pokoje)
-        {
-            var.lista_p.Clear();
-        }
-        
+        instancje.Clear();
+        lista_pozycji_korytarza.Clear();
+
+
+
     }
 
    
