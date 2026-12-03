@@ -48,6 +48,7 @@ public class korytarzInstantiate : MonoBehaviour
         //data_pokoje.Add(new typ_pokoj(p3, 5));
 
         //stworz_korytwarz();
+        stworz_korytarz_z_graf();
         
 
 
@@ -302,7 +303,6 @@ public class korytarzInstantiate : MonoBehaviour
                 instancje.Add(c);
             }
         }
-        stworz_korytarz_z_graf();
         //to losouje polozenia dla przeciwnika 
         Vector3 pozycja_przeciwnika = ustaw_miejsce_przeciwnika(true);
 
