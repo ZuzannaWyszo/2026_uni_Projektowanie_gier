@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class door_data : MonoBehaviour
 {
+    private Collider[] doorColliders;
     private Animator doorAnimator;
     private bool isOpen = false;
     public bool isUnlocked = false;
@@ -12,6 +13,7 @@ public class door_data : MonoBehaviour
         doorAnimator = GetComponentInChildren<Animator>(true);
         isOpen = true;
         doorAnimator.enabled = true;
+        SetDoorCollidersEnabled(!isOpen);
     }
     public void ToggleDoor()
     {
@@ -55,6 +57,16 @@ public class door_data : MonoBehaviour
         return unlock_with_key;
     }
 
+    private void SetDoorCollidersEnabled(bool enabledState)
+    {
+        if (doorColliders == null) return;
+
+        foreach (Collider col in doorColliders)
+        {
+            if (col == null || col.isTrigger) continue;
+            col.enabled = enabledState;
+        }
+    }
 
 
 }

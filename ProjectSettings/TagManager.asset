@@ -18,6 +18,7 @@ TagManager:
   - extra_wall
   - inventory
   - text_helper
+  - item_spawn
   layers:
   - Default
   - TransparentFX

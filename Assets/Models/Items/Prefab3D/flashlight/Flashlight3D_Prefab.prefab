@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2138387279730222516}
   - component: {fileID: 6763015271890379635}
+  - component: {fileID: 3045414642007595929}
+  - component: {fileID: 1212314086868482691}
   m_Layer: 0
   m_Name: Flashlight3D_Prefab
   m_TagString: Untagged
@@ -47,7 +49,48 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
   flashlightSpotlight: {fileID: 2848016985422095884}
-  isTurnedOn: 1
+  isTurnedOn: 0
+--- !u!114 &3045414642007595929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87112837125205572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0acc3df7dd5f40d40ab76bfbed809594, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupItem
+  itemData: {fileID: 11400000, guid: 54777d5a8949c9a4b90bb4014fbae6e0, type: 2}
+  pickupRange: 2
+  selectSlotOnPickup: 1
+  setCollidersToTrigger: 1
+  handPromptUI: {fileID: 0}
+  preferredHandName: PickupHandIcon
+  preferredHandTag: pickup_hand
+  disableLightsOnGround: 1
+--- !u!65 &1212314086868482691
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87112837125205572}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.17, y: 0.16, z: 0.7}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &144111110738002411
 GameObject:
   m_ObjectHideFlags: 0

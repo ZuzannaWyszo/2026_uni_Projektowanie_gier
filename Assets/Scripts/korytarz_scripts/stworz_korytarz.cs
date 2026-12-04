@@ -23,7 +23,7 @@ public class korytarzInstantiate : MonoBehaviour
     public GameObject przeciwnik;
 
     public GameObject p1;
-
+    public WorldItemSpawner itemSpawner;
     public int liczba_pomiedzy;
     public int liczba_drzwi;
     public Vector3 Player_start;
@@ -310,6 +310,8 @@ public class korytarzInstantiate : MonoBehaviour
         //ustaw_przeciwnik(pozycja_przeciwnika);
 
 
+        if (itemSpawner != null) itemSpawner.SpawnItems(Poz_start_player, lista_pozycji_korytarza);
+
     }
 
     private void ustaw_gracz(Vector3 pos)
@@ -511,6 +513,7 @@ public class korytarzInstantiate : MonoBehaviour
         {
             Destroy(var);
         }
+        if (itemSpawner != null) itemSpawner.ClearSpawnedItems();
         instancje.Clear();
         lista_pozycji_korytarza.Clear();
 
