@@ -245,7 +245,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         else { Debug.Log("no path..?"); }
 
-
+        collider_helpers(true);
         Vector3 width_room = get_width(p1);
         Vector3 width_korytarz = get_width(k_z_drzwi);
         Vector3 width_korytarz_bez_drzwi = get_width(k_bez_drzwi);
@@ -319,6 +319,21 @@ public class korytarzInstantiate : MonoBehaviour
 
         if (itemSpawner != null) itemSpawner.SpawnItems(Poz_start_player, lista_pozycji_korytarza);
 
+        collider_helpers(false);
+
+    }
+    
+    private void collider_helpers(bool is_on)
+    {
+        foreach (GameObject go in instancje)
+        {
+            BoxCollider bc = go.GetComponent<BoxCollider>();
+            if (bc != null)
+            {
+                bc.enabled = is_on;
+            }
+
+        }
     }
 
     private void ustaw_gracz(Vector3 pos)
