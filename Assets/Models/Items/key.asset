@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: key
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Key
-  itemIcon: {fileID: 21300000, guid: c66159dd4736b1440b8126cbf2305517, type: 3}
+  itemIcon: {fileID: 21300000, guid: cb99b60a1c3624a4187fcf33b11d3a4f, type: 3}
   prefab3D: {fileID: 0}
