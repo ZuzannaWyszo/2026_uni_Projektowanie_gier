@@ -297,6 +297,10 @@ MonoBehaviour:
   keyCardLocalPosition: {x: 0.38, y: -0.12, z: 0.3}
   keyCardLocalEuler: {x: -10.12, y: 90, z: 0}
   keyCardLocalScale: {x: 0.15, y: 0.15, z: 0.15}
+  dropOrigin: {fileID: 0}
+  dropForwardOffset: 1.25
+  dropDownOffset: -1.15
+  fallbackDropPrefab: {fileID: 0}
   itemHolder: {fileID: 39762823}
   defaultItemLocalPosition: {x: 0, y: 0, z: 0}
   defaultItemLocalEuler: {x: 0, y: 0, z: 0}
@@ -1170,9 +1174,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 950724600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -227, y: 184}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 150, y: 150}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &869638320
@@ -1196,7 +1200,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "ctrl+click dla widoku admin\nw Admin:\nx- nowy korytarz \nz- wyjscie z
-    admin"
+    admin\n\nsterowanie: \nE - podnie\u015B\nclick - otw\xF3rz (drzwi), u\u017Cyj
+    (zagadki)\nQ -  wyrzu\u0107 przedmiot\nspace - mrugni\u0119cie"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

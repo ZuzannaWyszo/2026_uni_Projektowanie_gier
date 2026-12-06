@@ -17,6 +17,11 @@ public class HotbarController : MonoBehaviour
     public Vector3 keyCardLocalEuler = new Vector3(-10.12f, 90f, 0f);
     public Vector3 keyCardLocalScale = new Vector3(0.15f, 0.15f, 0.15f);
 
+    public Transform dropOrigin;
+    public float dropForwardOffset = 1.25f;
+    public float dropDownOffset = -0.35f;
+    public GameObject fallbackDropPrefab;
+
     public Transform itemHolder;
     public Vector3 defaultItemLocalPosition = Vector3.zero;
     public Vector3 defaultItemLocalEuler = Vector3.zero;
@@ -42,7 +47,6 @@ public class HotbarController : MonoBehaviour
         SelectSlot(selectedSlot);
     }
 
-
     public int GetHeldKeyId()
     {
         EnsureSlotKeyIds();
@@ -55,6 +59,7 @@ public class HotbarController : MonoBehaviour
 
         return slotKeyIds[selectedSlot];
     }
+
     void Update()
     {
         if (Mouse.current != null)
@@ -81,6 +86,11 @@ public class HotbarController : MonoBehaviour
             if (Keyboard.current.digit3Key.wasPressedThisFrame) SelectSlot(2);
             if (Keyboard.current.digit4Key.wasPressedThisFrame) SelectSlot(3);
             if (Keyboard.current.digit5Key.wasPressedThisFrame) SelectSlot(4);
+
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                DropSelectedSlot();
+            }
         }
     }
 
@@ -242,6 +252,38 @@ public class HotbarController : MonoBehaviour
         return -1;
     }
 
+    public bool TryAddKeyCardToFreeSlot(int cardKeyId)
+    {
+        EnsureSlotKeyIds();
+        if (key_item == null || cardKeyId < 0)
+            return false;
+
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == key_item && slotKeyIds[i] == cardKeyId)
+            {
+                UpdateUI();
+                if (i == selectedSlot)
+                    UpdateHeldItem();
+                return true;
+            }
+        }
+
+        int freeSlot = FindFirstFreeSlot();
+        if (freeSlot != -1)
+        {
+            items[freeSlot] = key_item;
+            slotKeyIds[freeSlot] = cardKeyId;
+            key = cardKeyId;
+            UpdateUI();
+            if (freeSlot == selectedSlot)
+                UpdateHeldItem();
+            return true;
+        }
+
+        return false;
+    }
+
     public void set_key(int newKey)
     {
         EnsureSlotKeyIds();
@@ -253,29 +295,11 @@ public class HotbarController : MonoBehaviour
             return;
         }
 
-        for (int i = 0; i < items.Length; i++)
-        {
-            if (items[i] == key_item && slotKeyIds[i] == newKey)
-            {
-                UpdateUI();
-                if (i == selectedSlot)
-                    UpdateHeldItem();
-                return;
-            }
-        }
-
-        int freeSlot = FindFirstFreeSlot();
-        if (freeSlot != -1)
-        {
-            items[freeSlot] = key_item;
-            slotKeyIds[freeSlot] = newKey;
-            UpdateUI();
-            if (freeSlot == selectedSlot)
-                UpdateHeldItem();
+        if (TryAddKeyCardToFreeSlot(newKey))
             return;
-        }
 
-        Debug.Log("Inventory is full");
+        Debug.Log("Inventory is full — auto-dropping key card " + newKey);
+        SpawnDroppedWorldObject(key_item, newKey);
     }
 
     public bool addItem(ItemData item)
@@ -306,5 +330,81 @@ public class HotbarController : MonoBehaviour
 
         Debug.Log("Inventory is full");
         return false;
+    }
+
+    public void DropSelectedSlot()
+    {
+        EnsureSlotKeyIds();
+        if (items == null || selectedSlot < 0 || selectedSlot >= items.Length)
+            return;
+
+        ItemData itemToDrop = items[selectedSlot];
+        int keyToDrop = (itemToDrop == key_item) ? slotKeyIds[selectedSlot] : -1;
+
+        if (itemToDrop == null && keyToDrop < 0)
+            return;
+
+        SpawnDroppedWorldObject(itemToDrop, keyToDrop);
+
+        items[selectedSlot] = null;
+        slotKeyIds[selectedSlot] = -1;
+
+        UpdateUI();
+        UpdateHeldItem();
+    }
+
+    private void SpawnDroppedWorldObject(ItemData item, int cardKeyId)
+    {
+        GameObject prefabToSpawn = null;
+        if (cardKeyId >= 0 && keyCardPrefabs != null && cardKeyId < keyCardPrefabs.Length && keyCardPrefabs[cardKeyId] != null)
+        {
+            prefabToSpawn = keyCardPrefabs[cardKeyId];
+        }
+        else if (item != null && item.prefab3D != null)
+        {
+            prefabToSpawn = item.prefab3D;
+        }
+        else
+        {
+            prefabToSpawn = fallbackDropPrefab;
+        }
+
+        if (prefabToSpawn == null)
+        {
+            Debug.LogWarning("Brak prefabu do wyrzucenia przedmiotu.");
+            return;
+        }
+
+        Transform origin = dropOrigin != null ? dropOrigin : (Camera.main != null ? Camera.main.transform : transform);
+        Vector3 flatForward = origin.forward;
+        flatForward.y = 0f;
+        if (flatForward.sqrMagnitude < 0.001f)
+            flatForward = transform.forward;
+        flatForward.Normalize();
+
+        Vector3 spawnPos = origin.position + flatForward * dropForwardOffset + Vector3.up * dropDownOffset;
+        GameObject dropped = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
+
+        if (cardKeyId >= 0)
+        {
+            dropped.transform.localScale = Vector3.one * 0.15f;
+        }
+        else
+        {
+            dropped.transform.localScale = defaultItemLocalScale;
+        }
+        PickupItem oldPickup = dropped.GetComponentInChildren<PickupItem>(true);
+        if (oldPickup != null)
+            oldPickup.enabled = false;
+
+        DroppedItemPickup pickup = dropped.GetComponent<DroppedItemPickup>();
+        if (pickup == null)
+            pickup = dropped.AddComponent<DroppedItemPickup>();
+
+        Color? cardColor = null;
+        if (cardKeyId >= 0 && keyCardColors != null && cardKeyId < keyCardColors.Length)
+            cardColor = keyCardColors[cardKeyId];
+
+        pickup.InitializeDropped(item, cardKeyId, cardColor);
     }
 }
