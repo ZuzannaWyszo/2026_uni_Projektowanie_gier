@@ -42,6 +42,19 @@ public class HotbarController : MonoBehaviour
         SelectSlot(selectedSlot);
     }
 
+
+    public int GetHeldKeyId()
+    {
+        EnsureSlotKeyIds();
+
+        if (items == null || selectedSlot < 0 || selectedSlot >= items.Length)
+            return -1;
+
+        if (items[selectedSlot] == null || items[selectedSlot] != key_item)
+            return -1;
+
+        return slotKeyIds[selectedSlot];
+    }
     void Update()
     {
         if (Mouse.current != null)
