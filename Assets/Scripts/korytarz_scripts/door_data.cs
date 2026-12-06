@@ -37,7 +37,7 @@ public class door_data : MonoBehaviour
                 isOpen = false;
             }
 
-            SetDoorCollidersEnabled(!isOpen);
+            //SetDoorCollidersEnabled(!isOpen);
         }
         else
         {
