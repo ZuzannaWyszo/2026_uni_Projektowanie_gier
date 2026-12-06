@@ -259,7 +259,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4183068836492762376}
   - component: {fileID: 9184768116147055470}
-  - component: {fileID: 1629095122672262022}
+  - component: {fileID: 2992308871642462270}
   m_Layer: 0
   m_Name: door 1
   m_TagString: Untagged
@@ -297,3 +297,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::instantiate_door
   isUnlocked: 0
+--- !u!114 &2992308871642462270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2112334155900392374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81a2117761946b4caef1df5ae628e93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorKeyColor
+  requiredKey: -1
+  doorRenderer: {fileID: 2740415860557047673}
+  keyColors:
+  - {r: 0.42352945, g: 0.21568629, b: 0.42352945, a: 0}
+  - {r: 0.42352945, g: 0.21568629, b: 0.42352945, a: 0}
+  - {r: 0.50980395, g: 0.4784314, b: 0.25490198, a: 0}
+  - {r: 0.27058825, g: 0.48627454, b: 0.32941177, a: 0}
+  - {r: 0.454902, g: 0.15686275, b: 0.16470589, a: 0}
+  - {r: 0.16078432, g: 0.16862746, b: 0.18431373, a: 0}
+  - {r: 0.5254902, g: 0.5254902, b: 0.5294118, a: 0}
+  unlockedOrDefaultColor: {r: 0.42352945, g: 0.21568629, b: 0.42352945, a: 1}
