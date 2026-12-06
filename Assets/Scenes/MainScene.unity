@@ -279,19 +279,21 @@ MonoBehaviour:
   key: 0
   key_item: {fileID: 11400000, guid: 91ff830c0a4a66a41930f43aa85db591, type: 2}
   keyCardPrefabs:
-  - {fileID: 919132149155446097, guid: 72d4a2801cbc37548bd4fcaf1aabca74, type: 3}
-  - {fileID: 919132149155446097, guid: 38618023ae5a8044eafe2bc2f54aa5a1, type: 3}
-  - {fileID: 919132149155446097, guid: 3de550590b47ef545b1f11f386eaf221, type: 3}
-  - {fileID: 919132149155446097, guid: bcfaee7e8ea146a4391894fe2fb70762, type: 3}
-  - {fileID: 919132149155446097, guid: b454796d205d2ea4dacea96b22f5fa41, type: 3}
-  - {fileID: 919132149155446097, guid: ddeb55d4270d6114ab3cbcb055d4a7a9, type: 3}
+  - {fileID: 901243213672358698, guid: 50e3baf98fa2f724f805d7f8b04eb9ff, type: 3}
+  - {fileID: 1531874916728125744, guid: 1afd96ad7e2314a4583fd0377fbbbf93, type: 3}
+  - {fileID: 8709817078334510444, guid: 95bed6ccb9556c24db40c547078efb6e, type: 3}
+  - {fileID: 3217308538363139962, guid: 66d3245211e29a543b6a4aefcf814b47, type: 3}
+  - {fileID: 3374094561450294568, guid: e74910cd992c23b4dac7c964486e082c, type: 3}
+  - {fileID: 2826250566392228203, guid: 19852ff151d1ce24a87ede5ef5931f37, type: 3}
+  - {fileID: 4700110485472514761, guid: 6271ce5ca80a3564fbd83c0b8d985e8e, type: 3}
   keyCardColors:
-  - {r: 0.1764706, g: 0.48235297, b: 0.48627454, a: 0}
+  - {r: 0.48235297, g: 0.20392159, b: 0.48235297, a: 0}
   - {r: 0.48235297, g: 0.20392159, b: 0.4784314, a: 0}
   - {r: 0.48235297, g: 0.45882356, b: 0.24313727, a: 0}
   - {r: 0.27058825, g: 0.48235297, b: 0.32941177, a: 0}
   - {r: 0.5019608, g: 0.16862746, b: 0.18039216, a: 0}
   - {r: 0.16078432, g: 0.17254902, b: 0.18431373, a: 0}
+  - {r: 0.52156866, g: 0.52156866, b: 0.5254902, a: 0}
   keyCardLocalPosition: {x: 0.38, y: -0.12, z: 0.3}
   keyCardLocalEuler: {x: -10.12, y: 90, z: 0}
   keyCardLocalScale: {x: 0.15, y: 0.15, z: 0.15}
