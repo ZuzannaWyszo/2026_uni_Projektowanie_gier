@@ -4,32 +4,42 @@ using UnityEngine.InputSystem;
 
 public class HotbarController : MonoBehaviour
 {
-    [Header("UI Elements")]
     public Image[] slotBackgrounds;
     public Image[] itemIcons;
 
-    [Header("Equipment")]
     public ItemData[] items = new ItemData[5];
 
-    [Header("Equipment")]
-    public int key;
+    public int key = -1;
     public ItemData key_item;
+    public GameObject[] keyCardPrefabs;
+    public Color[] keyCardColors;
+    public Vector3 keyCardLocalPosition = new Vector3(0.38f, -0.12f, 0.3f);
+    public Vector3 keyCardLocalEuler = new Vector3(-10.12f, 90f, 0f);
+    public Vector3 keyCardLocalScale = new Vector3(0.15f, 0.15f, 0.15f);
 
-    [Header("Place of holding item")]
     public Transform itemHolder;
+    public Vector3 defaultItemLocalPosition = Vector3.zero;
+    public Vector3 defaultItemLocalEuler = Vector3.zero;
+    public Vector3 defaultItemLocalScale = Vector3.one;
 
-    [Header("Colors")]
     public Color unselectedColor = new Color(0.2f, 0.2f, 0.2f, 0.8f);
     public Color selectedColor = new Color(1f, 1f, 1f, 1f);
 
     private int selectedSlot = 0;
     private GameObject currentHeldObject;
+    private int[] slotKeyIds;
+
+    void Awake()
+    {
+        EnsureSlotKeyIds();
+    }
 
     void Start()
     {
+        EnsureSlotKeyIds();
+        key = -1;
         UpdateUI();
         SelectSlot(selectedSlot);
-        key = -1;
     }
 
     void Update()
@@ -61,6 +71,20 @@ public class HotbarController : MonoBehaviour
         }
     }
 
+    private void EnsureSlotKeyIds()
+    {
+        int len = items != null ? items.Length : 5;
+        if (slotKeyIds == null || slotKeyIds.Length != len)
+        {
+            int[] next = new int[len];
+            for (int i = 0; i < len; i++)
+            {
+                next[i] = (slotKeyIds != null && i < slotKeyIds.Length) ? slotKeyIds[i] : -1;
+            }
+            slotKeyIds = next;
+        }
+    }
+
     public void SelectSlot(int index)
     {
         if (slotBackgrounds == null || slotBackgrounds.Length == 0) return;
@@ -78,35 +102,93 @@ public class HotbarController : MonoBehaviour
 
     public void UpdateHeldItem()
     {
+        EnsureSlotKeyIds();
+
         if (currentHeldObject != null)
         {
             Destroy(currentHeldObject);
             currentHeldObject = null;
         }
 
-        if (itemHolder != null && selectedSlot < items.Length && items[selectedSlot] != null && items[selectedSlot].prefab3D != null)
+        if (itemHolder == null || selectedSlot < 0 || selectedSlot >= items.Length || items[selectedSlot] == null)
+            return;
+
+        ItemData activeItem = items[selectedSlot];
+        bool isKey = (activeItem == key_item);
+        int activeKeyId = isKey ? slotKeyIds[selectedSlot] : -1;
+
+        GameObject prefabToSpawn = activeItem.prefab3D;
+        if (isKey && activeKeyId >= 0 && keyCardPrefabs != null && activeKeyId < keyCardPrefabs.Length && keyCardPrefabs[activeKeyId] != null)
         {
-            currentHeldObject = Instantiate(items[selectedSlot].prefab3D, itemHolder);
-            currentHeldObject.transform.localPosition = Vector3.zero;
-            currentHeldObject.transform.localRotation = Quaternion.identity;
+            prefabToSpawn = keyCardPrefabs[activeKeyId];
+        }
+
+        if (prefabToSpawn != null)
+        {
+            currentHeldObject = Instantiate(prefabToSpawn, itemHolder);
+
+            if (isKey)
+            {
+                currentHeldObject.transform.localPosition = keyCardLocalPosition;
+                currentHeldObject.transform.localRotation = Quaternion.Euler(keyCardLocalEuler);
+                currentHeldObject.transform.localScale = keyCardLocalScale;
+            }
+            else
+            {
+                currentHeldObject.transform.localPosition = defaultItemLocalPosition;
+                currentHeldObject.transform.localRotation = Quaternion.Euler(defaultItemLocalEuler);
+                currentHeldObject.transform.localScale = defaultItemLocalScale;
+            }
+
+            foreach (Collider col in currentHeldObject.GetComponentsInChildren<Collider>(true))
+                col.enabled = false;
+            foreach (Rigidbody rb in currentHeldObject.GetComponentsInChildren<Rigidbody>(true))
+            {
+                rb.isKinematic = true;
+                rb.detectCollisions = false;
+            }
         }
     }
 
     public void UpdateUI()
     {
+        EnsureSlotKeyIds();
+        if (itemIcons == null) return;
+
         for (int i = 0; i < itemIcons.Length; i++)
         {
-            if (itemIcons[i] == null) continue;
+            Image icon = itemIcons[i];
+            if (icon == null) continue;
 
-            if (i < items.Length && items[i] != null && items[i].itemIcon != null)
+            bool hasItem = i < items.Length && items[i] != null && items[i].itemIcon != null;
+            if (hasItem)
             {
-                itemIcons[i].sprite = items[i].itemIcon;
-                itemIcons[i].enabled = true;
+                icon.sprite = items[i].itemIcon;
+                icon.preserveAspect = true;
+                icon.enabled = true;
+
+                int slotKey = slotKeyIds[i];
+                if (items[i] == key_item && slotKey >= 0 && keyCardColors != null && slotKey < keyCardColors.Length)
+                {
+                    Color c = keyCardColors[slotKey];
+                    c.a = 1f;
+                    icon.color = c;
+                }
+                else
+                {
+                    Color c = icon.color;
+                    c.r = 1f;
+                    c.g = 1f;
+                    c.b = 1f;
+                    c.a = 1f;
+                    icon.color = c;
+                }
             }
             else
             {
-                itemIcons[i].sprite = null;
-                itemIcons[i].enabled = false;
+                icon.sprite = null;
+                icon.color = Color.white;
+                icon.enabled = false;
             }
         }
     }
@@ -121,21 +203,75 @@ public class HotbarController : MonoBehaviour
         return false;
     }
 
-    public void set_key(int key)
+    public bool HasKey(int requiredKey)
     {
-        this.key = key;
-        addItem(key_item);
+        EnsureSlotKeyIds();
+        if (requiredKey < 0) return false;
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == key_item && slotKeyIds[i] == requiredKey)
+                return true;
+        }
+        return false;
+    }
+
+    private int FindFirstFreeSlot()
+    {
+        int maxSlots = slotBackgrounds != null && slotBackgrounds.Length > 0 ? slotBackgrounds.Length : items.Length;
+        for (int i = 0; i < items.Length && i < maxSlots; i++)
+        {
+            bool hasIconSprite = itemIcons != null && i < itemIcons.Length && itemIcons[i] != null && itemIcons[i].sprite != null && itemIcons[i].enabled;
+            if (items[i] == null && !hasIconSprite)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public void set_key(int newKey)
+    {
+        EnsureSlotKeyIds();
+        this.key = newKey;
+
+        if (key_item == null || newKey < 0)
+        {
+            UpdateHeldItem();
+            return;
+        }
+
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == key_item && slotKeyIds[i] == newKey)
+            {
+                UpdateUI();
+                if (i == selectedSlot)
+                    UpdateHeldItem();
+                return;
+            }
+        }
+
+        int freeSlot = FindFirstFreeSlot();
+        if (freeSlot != -1)
+        {
+            items[freeSlot] = key_item;
+            slotKeyIds[freeSlot] = newKey;
+            UpdateUI();
+            if (freeSlot == selectedSlot)
+                UpdateHeldItem();
+            return;
+        }
+
+        Debug.Log("Inventory is full");
     }
 
     public bool addItem(ItemData item)
     {
+        EnsureSlotKeyIds();
         if (item == null) return false;
 
         for (int i = 0; i < items.Length; i++)
         {
-            if (items[i] == item && item == key_item)
-                return false;
-
             if (items[i] == item)
             {
                 Debug.Log("You have " + item.itemName + " in your inventory already");
@@ -143,17 +279,16 @@ public class HotbarController : MonoBehaviour
             }
         }
 
-        for (int i = 0; i < items.Length; i++)
+        int freeSlot = FindFirstFreeSlot();
+        if (freeSlot != -1)
         {
-            if (items[i] == null)
-            {
-                items[i] = item;
-                Debug.Log(item.itemName + " added");
-                UpdateUI();
-                if (i == selectedSlot)
-                    UpdateHeldItem();
-                return true;
-            }
+            items[freeSlot] = item;
+            slotKeyIds[freeSlot] = -1;
+            Debug.Log(item.itemName + " added");
+            UpdateUI();
+            if (freeSlot == selectedSlot)
+                UpdateHeldItem();
+            return true;
         }
 
         Debug.Log("Inventory is full");
