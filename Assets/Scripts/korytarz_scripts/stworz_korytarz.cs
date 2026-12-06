@@ -319,7 +319,7 @@ public class korytarzInstantiate : MonoBehaviour
 
         if (itemSpawner != null) itemSpawner.SpawnItems(Poz_start_player, lista_pozycji_korytarza);
 
-        collider_helpers(false);
+       collider_helpers(false);
 
     }
     

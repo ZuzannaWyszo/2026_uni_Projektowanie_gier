@@ -82,11 +82,14 @@ public class RaycastController : MonoBehaviour
                                     {
                                         //door.isUnlocked = true;
                                         door.ToggleDoor();
-                                        Debug.Log("masz klucz " + inventory.key + ", otworzyles drzwi o zamku " + door.get_unlock_key());
+                                        Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otworzyles drzwi o zamku " + door.get_unlock_key());
                                     }
-                                    else Debug.Log("masz klucz "+inventory.key+", potrzebujesz klucza rownego lub wiekszego niz "+door.get_unlock_key());
+                                    else Debug.Log("masz klucz "+ inventory.GetHeldKeyId() + ", potrzebujesz klucza rownego lub wiekszego niz "+door.get_unlock_key());
                                 }
-                               // else { door.ToggleDoor(); }
+                                 else { door.ToggleDoor();
+                                    Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otwierasz drzwi " + door.get_unlock_key());
+                                }
+                                
                                 
                                
                             }

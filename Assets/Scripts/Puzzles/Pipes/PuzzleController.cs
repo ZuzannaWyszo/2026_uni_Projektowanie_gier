@@ -128,6 +128,7 @@ public class PuzzleController : MonoBehaviour
             if (inventory.key < key && key != -1)
             {
                 inventory.key = key;
+                Debug.Log("set inventory key to "+key);
             }
             else if (key != -1)
             {
