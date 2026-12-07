@@ -19,7 +19,7 @@ public class korytarzInstantiate : MonoBehaviour
 {
     public GameObject k_bez_drzwi;
     public GameObject k_z_drzwi;
-
+    public int liczba_pokoi; 
     public GameObject przeciwnik;
 
     public GameObject p1;
@@ -43,7 +43,7 @@ public class korytarzInstantiate : MonoBehaviour
 
     void Start()
     {
-        data_pokoje.Add(new typ_pokoj(p1, 7));
+        data_pokoje.Add(new typ_pokoj(p1, liczba_pokoi));
         //data_pokoje.Add(new typ_pokoj(p2, 2));
         //data_pokoje.Add(new typ_pokoj(p3, 5));
 
@@ -53,6 +53,7 @@ public class korytarzInstantiate : MonoBehaviour
 
 
     }
+    
 
     public class typ_pokoj
     {
@@ -179,7 +180,8 @@ public class korytarzInstantiate : MonoBehaviour
         else inventory.key = -1;
         destroy_korytarz();
 
-        int ile_pokoi = ilePokoi();
+        //int ile_pokoi = ilePokoi();
+        int ile_pokoi = liczba_pokoi;
         int grid_s = grid_size(ile_pokoi);
         Dictionary<Vector2, float> graf_wagi = new Dictionary<Vector2, float>();
         Dictionary<Vector2, float> graf_grid = new Dictionary<Vector2, float>();

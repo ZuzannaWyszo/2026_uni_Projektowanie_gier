@@ -47,21 +47,26 @@ public class PuzzleController : MonoBehaviour
 
                 if (Physics.Raycast(ray, out RaycastHit hit))
                 {
-                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+                    Debug.Log("hit "+hit.collider.name);
+                    puzzle_action(hit);
 
-                    if (pipe != null)
-                    {
-                        pipe.RotatePipe();
-                        PipesGenerator generator = GetComponent<PipesGenerator>();
-                        if (generator != null)
+                    
+                        BasePuzzle base_puzzle = hit.collider.GetComponentInParent<BasePuzzle>();
+                        
+                        if (base_puzzle != null)
                         {
-                            generator.CheckWinCondition();
-                            if (generator.isSolved)
+                            
+                            BasePuzzle generator = GetComponent<BasePuzzle>();
+                            if (generator != null)
                             {
-                                add_key(generator.key);
+                                generator.CheckWinCondition();
+                                if (generator.isSolved)
+                                {
+                                    add_key(generator.key);
+                                }
                             }
                         }
-                    }
+                    
                 }
             }
         }
@@ -86,7 +91,25 @@ public class PuzzleController : MonoBehaviour
         }
     }
 
-     void EnterPuzzle()
+    void puzzle_action(RaycastHit element)
+    {
+         //pipe puzzle 
+        if (element.collider.GetComponentInParent<PipePiece>())
+        {
+            PipePiece el = element.collider.GetComponentInParent<PipePiece>();
+            el.RotatePipe();
+        }
+        //simon says puzzle
+        else if(element.collider.GetComponentInParent<PipePiece>())
+        {
+
+        }
+        else { Debug.Log(" no puzzle scripts found on object "); }
+        
+    }
+   
+
+    void EnterPuzzle()
      {
         isInPuzzle = true;
          puzzleCamera.Priority = 20;

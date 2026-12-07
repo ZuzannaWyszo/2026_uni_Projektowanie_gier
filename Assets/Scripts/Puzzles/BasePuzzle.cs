@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class BasePuzzle : MonoBehaviour
@@ -18,5 +19,6 @@ public abstract class BasePuzzle : MonoBehaviour
         Debug.Log("🎉 Zagadka rozwiązana! (Domyślna akcja bazowa), otrzymujesz klucz "+key);
     }
 
-    
+    public abstract bool CheckWinCondition();
+
 }

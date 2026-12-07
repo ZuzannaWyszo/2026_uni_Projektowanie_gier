@@ -7,5 +7,6 @@ public class SimonSays_btn : MonoBehaviour
     {
         button.transform.localPosition = new Vector3(radius, 0, 0);
         transform.Rotate(0.0f,0.0f, angle,Space.Self);
+        Debug.Log("rotated by "+angle+" radius of "+radius);
     }
 }

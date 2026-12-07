@@ -33,7 +33,17 @@ public class simonSays : BasePuzzle
         float angle= 360 / x;
         Vector3 box_size = get_box_size();
         Vector3 pos = new Vector3(0, -box_size.y/2, 0);
-        if (button) { GameObject click_button = Instantiate(button, pos, Quaternion.identity); }
+
+        if (button)
+        {
+            for (int i = 0; i < x; i++)
+            {
+                GameObject click_button = Instantiate(button, pos, Quaternion.identity);
+                click_button.GetComponent<SimonSays_btn>().set_radius_angle(1,i*angle);
+
+
+            }
+        }
         else { Debug.Log("error"); }
 
 
@@ -69,6 +79,10 @@ public class simonSays : BasePuzzle
         }
         Debug.Log("nie mozna znalezc collider'a puzzle box'a");
         return Vector3.zero;
+    }
+    public override bool CheckWinCondition()
+    {
+        return false;
     }
 
     /*void SpawnTiles()
