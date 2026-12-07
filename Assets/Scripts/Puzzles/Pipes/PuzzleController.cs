@@ -68,12 +68,20 @@ public class PuzzleController : MonoBehaviour
                             }
                         }
                     }
+                    //tutaj dodajesz swoje nowe puzzle
                     SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
 if (slidingTile != null)
 {
     slidingTile.OnTileClicked();
     return;
 }
+                    MemoryTile memoryTile = hit.collider.GetComponentInParent<MemoryTile>();
+                    if (memoryTile != null)
+                    {
+                        memoryTile.OnTileClicked();
+                        return;
+                    }
+                    //
                 }
             }
         }
@@ -87,17 +95,24 @@ if (slidingTile != null)
 
                 if (Physics.Raycast(ray, out RaycastHit hit, dystansKlikniecia))
                 {
+
+                    //tutaj dodajesz swoje nowe puzzle
                     PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
                     LightsOutTile lightTile = hit.collider.GetComponentInParent<LightsOutTile>();
                     SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
+                    MemoryTile memoryTile = hit.collider.GetComponentInParent<MemoryTile>();
+                    //
 
-                    if (hit.collider.gameObject == this.gameObject ||
+                    if (hit.collider.gameObject == this.gameObject || //i tutaj do warunku LUB
                         (pipe != null && pipe.transform.IsChildOf(transform)) ||
                         (lightTile != null && lightTile.transform.IsChildOf(transform)) ||
-                            (slidingTile != null && slidingTile.transform.IsChildOf(transform)))
+                            (slidingTile != null && slidingTile.transform.IsChildOf(transform)) ||
+                            (memoryTile != null && memoryTile.transform.IsChildOf(transform))
+                            )
                     {
                         EnterPuzzle();
                     }
+
                 }
             }
         }
