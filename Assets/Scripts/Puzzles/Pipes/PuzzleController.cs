@@ -47,8 +47,14 @@ public class PuzzleController : MonoBehaviour
 
                 if (Physics.Raycast(ray, out RaycastHit hit))
                 {
-                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+                    LightsOutTile lightTile = hit.collider.GetComponentInParent<LightsOutTile>();
+                    if (lightTile != null)
+                    {
+                        lightTile.OnTileClicked();
+                        return;
+                    }
 
+                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
                     if (pipe != null)
                     {
                         pipe.RotatePipe();
@@ -62,6 +68,12 @@ public class PuzzleController : MonoBehaviour
                             }
                         }
                     }
+                    SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
+if (slidingTile != null)
+{
+    slidingTile.OnTileClicked();
+    return;
+}
                 }
             }
         }
@@ -76,8 +88,13 @@ public class PuzzleController : MonoBehaviour
                 if (Physics.Raycast(ray, out RaycastHit hit, dystansKlikniecia))
                 {
                     PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+                    LightsOutTile lightTile = hit.collider.GetComponentInParent<LightsOutTile>();
+                    SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
 
-                    if (hit.collider.gameObject == this.gameObject || (pipe != null && pipe.transform.IsChildOf(transform)))
+                    if (hit.collider.gameObject == this.gameObject ||
+                        (pipe != null && pipe.transform.IsChildOf(transform)) ||
+                        (lightTile != null && lightTile.transform.IsChildOf(transform)) ||
+                            (slidingTile != null && slidingTile.transform.IsChildOf(transform)))
                     {
                         EnterPuzzle();
                     }
