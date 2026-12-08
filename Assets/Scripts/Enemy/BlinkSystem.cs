@@ -51,6 +51,8 @@ public class BlinkSystem : MonoBehaviour
 
     void Update()
     {
+        bool spaceHeld = Input.GetKey(KeyCode.Space);
+
         if (Input.GetKeyDown(KeyCode.Space))
         {
             StartMinClosedWindow();
@@ -58,14 +60,9 @@ public class BlinkSystem : MonoBehaviour
                 currentBlinkValue = maxBlinkValue;
         }
 
-        bool spaceHeld = Input.GetKey(KeyCode.Space);
-
         if (spaceHeld)
         {
-            float rate = drainPerSecond * (drainFasterWhileHoldingSpace ? holdDrainMultiplier : 1f);
-            currentBlinkValue -= rate * Time.deltaTime;
-            if (currentBlinkValue <= 0f)
-                currentBlinkValue = maxBlinkValue;
+            currentBlinkValue = maxBlinkValue;
         }
         else if (!isForcedClosed)
         {

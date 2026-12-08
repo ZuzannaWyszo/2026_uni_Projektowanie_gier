@@ -365,7 +365,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         if (!czy_losowe) return lista_pozycji_korytarza[0];
         int pos=rnd.Next(lista_pozycji_korytarza.Count);
-        Debug.Log("wyolosowana pozycja " + pos);
+        //Debug.Log("wyolosowana pozycja " + pos);
         return lista_pozycji_korytarza[pos];
     }
     public void ustaw_przeciwnik(Vector3 pos)
@@ -377,7 +377,7 @@ public class korytarzInstantiate : MonoBehaviour
             przeciwnik.transform.position = pos;
             GameObject b = Instantiate(przeciwnik, pos, Quaternion.identity);
             instancje.Add(b); //<- dodanie do listy wtedy gdy ma sie usuwać i na nowo instancjowac przy kazdym nowym korytarzu
-            Debug.Log("stawianie przeciwnika na " + pos);
+            //Debug.Log("stawianie przeciwnika na " + pos);
 
         }
         else Debug.Log("przeciwnik not found");
@@ -514,7 +514,7 @@ public class korytarzInstantiate : MonoBehaviour
             s += "\n";
 
         }
-        Debug.Log(s);
+        //Debug.Log(s);
     }
 
     private Vector3 get_width(GameObject pom)

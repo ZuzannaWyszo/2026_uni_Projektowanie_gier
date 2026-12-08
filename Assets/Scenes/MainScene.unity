@@ -1647,9 +1647,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBobbing
   cameraTarget: {fileID: 1102898509}
-  idleAmplitude: 0.015
+  idleAmplitude: 0.02
   idleFrequency: 1.5
-  walkAmplitude: 0.06
+  walkAmplitude: 0.1
   walkFrequency: 12
 --- !u!114 &973405393
 MonoBehaviour:

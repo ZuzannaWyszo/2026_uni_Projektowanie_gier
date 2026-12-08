@@ -21,7 +21,7 @@ public abstract class BasePuzzle : MonoBehaviour
         if (key != -1)
         {
             GiveKeyReward();
-            Debug.Log("🎉 Zagadka rozwiązana! (Domyślna akcja bazowa), otrzymujesz klucz " + key);
+            //Debug.Log("🎉 Zagadka rozwiązana! (Domyślna akcja bazowa), otrzymujesz klucz " + key);
         }
         onPuzzleSolvedEvent?.Invoke(); //Metoda do nadpisania jesli nagroda nie jest klucz
 

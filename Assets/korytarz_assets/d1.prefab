@@ -1098,6 +1098,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7976562668398190815, guid: 989c6ab18fee82749ba2e9d9ed4da3df, type: 3}
+      propertyPath: onPuzzleSolvedEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7976562668398190815, guid: 989c6ab18fee82749ba2e9d9ed4da3df, type: 3}
+      propertyPath: onPuzzleSolvedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

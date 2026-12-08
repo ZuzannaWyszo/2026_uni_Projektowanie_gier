@@ -50,7 +50,7 @@ public class RaycastController : MonoBehaviour
             {
                 if (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)
                 {
-                    Debug.Log("Admin view!");
+                    //Debug.Log("Admin view!");
                     if (AdminCamera)
                     {
                         AdminCamera.Priority = 20;
@@ -71,7 +71,7 @@ public class RaycastController : MonoBehaviour
 
                         if (hit.collider.gameObject.CompareTag("door_btn") || hit.collider.gameObject.CompareTag("door"))
                         {
-                            Debug.Log("hit door");
+                           // Debug.Log("hit door");
                             door_data door = hit.collider.gameObject.GetComponentInParent<door_data>();
                             
                             if (door != null)
@@ -82,12 +82,17 @@ public class RaycastController : MonoBehaviour
                                     {
                                         //door.isUnlocked = true;
                                         door.ToggleDoor();
-                                        Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otworzyles drzwi o zamku " + door.get_unlock_key());
+                                        //Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otworzyles drzwi o zamku " + door.get_unlock_key());
                                     }
-                                    else Debug.Log("masz klucz "+ inventory.GetHeldKeyId() + ", potrzebujesz klucza rownego lub wiekszego niz "+door.get_unlock_key());
+                                    else
+                                    {
+                                        //Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", potrzebujesz klucza rownego lub wiekszego niz " + door.get_unlock_key());
+                                        
+                                    }
                                 }
-                                 else { door.ToggleDoor();
-                                    Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otwierasz drzwi " + door.get_unlock_key());
+                                 else { 
+                                    door.ToggleDoor();
+                                    //Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otwierasz drzwi " + door.get_unlock_key());
                                 }
                                 
                                 
