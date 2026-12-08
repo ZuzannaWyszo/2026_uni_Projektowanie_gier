@@ -956,6 +956,30 @@ PrefabInstance:
       propertyPath: m_TagString
       value: sprite_right
       objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: unlockedOrDefaultColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: unlockedOrDefaultColor.g
+      value: 0.4968058
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: unlockedOrDefaultColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: keyColors.Array.data[0].b
+      value: 0.009653866
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: keyColors.Array.data[0].g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: keyColors.Array.data[0].r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3643483783539177040, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1139,6 +1163,30 @@ PrefabInstance:
     - target: {fileID: 2211969485205518943, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
       propertyPath: m_TagString
       value: sprite_left
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: unlockedOrDefaultColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: unlockedOrDefaultColor.g
+      value: 0.10618603
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: unlockedOrDefaultColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: keyColors.Array.data[0].b
+      value: 0.087605834
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: keyColors.Array.data[0].g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2992308871642462270, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
+      propertyPath: keyColors.Array.data[0].r
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3643483783539177040, guid: a8287d3ed9aff0149b11a857cc2ca6f2, type: 3}
       propertyPath: m_Sprite
