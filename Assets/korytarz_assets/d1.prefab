@@ -1054,6 +1054,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: puzzlebox
       objectReference: {fileID: 0}
+    - target: {fileID: 1030304711411131811, guid: 989c6ab18fee82749ba2e9d9ed4da3df, type: 3}
+      propertyPath: m_BounceIntensity
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7716649921179138688, guid: 989c6ab18fee82749ba2e9d9ed4da3df, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

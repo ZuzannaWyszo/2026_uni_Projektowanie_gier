@@ -146,10 +146,17 @@ public class korytarzInstantiate : MonoBehaviour
             if (d)
             {
                 door_data door = d.GetComponent<door_data>();
-                if (door) { door.set_keys(_lock);
-                   // Debug.Log("lock " + _lock + ", key " + _key);
+                if (door)
+                {
+                    door.set_keys(_lock);
                 }
                 else Debug.Log("door_data doesnt exist on door");
+
+                DoorKeyColor doorColor = d.GetComponentInChildren<DoorKeyColor>(true);
+                if (doorColor != null)
+                {
+                    doorColor.SetRequiredKey(_lock != 0 ? _lock : -1);
+                }
             }
         }
         private Transform find_child(GameObject b, string tag)
@@ -314,7 +321,7 @@ public class korytarzInstantiate : MonoBehaviour
 
         if (itemSpawner != null) itemSpawner.SpawnItems(Poz_start_player, lista_pozycji_korytarza);
 
-        collider_helpers(false);
+       collider_helpers(false);
 
     }
     

@@ -6,52 +6,59 @@ public class door_data : MonoBehaviour
     private Animator doorAnimator;
     private bool isOpen = false;
     public bool isUnlocked = false;
-    private int unlock_with_key; //gdy 0 to pokoj poczatkowy
+    private int unlock_with_key = -1;
 
     void Start()
     {
+        doorColliders = GetComponentsInChildren<Collider>(true);
         doorAnimator = GetComponentInChildren<Animator>(true);
-        isOpen = true;
-        doorAnimator.enabled = true;
-        SetDoorCollidersEnabled(!isOpen);
+
+        isOpen = false;
+        if (doorAnimator != null)
+            doorAnimator.enabled = true;
+
+        SetDoorCollidersEnabled(true);
     }
+
     public void ToggleDoor()
     {
         if (doorAnimator != null)
         {
-                {
+            if (!isOpen)
+            {
+                doorAnimator.SetTrigger("open");
+                doorAnimator.ResetTrigger("close");
+                isOpen = true;
+            }
+            else
+            {
+                doorAnimator.SetTrigger("close");
+                doorAnimator.ResetTrigger("open");
+                isOpen = false;
+            }
 
-                    if (isOpen)
-                    {
-                        doorAnimator.SetTrigger("open");
-                        doorAnimator.ResetTrigger("close");
-
-                    }
-                    else
-                    {
-                        doorAnimator.SetTrigger("close");
-                        doorAnimator.ResetTrigger("open");
-                    }
-                    isOpen = !isOpen;
-                }
-            
+            //SetDoorCollidersEnabled(!isOpen);
         }
-        else { Debug.Log("door animator not asigned"); }
+        else
+        {
+            Debug.Log("door animator not asigned");
+        }
     }
 
     public bool check_if_player_has_key(int player_key)
     {
-        if (player_key>= unlock_with_key)
-        {
+        if (unlock_with_key < 0)
             return true;
-        }
-        return false;
+        if (unlock_with_key == 0 && player_key == 1)
+            return true;
+        return player_key == unlock_with_key;
     }
+
     public void set_keys(int unlock_key)
     {
         this.unlock_with_key = unlock_key;
     }
-    
+
     public int get_unlock_key()
     {
         return unlock_with_key;
@@ -67,6 +74,4 @@ public class door_data : MonoBehaviour
             col.enabled = enabledState;
         }
     }
-
-
 }

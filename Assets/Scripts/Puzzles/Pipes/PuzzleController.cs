@@ -47,35 +47,41 @@ public class PuzzleController : MonoBehaviour
 
                 if (Physics.Raycast(ray, out RaycastHit hit))
                 {
-                    BasePuzzle base_puzzle = GetComponent<BasePuzzle>();
-                    //Debug.Log("hit "+hit.collider.name);
-                    
+                    LightsOutTile lightTile = hit.collider.GetComponentInParent<LightsOutTile>();
+                    if (lightTile != null)
+                    {
+                        lightTile.OnTileClicked();
+                        return;
+                    }
 
-                    
-                     //   BasePuzzle base_puzzle = hit.collider.GetComponentInParent<BasePuzzle>();
-                    
-
-                    if (base_puzzle != null)
+                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+                    if (pipe != null)
+                    {
+                        pipe.RotatePipe();
+                        PipesGenerator generator = GetComponent<PipesGenerator>();
+                        if (generator != null)
                         {
-                            //Debug.Log("found base puzzle");
-                            BasePuzzle generator = GetComponent<BasePuzzle>();
-                            if (generator != null)
+                            generator.CheckWinCondition();
+                            if (generator.isSolved)
                             {
-                                if (!generator.isSolved)
-                            {
-                                puzzle_action(hit);
-                            }
-                                
-                                generator.CheckWinCondition();
-                                if (generator.isSolved)
-                                {
-                                Debug.Log("Yay, win!");
-                                    add_key(generator.key);
-                                }
-                            
+                                add_key(generator.key);
                             }
                         }
-                    
+                    }
+                    //tutaj dodajesz swoje nowe puzzle
+                    SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
+if (slidingTile != null)
+{
+    slidingTile.OnTileClicked();
+    return;
+}
+                    MemoryTile memoryTile = hit.collider.GetComponentInParent<MemoryTile>();
+                    if (memoryTile != null)
+                    {
+                        memoryTile.OnTileClicked();
+                        return;
+                    }
+                    //
                 }
             }
         }
@@ -89,37 +95,30 @@ public class PuzzleController : MonoBehaviour
 
                 if (Physics.Raycast(ray, out RaycastHit hit, dystansKlikniecia))
                 {
-                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
 
-                    if (hit.collider.gameObject == this.gameObject || (pipe != null && pipe.transform.IsChildOf(transform)))
+                    //tutaj dodajesz swoje nowe puzzle
+                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
+                    LightsOutTile lightTile = hit.collider.GetComponentInParent<LightsOutTile>();
+                    SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
+                    MemoryTile memoryTile = hit.collider.GetComponentInParent<MemoryTile>();
+                    //
+
+                    if (hit.collider.gameObject == this.gameObject || //i tutaj do warunku LUB
+                        (pipe != null && pipe.transform.IsChildOf(transform)) ||
+                        (lightTile != null && lightTile.transform.IsChildOf(transform)) ||
+                            (slidingTile != null && slidingTile.transform.IsChildOf(transform)) ||
+                            (memoryTile != null && memoryTile.transform.IsChildOf(transform))
+                            )
                     {
                         EnterPuzzle();
                     }
+
                 }
             }
         }
     }
 
-    void puzzle_action(RaycastHit element)
-    {
-         //pipe puzzle 
-        if (element.collider.GetComponentInParent<PipePiece>())
-        {
-            PipePiece el = element.collider.GetComponentInParent<PipePiece>();
-            el.RotatePipe();
-        }
-        //simon says puzzle
-        else if(element.collider.GetComponentInParent<SimonSays_btn>())
-        {
-            SimonSays_btn el = element.collider.GetComponentInParent<SimonSays_btn>();
-            el.click_button();
-        }
-        else { Debug.Log(" no puzzle scripts found on object "); }
-        
-    }
-   
-
-    void EnterPuzzle()
+     void EnterPuzzle()
      {
         isInPuzzle = true;
          puzzleCamera.Priority = 20;
@@ -161,6 +160,7 @@ public class PuzzleController : MonoBehaviour
             if (inventory.key < key && key != -1)
             {
                 inventory.key = key;
+                Debug.Log("set inventory key to "+key);
             }
             else if (key != -1)
             {

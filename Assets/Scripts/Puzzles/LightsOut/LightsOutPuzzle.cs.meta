@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e9b8577da3b706f4396487ac6b344650
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - inventory: {instanceID: 0}
+  - mainRoomSpawnPoint: {instanceID: 0}
+  - tilePrefab: {fileID: 1042955396701976282, guid: 4d2ff0d3ce3bc8d44954f5bad25b2625, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
