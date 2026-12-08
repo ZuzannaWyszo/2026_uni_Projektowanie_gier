@@ -298,7 +298,7 @@ public class HotbarController : MonoBehaviour
         if (TryAddKeyCardToFreeSlot(newKey))
             return;
 
-        Debug.Log("Inventory is full — auto-dropping key card " + newKey);
+        //Debug.Log("Inventory is full — auto-dropping key card " + newKey);
         SpawnDroppedWorldObject(key_item, newKey);
     }
 
@@ -311,7 +311,7 @@ public class HotbarController : MonoBehaviour
         {
             if (items[i] == item)
             {
-                Debug.Log("You have " + item.itemName + " in your inventory already");
+                //Debug.Log("You have " + item.itemName + " in your inventory already");
                 return false;
             }
         }
@@ -321,14 +321,14 @@ public class HotbarController : MonoBehaviour
         {
             items[freeSlot] = item;
             slotKeyIds[freeSlot] = -1;
-            Debug.Log(item.itemName + " added");
+            //Debug.Log(item.itemName + " added");
             UpdateUI();
             if (freeSlot == selectedSlot)
                 UpdateHeldItem();
             return true;
         }
 
-        Debug.Log("Inventory is full");
+        //Debug.Log("Inventory is full");
         return false;
     }
 

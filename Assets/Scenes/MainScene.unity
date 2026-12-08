@@ -1201,7 +1201,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "ctrl+click dla widoku admin\nw Admin:\nx- nowy korytarz \nz- wyjscie z
     admin\n\nsterowanie: \nE - podnie\u015B\nclick - otw\xF3rz (drzwi), u\u017Cyj
-    (zagadki)\nQ -  wyrzu\u0107 przedmiot\nspace - mrugni\u0119cie"
+    (zagadki)\nQ -  wyrzu\u0107 przedmiot\nspace - mrugni\u0119cie\nK - reset poziomu"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
