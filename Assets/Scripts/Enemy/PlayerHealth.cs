@@ -24,7 +24,7 @@ public class PlayerHealth : MonoBehaviour
         // Tymczasowo
         if (Input.GetKeyDown(KeyCode.K))
         {
-            TakeDamage(50);
+            TakeDamage(100);
         }
     }
 
@@ -44,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
         lastHitTime = Time.time;
         currentHealth = Mathf.Max(0, currentHealth - amount);
 
-        Debug.Log($"Player HP: {currentHealth}/{maxHealth}");
+        //Debug.Log($"Player HP: {currentHealth}/{maxHealth}");
 
         if (currentHealth <= 0)
         {
@@ -58,7 +58,7 @@ public void Heal(int amount)
     {
         if (isDead || amount <= 0) return;
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
-        Debug.Log($"Restore health. HP: {currentHealth}/{maxHealth}");
+        //Debug.Log($"Restore health. HP: {currentHealth}/{maxHealth}");
     }
 
     void Die()
@@ -66,7 +66,7 @@ public void Heal(int amount)
         if (isDead) return;
         isDead = true;
 
-        Debug.Log("Player dead. Restart the level");
+        //Debug.Log("Player dead. Restart the level");
 
         if (fpsController != null)
             fpsController.enabled = false;
