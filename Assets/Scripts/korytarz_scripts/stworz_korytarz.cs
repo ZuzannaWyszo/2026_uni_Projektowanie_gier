@@ -43,7 +43,15 @@ public class korytarzInstantiate : MonoBehaviour
 
     void Start()
     {
-        data_pokoje.Add(new typ_pokoj(p1, 7));
+        int targetRooms = 7;
+
+        if (GameSessionConfig.Instance != null)
+        {
+            targetRooms = GameSessionConfig.Instance.startingRoomsCount;
+        }
+
+        data_pokoje.Add(new typ_pokoj(p1, targetRooms));
+        // data_pokoje.Add(new typ_pokoj(p1, 7));
         //data_pokoje.Add(new typ_pokoj(p2, 2));
         //data_pokoje.Add(new typ_pokoj(p3, 5));
 
