@@ -47,23 +47,32 @@ public class PuzzleController : MonoBehaviour
 
                 if (Physics.Raycast(ray, out RaycastHit hit))
                 {
-                    Debug.Log("hit "+hit.collider.name);
-                    puzzle_action(hit);
+                    BasePuzzle base_puzzle = GetComponent<BasePuzzle>();
+                    //Debug.Log("hit "+hit.collider.name);
+                    
 
                     
-                        BasePuzzle base_puzzle = hit.collider.GetComponentInParent<BasePuzzle>();
-                        
-                        if (base_puzzle != null)
+                     //   BasePuzzle base_puzzle = hit.collider.GetComponentInParent<BasePuzzle>();
+                    
+
+                    if (base_puzzle != null)
                         {
-                            
+                            //Debug.Log("found base puzzle");
                             BasePuzzle generator = GetComponent<BasePuzzle>();
                             if (generator != null)
                             {
+                                if (!generator.isSolved)
+                            {
+                                puzzle_action(hit);
+                            }
+                                
                                 generator.CheckWinCondition();
                                 if (generator.isSolved)
                                 {
+                                Debug.Log("Yay, win!");
                                     add_key(generator.key);
                                 }
+                            
                             }
                         }
                     
@@ -100,9 +109,10 @@ public class PuzzleController : MonoBehaviour
             el.RotatePipe();
         }
         //simon says puzzle
-        else if(element.collider.GetComponentInParent<PipePiece>())
+        else if(element.collider.GetComponentInParent<SimonSays_btn>())
         {
-
+            SimonSays_btn el = element.collider.GetComponentInParent<SimonSays_btn>();
+            el.click_button();
         }
         else { Debug.Log(" no puzzle scripts found on object "); }
         

@@ -1,76 +1,108 @@
+using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using Unity.VisualScripting;
+
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class simonSays : BasePuzzle
 {
     public int width = 7;
     public int height = 7;
     public float tileSize = 0.42f;
-    public int ile_kolorow = 4;
+    public int ile_kolorow = 5;
 
     public GameObject button;
 
-    private int[,] gridConnections; 
-    private bool[,] visited;
-    public PipePiece[,] gridPipes;
+    public Dictionary<int, GameObject> colors = new Dictionary<int, GameObject>();
+    public GameObject button_main;
+    System.Random rnd = new System.Random();
+    public List<int> puzzle_order= new List<int>();
+    public List<int> player_order = new List<int>();
+    public List<GameObject> nodes= new List<GameObject>();
+    public int current_lvl;
+    public GameObject node;
+    public int order_length=5;
+
+
+
 
     void Start()
     {
         GeneratePuzzle();
+        order_length = 5;
     }
 
     public void GeneratePuzzle()
     {
-        gridConnections = new int[width, height];
-        visited = new bool[width, height];
 
-        BuildMaze(ile_kolorow);
-
-        //SpawnTiles();
+        order_length = 5;
+        ile_kolorow = 5;
+        BuildButtons(ile_kolorow);
     }
 
-    void BuildMaze(int x)
+   
+    //works
+    void BuildButtons(int x)
     {
+        
+        colors.Clear();
         float angle= 360 / x;
         Vector3 box_size = get_box_size();
-        Vector3 pos = new Vector3(0, -box_size.y/2, 0);
-
+        Vector3 pos = transform.position;
         if (button)
         {
-            for (int i = 0; i < x; i++)
+            for (int i = -1; i < x; i++)
             {
                 GameObject click_button = Instantiate(button, pos, Quaternion.identity);
-                click_button.GetComponent<SimonSays_btn>().set_radius_angle(1,i*angle);
-
-
+                colors[i] = click_button;
+                if (click_button.GetComponent<SimonSays_btn>())
+                {
+                    if (colors[i] != null)
+                    {
+                        SimonSays_btn btn=click_button.GetComponent<SimonSays_btn>();
+                        if (btn != null)
+                        {
+                            if (i != -1)
+                            {
+                                btn.set_radius_angle(0.8f, i * angle, Color.HSVToRGB((float)(i) / (float)(x), 1f, 1f), i,this);
+                            }
+                            else
+                            {
+                                btn.set_radius_angle(0, 0, new UnityEngine.Color(0,0,0), i,this);
+                            }
+                        }
+                        else { Debug.Log("cant find simonSays_btn"); }
+                    }
+                    else { Debug.Log("no color"); }
+                }
             }
         }
-        else { Debug.Log("error"); }
+        else { Debug.Log("error button"); }
+        puzzle_reset();
 
-
-        /*visited[x, y] = true;
-        int[] dirs = { 0, 1, 2, 3 };
-
-        for (int i = 0; i < dirs.Length; i++)
+        if (node)
         {
-            int rnd = Random.Range(i, dirs.Length);
-            int temp = dirs[i];
-            dirs[i] = dirs[rnd];
-            dirs[rnd] = temp;
-        }
-
-        foreach (int dir in dirs)
-        {
-            int nx = x + (dir == 1 ? 1 : (dir == 3 ? -1 : 0));
-            int ny = y + (dir == 0 ? 1 : (dir == 2 ? -1 : 0));
-
-            if (nx >= 0 && nx < width && ny >= 0 && ny < height && !visited[nx, ny])
+            float offset = 0.25f;
+            pos += new Vector3(-(offset) *order_length/2, box_size.y / 2, 0f);
+            
+            for(int i = 0; i < order_length; i++)
             {
-                gridConnections[x, y] |= (1 << dir);
-                gridConnections[nx, ny] |= (1 << ((dir + 2) % 4));
-                BuildMaze(nx, ny);
+                
+                GameObject node_temp = Instantiate(node, pos, Quaternion.identity);
+                pos += new Vector3(offset, 0f, 0f);
+                nodes.Add( node_temp);
+                node_color(Color.red, i);
+
             }
-        }*/
+        }
+        else { Debug.Log("error node"); }
+
     }
+
+    ///works
     private Vector3 get_box_size()
     {        
         if (GetComponent<Collider>())
@@ -82,132 +114,140 @@ public class simonSays : BasePuzzle
     }
     public override bool CheckWinCondition()
     {
+        if (check_correct_order())
+        {
+           
+            if (player_order.Count == puzzle_order.Count)
+            {
+                //Debug.Log("win!");
+                isSolved = true;
+                return true;
+            }
+            else { 
+                //Debug.Log("So far so good!");
+                
+                }
+            
+        }
+        else if (player_order.Count == 0 )
+        {
+            blink_hints();
+            
+        }
+        else
+        {
+            puzzle_reset();
+            
+        }
+        if (player_order.Count >= current_lvl)
+        {
+            
+            player_order.Clear();
+            
+            current_lvl++;
+            Debug.Log("next level! " + current_lvl);
+
+        }
         return false;
     }
 
-    /*void SpawnTiles()
+    //works
+    public List<UnityEngine.Color> blink_hints()
     {
-        gridPipes = new PipePiece[width, height]; 
-        float boardWidth = 0.9f;
-        float localTileSize = boardWidth / width;
-        float startX = -((width - 1) * localTileSize) / 2f;
-        float startY = ((height - 1) * localTileSize) / 2f;
 
-        for (int x = 0; x < width; x++)
+        int current = current_lvl;
+        List<UnityEngine.Color> temp = new List<UnityEngine.Color>();
+        if (current <= puzzle_order.Count)
         {
-            for (int y = 0; y < height; y++)
+            for (int j = 0; j < current; j++)
             {
-                int mask = gridConnections[x, y];
-                GameObject prefabToSpawn;
-                int targetRotation;
+                temp.Add(colors[puzzle_order[j]].GetComponent<SimonSays_btn>().myColor);
 
-                DetermineTileType(mask, out prefabToSpawn, out targetRotation);
-
-                if (prefabToSpawn != null)
-                {
-                    GameObject tileObj = Instantiate(prefabToSpawn, transform);
-                    tileObj.transform.localPosition = new Vector3(
-                        startX + (x * localTileSize),
-                        startY - (y * localTileSize),
-                        -0.52f
-                    );
-                    tileObj.transform.localScale = new Vector3(localTileSize, localTileSize, 1f);
-
-                    PipePiece pipe = tileObj.GetComponent<PipePiece>();
-                    if (pipe != null)
-                    {
-                        pipe.SetRotation(targetRotation);
-
-                        int randomRotations = Random.Range(0, 4);
-                        for (int r = 0; r < randomRotations; r++)
-                        {
-                            pipe.RotatePipe();
-                        }
-
-                        gridPipes[x, y] = pipe;
-                    }
-                }
             }
         }
+        //colors[-1].GetComponent<SimonSays_btn>().color_waiter_main(temp);
+        //Debug.Log("hints, " + temp.Count);
+        return temp;
+        
     }
-
-    void DetermineTileType(int mask, out GameObject prefab, out int rotation)
+    
+    public bool check_correct_order()
     {
-        int count = 0;
-        for (int i = 0; i < 4; i++) if ((mask & (1 << i)) != 0) count++;
+        int current = player_order.Count;
 
-        prefab = null;
-        rotation = 0;
-
-        if (count == 1) 
+        if (current-1 >= 0 && player_order.Count<= puzzle_order.Count)
         {
-            prefab = prefabEnd;
-            if ((mask & 1) != 0) rotation = 0;
-            else if ((mask & 2) != 0) rotation = 90;
-            else if ((mask & 4) != 0) rotation = 180;
-            else if ((mask & 8) != 0) rotation = 270;
-        }
-        else if (count == 2)
-        {
-            if ((mask & 5) == 5 || (mask & 10) == 10) 
+            for (int i = 0; i < current; i++)
             {
-                prefab = prefabStraight;
-                rotation = ((mask & 5) == 5) ? 0 : 90;
-            }
-            else 
-            {
-                prefab = prefabCorner;
-                if ((mask & 3) == 3) rotation = 0;     
-                else if ((mask & 6) == 6) rotation = 90;   
-                else if ((mask & 12) == 12) rotation = 180;
-                else if ((mask & 9) == 9) rotation = 270; 
-            }
-        }
-        else if (count == 3) 
-        {
-            prefab = prefabT;
-            if ((mask & 14) == 14) rotation = 90;   
-            else if ((mask & 13) == 13) rotation = 180; 
-            else if ((mask & 11) == 11) rotation = 270; 
-            else if ((mask & 7) == 7) rotation = 0;   
-        }
-    }
-
-    public bool CheckWinCondition()
-    {
-        if (gridPipes == null || isSolved) return false; 
-
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
-            {
-                PipePiece current = gridPipes[x, y];
-                if (current == null) return false;
-
-                bool hasRight = current.HasConnectionInDirection(1);
-                if (x < width - 1)
+                if(player_order[i] != puzzle_order[i])
                 {
-                    bool neighborHasLeft = gridPipes[x + 1, y].HasConnectionInDirection(3);
-                    if (hasRight != neighborHasLeft) return false;
+                    //Debug.Log("Whoops... try again!");
+                    return false;
                 }
-                else if (hasRight) return false;
-
-                bool hasBottom = current.HasConnectionInDirection(2);
-                if (y < height - 1)
-                {
-                    bool neighborHasTop = gridPipes[x, y + 1].HasConnectionInDirection(0);
-                    if (hasBottom != neighborHasTop) return false;
-                }
-                else if (hasBottom) return false;
-
-                if (x == 0 && current.HasConnectionInDirection(3)) return false;
-                if (y == 0 && current.HasConnectionInDirection(0)) return false;
+                node_color(Color.green, current - 1);
             }
         }
+        else if(player_order.Count > puzzle_order.Count)
+        {
+            Debug.Log("player list too long");
+        }
+        else { //Debug.Log("order lists are empty"); 
+            return false; }
 
-        OnPuzzleSolved();
+
+        
         return true;
-    }*/
 
+    }
+    public void puzzle_reset()
+    {
+        //Debug.Log("------reset-----");
+        player_order.Clear();
+        puzzle_order = new_color_order(order_length);
+        foreach(int i in colors.Keys)
+        {
+            colors[i].GetComponent<SimonSays_btn>().reset_flicker();
+            
+        }
+        for(int i=0;i<nodes.Count;i++)
+        {
+            node_color(Color.red, i);
+        }
+        blink_hints();
+        current_lvl = 1;
+
+
+    }
+
+    
+    private void node_color(Color color, int i)
+    {
+        if (i < nodes.Count)
+        {
+            if (nodes[i].GetComponent<Renderer>())
+            {
+                nodes[i].GetComponent<Renderer>().material.color = color;
+            }
+            else { Debug.Log("node has no renderer"); }
+        }
+        
+    }
+
+    //works
+    public List<int> new_color_order(int amount)
+    {
+        List<int> temp= new List<int>();
+        string str = "";
+        int rand = 0;
+
+        for (int i = 0; i < amount; i++)
+        {
+            rand = rnd.Next(ile_kolorow );
+            str += " "+ rand;
+            temp.Add(rand);
+        }
+        return temp;
+
+    }
 
 }

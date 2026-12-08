@@ -795,6 +795,13 @@ MonoBehaviour:
   tileSize: 0.42
   ile_kolorow: 4
   button: {fileID: 7280856944848753145, guid: 67374816c7adcbc4a97f8a147cbfe982, type: 3}
+  button_main: {fileID: 0}
+  puzzle_order: 
+  player_order: 
+  nodes: []
+  current_lvl: 0
+  node: {fileID: 559112442511745915, guid: 4c7faf60ff26de84a85b915f635f6611, type: 3}
+  order_length: 5
 --- !u!1 &641288952
 GameObject:
   m_ObjectHideFlags: 0
@@ -2135,6 +2142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::main
   k_bez_drzwi: {fileID: 1171072309350103000, guid: 158718e8d381e6e408471d9b4812045e, type: 3}
   k_z_drzwi: {fileID: 2948033646459394453, guid: 309082fdf3838b24097b82e7f1e06338, type: 3}
+  liczba_pokoi: 0
   przeciwnik: {fileID: 2923321886664787373, guid: bc502e06dc6873746a827a371fb73267, type: 3}
   p1: {fileID: 1171072309350103000, guid: fe26203636b98344598ffdcf2fa5a65b, type: 3}
   itemSpawner: {fileID: 1351024417}
@@ -2199,7 +2207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7716649921179138688, guid: 989c6ab18fee82749ba2e9d9ed4da3df, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -11.62
       objectReference: {fileID: 0}
     - target: {fileID: 7716649921179138688, guid: 989c6ab18fee82749ba2e9d9ed4da3df, type: 3}
       propertyPath: m_LocalRotation.w
