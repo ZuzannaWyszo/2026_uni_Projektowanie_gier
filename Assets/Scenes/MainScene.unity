@@ -385,11 +385,40 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyPrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 3519914686411241626, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: moveSpeed
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: hauntDuration
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
       propertyPath: screenDimOverlay
       value: 
       objectReference: {fileID: 1303063582}
-    m_RemovedComponents: []
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: spawnHeightOffset
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: timeBetweenHaunts
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: maxMoveStepPerFrame
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: debugSpawnNearPlayerInRoom
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3519914686411241626, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1630,10 +1659,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaminaController
   staminaBar: {fileID: 1895928607}
   maxStamina: 100
-  drainRate: 25
+  drainRate: 40
   regenRate: 15
   normalColor: {r: 1, g: 1, b: 1, a: 1}
-  exhaustedColor: {r: 1, g: 1, b: 1, a: 1}
+  exhaustedColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 1}
 --- !u!114 &973405386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1647,7 +1676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBobbing
   cameraTarget: {fileID: 1102898509}
-  idleAmplitude: 0.02
+  idleAmplitude: 0.05
   idleFrequency: 1.5
   walkAmplitude: 0.1
   walkFrequency: 12
@@ -1683,7 +1712,7 @@ MonoBehaviour:
   blinkBarFill: {fileID: 2020302305}
   blinkSlider: {fileID: 0}
   maxBlinkValue: 100
-  drainPerSecond: 15
+  drainPerSecond: 20
   minClosedEyeDuration: 0.25
   blinkFadeDuration: 0.06
   drainFasterWhileHoldingSpace: 0
