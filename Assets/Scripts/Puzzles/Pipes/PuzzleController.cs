@@ -58,14 +58,10 @@ public class PuzzleController : MonoBehaviour
                     if (pipe != null)
                     {
                         pipe.RotatePipe();
-                        PipesGenerator generator = GetComponent<PipesGenerator>();
+                        PipesGenerator generator = GetComponentInParent<PipesGenerator>();
                         if (generator != null)
                         {
                             generator.CheckWinCondition();
-                            if (generator.isSolved)
-                            {
-                                add_key(generator.key);
-                            }
                         }
                     }
                     //tutaj dodajesz swoje nowe puzzle
