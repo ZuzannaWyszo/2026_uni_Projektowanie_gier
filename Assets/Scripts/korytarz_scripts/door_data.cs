@@ -8,6 +8,8 @@ public class door_data : MonoBehaviour
     public bool isUnlocked = false;
     private int unlock_with_key = -1;
 
+    public bool IsOpen => isOpen;
+
     void Start()
     {
         doorColliders = GetComponentsInChildren<Collider>(true);
@@ -26,6 +28,7 @@ public class door_data : MonoBehaviour
         {
             if (!isOpen)
             {
+                isUnlocked = true; 
                 doorAnimator.SetTrigger("open");
                 doorAnimator.ResetTrigger("close");
                 isOpen = true;
@@ -44,7 +47,13 @@ public class door_data : MonoBehaviour
             Debug.Log("door animator not asigned");
         }
     }
+    public void OpenByEnemy()
+    {
+        if (!isUnlocked || isOpen)
+            return;
 
+        ToggleDoor();
+    }
     public bool check_if_player_has_key(int player_key)
     {
         if (unlock_with_key < 0)
@@ -57,6 +66,7 @@ public class door_data : MonoBehaviour
     public void set_keys(int unlock_key)
     {
         this.unlock_with_key = unlock_key;
+        this.isUnlocked = (unlock_key <= 0);
     }
 
     public int get_unlock_key()
@@ -74,4 +84,6 @@ public class door_data : MonoBehaviour
             col.enabled = enabledState;
         }
     }
+
+
 }

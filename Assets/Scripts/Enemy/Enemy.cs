@@ -43,6 +43,10 @@ public class Enemy : MonoBehaviour
     public float debugSpawnOffsetDistance = 3.0f;
     public bool enableDebugLogs = true;
 
+    [Header("Door Opening")]
+    public float doorCheckDistance = 1.6f;
+    public LayerMask doorLayerMask = ~0;
+
     [Header("Screen Dim Flicker on Spawn")]
     public CanvasGroup screenDimOverlay;
     public bool dimScreenOnSpawn = true;
@@ -246,6 +250,19 @@ public class Enemy : MonoBehaviour
         screenDimOverlay.alpha = currentDimAlpha;
     }
 
+    private void CheckAndOpenDoorAhead()
+    {
+        Vector3 origin = transform.position + Vector3.up * 1.0f;
+        if (Physics.SphereCast(origin, 0.35f, transform.forward, out RaycastHit hit, 1.6f))
+        {
+            door_data door = hit.collider.GetComponentInParent<door_data>();
+            if (door != null && door.isUnlocked && !door.IsOpen)
+            {
+                door.OpenByEnemy();
+            }
+        }
+    }
+
     void Update()
     {
         UpdateScreenDim();
@@ -353,7 +370,7 @@ public class Enemy : MonoBehaviour
         {
             Vector3 moveDir = toPlayer.normalized;
             transform.rotation = Quaternion.LookRotation(moveDir);
-
+            CheckAndOpenDoorAhead();
             Vector3 step = moveDir * (moveSpeed * Time.deltaTime);
             if (step.magnitude > maxMoveStepPerFrame)
                 step = step.normalized * maxMoveStepPerFrame;
