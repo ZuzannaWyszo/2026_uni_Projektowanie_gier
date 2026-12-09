@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class BasePuzzle : MonoBehaviour
@@ -9,6 +10,7 @@ public abstract class BasePuzzle : MonoBehaviour
     public int key = -1;
     public HotbarController inventory;
 
+    
     protected virtual void OnPuzzleSolved()
     {
         if (isSolved) return;
@@ -30,4 +32,6 @@ public abstract class BasePuzzle : MonoBehaviour
             inventory.set_key(key);
         }
     }
+
+    //public abstract bool CheckWinCondition();
 }

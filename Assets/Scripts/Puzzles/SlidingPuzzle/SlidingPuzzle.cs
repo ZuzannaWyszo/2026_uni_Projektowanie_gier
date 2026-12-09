@@ -26,6 +26,7 @@ public class SlidingPuzzle : BasePuzzle
 
     void Start()
     {
+        GeneratePuzzle();
         if (spawnInMainRoomOnStart)
         {
             if (mainRoomSpawnPoint != null)

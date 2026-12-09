@@ -19,16 +19,15 @@ public class LightsOutPuzzle : BasePuzzle
 
     void Start()
     {
-        if (spawnInMainRoomOnStart)
-        {
-            if (mainRoomSpawnPoint != null)
-            {
-                transform.position = mainRoomSpawnPoint.position;
-                transform.rotation = mainRoomSpawnPoint.rotation;
-            }
-
-            GeneratePuzzle();
-        }
+        GeneratePuzzle();
+        //instance_on_board(mainRoomSpawnPoint);
+    }
+    public void instance_on_board(Transform pos)
+    {
+        transform.position = pos.position+new Vector3(0f,0f,-0.5f);
+        transform.rotation = pos.rotation;
+        transform.Rotate(new Vector3(0, 180, 0));
+        GeneratePuzzle();
     }
 
     public void GeneratePuzzle()

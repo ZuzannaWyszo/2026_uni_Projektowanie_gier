@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -34,7 +35,8 @@ public class korytarzInstantiate : MonoBehaviour
     private List<GameObject> instancje = new List<GameObject>();
     public List<Vector3> lista_pozycji_korytarza= new List<Vector3>();
 
-    private float szerokosc_korytarza = 5.38f;
+    public List<GameObject> puzzles = new List<GameObject>();
+
 
 
     System.Random rnd = new System.Random();
@@ -255,6 +257,7 @@ public class korytarzInstantiate : MonoBehaviour
 
         Vector3 pos;
         //instancjonowanie korytarza
+        int typ_pokoju=0;
         for (int i = -1; i < grid_s; i++)
         {
             Vector2 pom = new Vector2(i, -1);
@@ -278,9 +281,14 @@ public class korytarzInstantiate : MonoBehaviour
                 //pokoje
                 if (pokoje.ContainsKey(pom))
                 {
-                    set_room(new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z), pokoje[pom], pokoje.Count);
+                    set_room(new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z), pokoje[pom], pokoje.Count,typ_pokoju);
+                    if (typ_pokoju >= puzzles.Count)
+                    {
+                        typ_pokoju = 0;
+                    }
+                    else { typ_pokoju++; }
 
-                    if (pokoje[pom].location== pokoj_pocz)
+                    if (pokoje[pom].location == pokoj_pocz)
                     {
 
                         Poz_start_player = new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z);
@@ -357,6 +365,7 @@ public class korytarzInstantiate : MonoBehaviour
         else Debug.Log("player not found");
 
     }
+  
 
     public Vector3 ustaw_miejsce_przeciwnika(bool czy_losowe)
     {
@@ -486,21 +495,40 @@ public class korytarzInstantiate : MonoBehaviour
     }
 
 
-    private void set_room(Vector3 pos, _pokoj pokoj, int ile_pokoi)
+    private void set_room(Vector3 pos, _pokoj pokoj, int ile_pokoi,int t)
     {
        GameObject a = Instantiate(pokoj._p, pos, Quaternion.identity);
        pokoj.instancja_p = a;
        instancje.Add(a);
-       BasePuzzle puzzle = find_child(a, "puzzlebox").gameObject.GetComponent<BasePuzzle>();
+      
+       Transform puzzleBox = find_child(a, "puzzlebox");
+        
 
-       if (puzzle != null) { puzzle.key = pokoj._key; }
-       else Debug.Log("cant find puzzle script");
+        
+       
+        if (puzzleBox != null)
+        {
+            GameObject puzzle_i = Instantiate(puzzles[t], puzzleBox.position, Quaternion.identity,a.transform);
+           
+            BasePuzzle puzzle=puzzle_i.gameObject.GetComponent<BasePuzzle>();
+            if (puzzle != null)
+            {
+                puzzle.key = pokoj._key;
 
-       pokoj.set_door_keys();
+
+            }
+            else Debug.Log("cant find puzzle script");
+            Destroy(puzzleBox.gameObject);
+        }
+        else Debug.Log("cant find puzzlebox!");
+        //set_puzzle_type(a, t);
+        
+        pokoj.set_door_keys();
        pokoj.set_sprite_colors();
         
 
- 
+
+
     }
 
     private void print_graf(Dictionary<Vector2,float> pom,int n)

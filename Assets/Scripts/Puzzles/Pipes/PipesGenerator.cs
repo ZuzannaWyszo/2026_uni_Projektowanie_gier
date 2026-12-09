@@ -145,7 +145,7 @@ public class PipesGenerator : BasePuzzle
         }
     }
 
-    public override bool CheckWinCondition()
+    public bool CheckWinCondition()
     {
         if (gridPipes == null || isSolved) return false; 
 

@@ -54,6 +54,7 @@ public class SimonSays_btn : MonoBehaviour
             else { Debug.Log("erm... not working"); }
         }
         //color_temp.material.color = color;
+        parent_script.CheckWinCondition();
     }
     public string print_list(List<int> list)
     {

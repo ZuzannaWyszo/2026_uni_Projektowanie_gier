@@ -2,6 +2,7 @@ using UnityEngine;
 using Unity.Cinemachine;
 using StarterAssets;
 using UnityEngine.InputSystem;
+using Unity.VisualScripting;
 
 public class PuzzleController : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class PuzzleController : MonoBehaviour
     private FirstPersonController fpsController;
     private CharacterController charController;
     private bool isInPuzzle = false;
+    public int room_type = -1;
+    
 
     void Start()
     {
@@ -29,6 +32,7 @@ public class PuzzleController : MonoBehaviour
         }
         inventory = GameObject.FindGameObjectWithTag("inventory").GetComponent<HotbarController>();
         if (inventory == null) Debug.Log("cannot find inventory");
+
     }
 
     void Update()
@@ -70,15 +74,21 @@ public class PuzzleController : MonoBehaviour
                     }
                     //tutaj dodajesz swoje nowe puzzle
                     SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
-if (slidingTile != null)
-{
-    slidingTile.OnTileClicked();
-    return;
-}
+                    if (slidingTile != null)
+                    {
+                        slidingTile.OnTileClicked();
+                        return;
+                    }
                     MemoryTile memoryTile = hit.collider.GetComponentInParent<MemoryTile>();
                     if (memoryTile != null)
                     {
                         memoryTile.OnTileClicked();
+                        return;
+                    }
+                    SimonSays_btn simonSays = hit.collider.GetComponentInParent<SimonSays_btn>();
+                    if (simonSays != null)
+                    {
+                        simonSays.click_button();
                         return;
                     }
                     //
@@ -95,20 +105,9 @@ if (slidingTile != null)
 
                 if (Physics.Raycast(ray, out RaycastHit hit, dystansKlikniecia))
                 {
-
-                    //tutaj dodajesz swoje nowe puzzle
-                    PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
-                    LightsOutTile lightTile = hit.collider.GetComponentInParent<LightsOutTile>();
-                    SlidingTile slidingTile = hit.collider.GetComponentInParent<SlidingTile>();
-                    MemoryTile memoryTile = hit.collider.GetComponentInParent<MemoryTile>();
-                    //
-
-                    if (hit.collider.gameObject == this.gameObject || //i tutaj do warunku LUB
-                        (pipe != null && pipe.transform.IsChildOf(transform)) ||
-                        (lightTile != null && lightTile.transform.IsChildOf(transform)) ||
-                            (slidingTile != null && slidingTile.transform.IsChildOf(transform)) ||
-                            (memoryTile != null && memoryTile.transform.IsChildOf(transform))
-                            )
+                    
+                    BasePuzzle puzzle = hit.collider.GetComponentInParent<BasePuzzle>();
+                    if (puzzle!=null && puzzle==GetComponent<BasePuzzle>())
                     {
                         EnterPuzzle();
                     }
@@ -164,7 +163,7 @@ if (slidingTile != null)
             }
             else if (key != -1)
             {
-                Debug.Log("klucz nie zostal ustawiony");
+               // Debug.Log("klucz nie zostal ustawiony");
             }
         }
     }

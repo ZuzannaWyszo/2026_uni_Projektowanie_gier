@@ -32,7 +32,7 @@ public class simonSays : BasePuzzle
     void Start()
     {
         GeneratePuzzle();
-        order_length = 5;
+       
     }
 
     public void GeneratePuzzle()
@@ -51,12 +51,13 @@ public class simonSays : BasePuzzle
         colors.Clear();
         float angle= 360 / x;
         Vector3 box_size = get_box_size();
-        Vector3 pos = transform.position;
+        
+        Vector3 pos = transform.position+new Vector3(0f,0f,-0.25f);
         if (button)
         {
             for (int i = -1; i < x; i++)
             {
-                GameObject click_button = Instantiate(button, pos, Quaternion.identity);
+                GameObject click_button = Instantiate(button, pos, Quaternion.identity, this.transform);
                 colors[i] = click_button;
                 if (click_button.GetComponent<SimonSays_btn>())
                 {
@@ -73,6 +74,7 @@ public class simonSays : BasePuzzle
                             {
                                 btn.set_radius_angle(0, 0, new UnityEngine.Color(0,0,0), i,this);
                             }
+                            //btn.transform.localScale= new Vector3(transform.localScale);
                         }
                         else { Debug.Log("cant find simonSays_btn"); }
                     }
@@ -91,7 +93,10 @@ public class simonSays : BasePuzzle
             for(int i = 0; i < order_length; i++)
             {
                 
-                GameObject node_temp = Instantiate(node, pos, Quaternion.identity);
+                GameObject node_temp = Instantiate(node, pos, Quaternion.identity, this.transform);
+                Vector3 temp = node_temp.transform.localScale;
+                node_temp.transform.Rotate(90, 0, 0);
+                node_temp.transform.localScale = new Vector3(0.12f / transform.lossyScale.x, 0.12f/transform.lossyScale.z, 0.12f / transform.lossyScale.y);
                 pos += new Vector3(offset, 0f, 0f);
                 nodes.Add( node_temp);
                 node_color(Color.red, i);
@@ -105,22 +110,23 @@ public class simonSays : BasePuzzle
     ///works
     private Vector3 get_box_size()
     {        
-        if (GetComponent<Collider>())
+        if (GetComponentInParent<Collider>())
         {
-            return GetComponent<Collider>().bounds.size;
+            return GetComponentInParent<Collider>().bounds.size;
         }
         Debug.Log("nie mozna znalezc collider'a puzzle box'a");
         return Vector3.zero;
     }
-    public override bool CheckWinCondition()
+    public  bool CheckWinCondition()
     {
         if (check_correct_order())
         {
            
             if (player_order.Count == puzzle_order.Count)
             {
-                //Debug.Log("win!");
-                isSolved = true;
+                Debug.Log("win!");
+                OnPuzzleSolved();
+
                 return true;
             }
             else { 

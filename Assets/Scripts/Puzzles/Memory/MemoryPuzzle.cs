@@ -38,6 +38,7 @@ public class MemoryPuzzle : BasePuzzle
 
     void Start()
     {
+        GeneratePuzzle();
         if (spawnInMainRoomOnStart)
         {
             if (mainRoomSpawnPoint != null)

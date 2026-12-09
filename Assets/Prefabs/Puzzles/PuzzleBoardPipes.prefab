@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 4510303575992980956}
   - component: {fileID: 750890581765682907}
   - component: {fileID: 8631737425897860836}
-  - component: {fileID: 7976562668398190815}
   m_Layer: 0
   m_Name: PuzzleBoardPipes
   m_TagString: puzzlebox
@@ -129,28 +128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleController
   dystansKlikniecia: 10
---- !u!114 &7976562668398190815
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 934908190326001418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a846df13858dbf649b248b4c70cf3535, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PipesGenerator
-  isSolved: 0
-  key: -1
-  inventory: {fileID: 0}
-  width: 4
-  height: 4
-  tileSize: 0.42
-  prefabEnd: {fileID: 3538532118421235481, guid: 715325caf4ffc434fb34738eea1bc6aa, type: 3}
-  prefabStraight: {fileID: 3538532118421235481, guid: 51286004f5dde0c4baf6fcbbe30cf679, type: 3}
-  prefabCorner: {fileID: 3538532118421235481, guid: b67e48620cb928645ad2279d779fba58, type: 3}
-  prefabT: {fileID: 3538532118421235481, guid: 7b504ce95a314634ba3977c6e37ca228, type: 3}
+  room_type: -1
 --- !u!1 &2112998894227660044
 GameObject:
   m_ObjectHideFlags: 0
