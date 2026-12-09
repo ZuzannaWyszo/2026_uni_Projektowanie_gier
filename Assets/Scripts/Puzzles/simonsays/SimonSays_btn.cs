@@ -19,6 +19,10 @@ public class SimonSays_btn : MonoBehaviour
     {
         myColor = color;
         button_id = id;
+        if (button_id != -1)
+        {
+            my_text.enabled = false;
+        }
         button.transform.localPosition = new Vector3(radius, 0, 0);
         transform.Rotate(0.0f,0.0f, angle,Space.Self);
         //Debug.Log("rotated by "+angle+" radius of "+radius);
@@ -33,28 +37,41 @@ public class SimonSays_btn : MonoBehaviour
     }
     public void click_button()
     {
-       // Debug.Log("this button id " + button_id);
-        if (button_id != -1)
+        // Debug.Log("this button id " + button_id);
+        if (!parent_script.simon_says_buffer)
         {
-            StartCoroutine(color_waiter(new UnityEngine.Color(100, 100, 100)));
-            if (parent_script)
+            if (button_id != -1)
             {
-                parent_script.player_order.Add(button_id);
-                Debug.Log("player list: " + print_list(parent_script.player_order)+ "\npuzzle list: " + print_list(parent_script.puzzle_order) );
+                if (parent_script.player_choosing)
+                {
+                    StartCoroutine(color_waiter(new UnityEngine.Color(100, 100, 100)));
+                    if (parent_script)
+                    {
+                        parent_script.player_order.Add(button_id);
+                        //Debug.Log("player list: " + print_list(parent_script.player_order) + "\npuzzle list: " + print_list(parent_script.puzzle_order));
+                    }
+                    
+
+                }
+
             }
-            
-        }
-        else
-        {
-            if (parent_script)
+            else if (parent_script && !parent_script.player_choosing)
             {
+
+
                 parent_script.blink_hints();
                 StartCoroutine(color_waiter_main(parent_script.blink_hints()));
+
+
+
             }
-            else { Debug.Log("erm... not working"); }
+            else
+            {//Debug.Log("Doing nothin " + parent_script.player_choosing);
+            }
+            parent_script.CheckWinCondition();
+            //color_temp.material.color = color;
+
         }
-        //color_temp.material.color = color;
-        parent_script.CheckWinCondition();
     }
     public string print_list(List<int> list)
     {
@@ -72,10 +89,10 @@ public class SimonSays_btn : MonoBehaviour
         
         
             Renderer color = button.GetComponent<Renderer>();
-
             UnityEngine.Color color_temp = color.material.color;
             button.GetComponent<Renderer>().material.color = new UnityEngine.Color(100, 100, 100);
             yield return new WaitForSecondsRealtime(0.5f);
+
             button.GetComponent<Renderer>().material.color = myColor;
         
         
@@ -86,20 +103,32 @@ public class SimonSays_btn : MonoBehaviour
     {
         StartCoroutine(color_waiter(new UnityEngine.Color(0,0,0)));
     }
+    
 
     //works
     public IEnumerator color_waiter_main(List<UnityEngine.Color> colors)
     {
+
+        parent_script.simon_says_buffer = true;
+        my_text.text = "3";
+        yield return new WaitForSecondsRealtime(0.5f);
+        my_text.text = "2";
+        yield return new WaitForSecondsRealtime(0.5f);
+        my_text.text = "1";
+        yield return new WaitForSecondsRealtime(0.5f);
+        my_text.text = "";
         Renderer color = button.GetComponent<Renderer>();
         yield return new WaitForSecondsRealtime(0.5f);
         foreach (UnityEngine.Color col in colors) {
             button.GetComponent<Renderer>().material.color = col;
             yield return new WaitForSecondsRealtime(0.5f);
-            button.GetComponent<Renderer>().material.color = new UnityEngine.Color(0, 0, 0);
+            button.GetComponent<Renderer>().material.color = new UnityEngine.Color(100,100, 100);
             yield return new WaitForSecondsRealtime(0.5f);
         }
 
-        button.GetComponent<Renderer>().material.color = new UnityEngine.Color(0,0,0);
+        button.GetComponent<Renderer>().material.color = new UnityEngine.Color(100,100,100);
+        parent_script.simon_says_buffer=false;
+        parent_script.player_choosing = true;
     }
 
 

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using Unity.VisualScripting;
-
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
@@ -24,7 +24,9 @@ public class simonSays : BasePuzzle
     public List<GameObject> nodes= new List<GameObject>();
     public int current_lvl;
     public GameObject node;
-    public int order_length=5;
+    public int order_length=3;
+    public bool simon_says_buffer = false; //czeka az sie wykona pokazanie sekwencji srodkowego buttona 
+    public bool player_choosing = false; //czeka az gracz wi
 
 
 
@@ -38,8 +40,8 @@ public class simonSays : BasePuzzle
     public void GeneratePuzzle()
     {
 
-        order_length = 5;
-        ile_kolorow = 5;
+        //order_length = 5;
+        //ile_kolorow = 5;
         BuildButtons(ile_kolorow);
     }
 
@@ -69,10 +71,11 @@ public class simonSays : BasePuzzle
                             if (i != -1)
                             {
                                 btn.set_radius_angle(0.8f, i * angle, Color.HSVToRGB((float)(i) / (float)(x), 1f, 1f), i,this);
+                                button_main = click_button;
                             }
                             else
                             {
-                                btn.set_radius_angle(0, 0, new UnityEngine.Color(0,0,0), i,this);
+                                btn.set_radius_angle(0, 0, new UnityEngine.Color(100,100,100), i,this);
                             }
                             //btn.transform.localScale= new Vector3(transform.localScale);
                         }
@@ -125,8 +128,9 @@ public class simonSays : BasePuzzle
             if (player_order.Count == puzzle_order.Count)
             {
                 Debug.Log("win!");
+                simon_says_buffer = true;
                 OnPuzzleSolved();
-
+                
                 return true;
             }
             else { 
@@ -137,6 +141,7 @@ public class simonSays : BasePuzzle
         }
         else if (player_order.Count == 0 )
         {
+            player_choosing = false;
             blink_hints();
             
         }
@@ -149,9 +154,10 @@ public class simonSays : BasePuzzle
         {
             
             player_order.Clear();
-            
+            player_choosing = false;
             current_lvl++;
-            Debug.Log("next level! " + current_lvl);
+            colors[-1].GetComponent<SimonSays_btn>().my_text.text = "GO";
+            //Debug.Log("next level! " + current_lvl);
 
         }
         return false;
@@ -210,9 +216,15 @@ public class simonSays : BasePuzzle
         //Debug.Log("------reset-----");
         player_order.Clear();
         puzzle_order = new_color_order(order_length);
-        foreach(int i in colors.Keys)
+        
+        foreach (int i in colors.Keys)
         {
+           
             colors[i].GetComponent<SimonSays_btn>().reset_flicker();
+            if (i == -1)
+            {
+                colors[i].GetComponent<SimonSays_btn>().my_text.text = "GO";
+            }
             
         }
         for(int i=0;i<nodes.Count;i++)
@@ -220,8 +232,10 @@ public class simonSays : BasePuzzle
             node_color(Color.red, i);
         }
         blink_hints();
+        player_choosing = false;
+        simon_says_buffer = false;
         current_lvl = 1;
-
+        
 
     }
 

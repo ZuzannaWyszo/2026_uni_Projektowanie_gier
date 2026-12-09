@@ -257,8 +257,10 @@ public class SlidingPuzzle : BasePuzzle
 
     public void CheckWinCondition()
     {
+        
         if (!isSolved && IsBoardSolved())
         {
+            Debug.Log("win");
             OnPuzzleSolved();
         }
     }

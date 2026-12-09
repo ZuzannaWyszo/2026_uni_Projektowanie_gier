@@ -17,6 +17,7 @@ public class PuzzleController : MonoBehaviour
     private CharacterController charController;
     private bool isInPuzzle = false;
     public int room_type = -1;
+
     
 
     void Start()
