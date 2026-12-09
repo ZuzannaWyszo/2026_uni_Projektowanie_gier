@@ -36,7 +36,6 @@ public class korytarzInstantiate : MonoBehaviour
     public List<GameObject> puzzles = new List<GameObject>();
     private Dictionary<int,Vector3> checkPoints = new Dictionary<int,Vector3>();
     private Vector3 current_checkpoint;
-    public int ile_checkpoint;
 
 
     System.Random rnd = new System.Random();
@@ -63,10 +62,6 @@ public class korytarzInstantiate : MonoBehaviour
             current_checkpoint = checkPoints[i];
             Debug.Log("new checkpoint set to " + current_checkpoint);
         }
-    }
-    public Vector3 get_checkpoint()
-    {
-        return current_checkpoint;
     }
     public class typ_pokoj
     {
