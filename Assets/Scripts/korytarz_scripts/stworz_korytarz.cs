@@ -21,13 +21,11 @@ public class korytarzInstantiate : MonoBehaviour
     public GameObject k_bez_drzwi;
     public GameObject k_z_drzwi;
     public int liczba_pokoi; 
-    public GameObject przeciwnik;
 
     public GameObject p1;
     public WorldItemSpawner itemSpawner;
     public int liczba_pomiedzy;
     public int liczba_drzwi;
-    public Vector3 Player_start;
     public Vector3 Poz_start;
     public Vector3 Poz_start_player;
     private bool pierwsze;
@@ -36,7 +34,9 @@ public class korytarzInstantiate : MonoBehaviour
     public List<Vector3> lista_pozycji_korytarza= new List<Vector3>();
 
     public List<GameObject> puzzles = new List<GameObject>();
-
+    private Dictionary<int,Vector3> checkPoints = new Dictionary<int,Vector3>();
+    private Vector3 current_checkpoint;
+    public int ile_checkpoint;
 
 
     System.Random rnd = new System.Random();
@@ -56,7 +56,18 @@ public class korytarzInstantiate : MonoBehaviour
 
     }
     
-
+    public void new_checkpoint(int i)
+    {
+        if (checkPoints.ContainsKey(i))
+        {
+            current_checkpoint = checkPoints[i];
+            Debug.Log("new checkpoint set to " + current_checkpoint);
+        }
+    }
+    public Vector3 get_checkpoint()
+    {
+        return current_checkpoint;
+    }
     public class typ_pokoj
     {
         public GameObject p;
@@ -379,7 +390,7 @@ public class korytarzInstantiate : MonoBehaviour
         Debug.Log("wyolosowana pozycja " + pos);
         return lista_pozycji_korytarza[pos];
     }
-    public void ustaw_przeciwnik(Vector3 pos)
+    /*public void ustaw_przeciwnik(Vector3 pos)
     {
         if (przeciwnik != null)
         {
@@ -393,7 +404,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         else Debug.Log("przeciwnik not found");
 
-    }
+    }*/
 
     private void adjust_doors(GameObject b, Dictionary<Vector2, float> graf_grid, Vector2 pom)
     {
