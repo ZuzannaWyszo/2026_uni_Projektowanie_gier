@@ -160,4 +160,6 @@ public class LightsOutPuzzle : BasePuzzle
             OnPuzzleSolved();
         }
     }
+    
+
 }

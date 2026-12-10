@@ -122,11 +122,11 @@ public class SimonSays_btn : MonoBehaviour
         foreach (UnityEngine.Color col in colors) {
             button.GetComponent<Renderer>().material.color = col;
             yield return new WaitForSecondsRealtime(0.5f);
-            button.GetComponent<Renderer>().material.color = new UnityEngine.Color(100,100, 100);
+            button.GetComponent<Renderer>().material.color = UnityEngine.Color.gray;
             yield return new WaitForSecondsRealtime(0.5f);
         }
 
-        button.GetComponent<Renderer>().material.color = new UnityEngine.Color(100,100,100);
+        button.GetComponent<Renderer>().material.color = UnityEngine.Color.gray;
         parent_script.simon_says_buffer=false;
         parent_script.player_choosing = true;
     }

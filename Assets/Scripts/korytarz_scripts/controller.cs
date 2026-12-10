@@ -71,7 +71,7 @@ public class RaycastController : MonoBehaviour
 
                         if (hit.collider.gameObject.CompareTag("door_btn") || hit.collider.gameObject.CompareTag("door"))
                         {
-                            Debug.Log("hit door");
+                            //Debug.Log("hit door");
                             door_data door = hit.collider.gameObject.GetComponentInParent<door_data>();
                             
                             if (door != null)

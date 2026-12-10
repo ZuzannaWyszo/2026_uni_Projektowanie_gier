@@ -75,7 +75,7 @@ public class simonSays : BasePuzzle
                             }
                             else
                             {
-                                btn.set_radius_angle(0, 0, new UnityEngine.Color(100,100,100), i,this);
+                                btn.set_radius_angle(0, 0, UnityEngine.Color.gray, i,this);
                             }
                             //btn.transform.localScale= new Vector3(transform.localScale);
                         }

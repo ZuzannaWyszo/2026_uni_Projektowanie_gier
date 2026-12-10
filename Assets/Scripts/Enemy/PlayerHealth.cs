@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using StarterAssets;
+using System.Collections.Generic;
+
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -18,6 +20,9 @@ public class PlayerHealth : MonoBehaviour
     private bool isDead = false;
     private FirstPersonController fpsController;
     private StarterAssetsInputs starterInputs;
+
+    [Header("tracking puzzles")]
+    public List<GameObject> niezapisane_puzle;
 
     void Update()
     {
@@ -90,5 +95,14 @@ public void Heal(int amount)
 
         Scene currentScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(currentScene.buildIndex);
+    }
+
+    public void return_to_checkpoint()
+    {
+        foreach(GameObject GO in niezapisane_puzle)
+        {
+            Vector3 position= GO.transform.position;
+
+        }
     }
 }
