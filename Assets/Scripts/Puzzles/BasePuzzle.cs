@@ -9,6 +9,8 @@ public abstract class BasePuzzle : MonoBehaviour
     [Header("Klucz uzyskany po spelnieniu zagadki")]
     public int key = -1;
     public HotbarController inventory;
+    public korytarzInstantiate korytarz;
+    public GameObject restart_prefab;
 
     
     protected virtual void OnPuzzleSolved()
@@ -31,7 +33,23 @@ public abstract class BasePuzzle : MonoBehaviour
         {
             inventory.set_key(key);
         }
+
+        
+        
+        korytarz = FindFirstObjectByType<korytarzInstantiate>();
+        if (korytarz != null)
+        {
+            if (this.GetComponentInParent<BoxCollider>())
+            {
+                GameObject room= GetComponentInParent<BoxCollider>().gameObject;
+                korytarz.AddRoomDone(room);
+            }
+            else { Debug.Log("did not find parent room of solved puzzle"); }
+        }
     }
 
-    //public abstract bool CheckWinCondition();
+    
+
+
+
 }
