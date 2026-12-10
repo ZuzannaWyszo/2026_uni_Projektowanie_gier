@@ -39,7 +39,11 @@ public class korytarzInstantiate : MonoBehaviour
     private Dictionary<int, Vector3> checkPoints = new Dictionary<int, Vector3>();
     private Vector3 current_checkpoint;
     public int ile_checkpoints;
+    public _pokoj final_room;
 
+    public GameObject enemy;
+    public GameObject finale_instance;
+    public bool gameFinished=false;
     
 
 
@@ -56,6 +60,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         //stworz_korytwarz();
         stworz_korytarz_z_graf();
+        gameFinished = false;
 
 
 
@@ -193,10 +198,12 @@ public class korytarzInstantiate : MonoBehaviour
     public void stworz_korytarz_z_graf()
     {
         //resetowanie 
+
         HotbarController inventory = GameObject.FindGameObjectWithTag("inventory").GetComponent<HotbarController>();
         if (inventory == null) Debug.Log("cannot find inventory");
         else inventory.key = -1;
         destroy_korytarz();
+        gameFinished = false;
 
         //int ile_pokoi = ilePokoi();
         int ile_pokoi = liczba_pokoi;
@@ -280,6 +287,7 @@ public class korytarzInstantiate : MonoBehaviour
                     pokoje[pokoj]._key = key;
                     pokoje[pokoj].set_colors(pokoje.Count);
                     pokoje_wszystkie.Add(pokoje[pokoj]);
+                    final_room = pokoje[pokoj];
                 }
                 else Debug.Log("nie istnieje pokoj " + pokoj);
             }
@@ -583,21 +591,50 @@ public class korytarzInstantiate : MonoBehaviour
     }
 
 
-    public void destroy_korytarz()
+    public void destroy_korytarz(bool except_final_room =false)
     {
-
-        foreach (GameObject var in instancje)
+        if (!except_final_room)
         {
-            Destroy(var);
+            foreach (GameObject var in instancje)
+            {
+                Destroy(var);
+            }
+            pokoje_wszystkie.Clear();
+            if (itemSpawner != null) itemSpawner.ClearSpawnedItems();
+            instancje.Clear();
+            lista_pozycji_korytarza.Clear();
+            pokoje_nieZapisane.Clear();
         }
-        pokoje_wszystkie.Clear();
-        if (itemSpawner != null) itemSpawner.ClearSpawnedItems();
-        instancje.Clear();
-        lista_pozycji_korytarza.Clear();
-        pokoje_nieZapisane.Clear();
+        else
+        {
+            foreach (GameObject var in instancje)
+            {
+                if (var != final_room.instancja_p)
+                {
+                    Destroy(var);
+                }
+            }
+            pokoje_wszystkie.Clear();
+            if (itemSpawner != null) itemSpawner.ClearSpawnedItems();
+            instancje.Clear();
+            instancje.Add(final_room.instancja_p);
+            lista_pozycji_korytarza.Clear();
+            pokoje_nieZapisane.Clear();
+            enemy.SetActive(false);
+        }
 
 
 
+    }
+
+    public void finish_procedure()
+    {
+        destroy_korytarz(true);
+        if (finale_instance)
+        {
+            Instantiate(finale_instance,final_room.location_v3,Quaternion.identity);
+        }
+        
     }
 
     public void AddRoomDone(int puzzle_key)

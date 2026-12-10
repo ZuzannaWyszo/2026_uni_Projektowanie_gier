@@ -39,6 +39,12 @@ public abstract class BasePuzzle : MonoBehaviour
         if (korytarz != null)
         {
             korytarz.AddRoomDone(key);
+
+            if (key == korytarz.final_room._key) //gdy pokoj jest ostatni
+            {
+                korytarz.finish_procedure();
+                Debug.Log("You've finished the game!<3");
+            }
             /*if (this.GetComponentInParent<BoxCollider>())
             {
                 GameObject room= GetComponentInParent<BoxCollider>().gameObject;
