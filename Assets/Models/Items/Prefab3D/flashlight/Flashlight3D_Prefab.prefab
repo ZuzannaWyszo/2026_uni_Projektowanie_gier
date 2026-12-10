@@ -66,10 +66,14 @@ MonoBehaviour:
   pickupRange: 2
   selectSlotOnPickup: 1
   setCollidersToTrigger: 1
+  disableLightsOnGround: 1
   handPromptUI: {fileID: 0}
   preferredHandName: PickupHandIcon
   preferredHandTag: pickup_hand
-  disableLightsOnGround: 1
+  enableIdleAnimation: 1
+  floatAmplitude: 0.08
+  floatFrequency: 2
+  rotationSpeed: 45
 --- !u!65 &1212314086868482691
 BoxCollider:
   m_ObjectHideFlags: 0

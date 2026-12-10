@@ -220,8 +220,9 @@ MonoBehaviour:
   isSolved: 0
   key: -1
   inventory: {fileID: 0}
-  width: 5
-  height: 5
+  korytarz: {fileID: 0}
+  width: 3
+  height: 3
   tileSize: 0.42
   prefabEnd: {fileID: 3538532118421235481, guid: 715325caf4ffc434fb34738eea1bc6aa, type: 3}
   prefabStraight: {fileID: 3538532118421235481, guid: 51286004f5dde0c4baf6fcbbe30cf679, type: 3}

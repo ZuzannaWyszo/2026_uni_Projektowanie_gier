@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class WorldItemSpawner : MonoBehaviour
@@ -20,6 +21,10 @@ public class WorldItemSpawner : MonoBehaviour
 
     private readonly List<GameObject> spawnedObjects = new List<GameObject>();
 
+    public List<GameObject>  get_spawnedObjects()
+    {
+        return spawnedObjects;
+    }
     void Awake()
     {
         if (corridorGenerator == null)
@@ -37,6 +42,7 @@ public class WorldItemSpawner : MonoBehaviour
         }
         spawnedObjects.Clear();
     }
+    
 
     public void SpawnItems(Vector3 startPlayerPos, List<Vector3> corridorPoints)
     {
@@ -65,8 +71,10 @@ public class WorldItemSpawner : MonoBehaviour
 
             if (entry.spawnInStartRoom)
             {
+                Debug.Log("spawning in start room");
                 Vector3 pos = startPlayerPos + entry.localOffset;
                 GameObject obj = Instantiate(entry.pickupPrefab, pos, Quaternion.identity);
+                
                 spawnedObjects.Add(obj);
                 continue;
             }
@@ -83,6 +91,7 @@ public class WorldItemSpawner : MonoBehaviour
                 pool.RemoveAt(idx);
 
                 GameObject obj = Instantiate(entry.pickupPrefab, pos, Quaternion.identity);
+                
                 spawnedObjects.Add(obj);
             }
         }

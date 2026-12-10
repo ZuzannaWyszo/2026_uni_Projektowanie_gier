@@ -15,6 +15,7 @@ public class RaycastController : MonoBehaviour
     private EventSystem eventSystem;
     public CinemachineCamera AdminCamera;
     private korytarzInstantiate korytarz_script;
+    public PlayerHealth health_script; 
 
     private bool AdminView = false;
     void Start()
@@ -82,7 +83,7 @@ public class RaycastController : MonoBehaviour
                                     {
                                         //door.isUnlocked = true;
                                         door.ToggleDoor();
-                                        Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otworzyles drzwi o zamku " + door.get_unlock_key());
+                                        //Debug.Log("masz klucz " + inventory.GetHeldKeyId() + ", otworzyles drzwi o zamku " + door.get_unlock_key());
                                     }
                                     else Debug.Log("masz klucz "+ inventory.GetHeldKeyId() + ", potrzebujesz klucza rownego lub wiekszego niz "+door.get_unlock_key());
                                 }
@@ -96,6 +97,18 @@ public class RaycastController : MonoBehaviour
                             else
                             {
                                 Debug.Log("button not found");
+                            }
+                        }
+                        else if (hit.collider.gameObject.CompareTag("saver") )
+                        {
+
+                            if (health_script) {
+                                health_script.save_data(hit.collider.transform.position);
+                                Destroy(hit.collider.gameObject);
+                            }
+                            else
+                            {
+                                Debug.Log("no health script assigned in inspector");
                             }
                         }
                     }

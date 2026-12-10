@@ -40,6 +40,8 @@ public class korytarzInstantiate : MonoBehaviour
     private Vector3 current_checkpoint;
     public int ile_checkpoints;
 
+    
+
 
     System.Random rnd = new System.Random();
 
@@ -60,13 +62,9 @@ public class korytarzInstantiate : MonoBehaviour
 
     }
 
-    public void new_checkpoint(int i)
+    public void new_checkpoint(Vector3 pos)
     {
-        if (checkPoints.ContainsKey(i))
-        {
-            current_checkpoint = checkPoints[i];
-            Debug.Log("new checkpoint set to " + current_checkpoint);
-        }
+        current_checkpoint = pos;
     }
     public Vector3 get_checkpoint()
     {
@@ -366,6 +364,7 @@ public class korytarzInstantiate : MonoBehaviour
         if (itemSpawner != null) itemSpawner.SpawnItems(Poz_start_player, lista_pozycji_korytarza);
 
         collider_helpers(false);
+        current_checkpoint = Poz_start_player;
 
     }
 
@@ -382,7 +381,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
     }
 
-    private void ustaw_gracz(Vector3 pos)
+    public void ustaw_gracz(Vector3 pos)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
@@ -412,7 +411,7 @@ public class korytarzInstantiate : MonoBehaviour
         }
         if (!czy_losowe) return lista_pozycji_korytarza[0];
         int pos = rnd.Next(lista_pozycji_korytarza.Count);
-        Debug.Log("wyolosowana pozycja " + pos);
+        //Debug.Log("wyolosowana pozycja " + pos);
         return lista_pozycji_korytarza[pos];
     }
 
@@ -601,24 +600,22 @@ public class korytarzInstantiate : MonoBehaviour
 
     }
 
-    public void AddRoomDone(GameObject room)
+    public void AddRoomDone(int puzzle_key)
     {
         foreach (_pokoj p in pokoje_wszystkie)
         {
-            if (p.instancja_p == room)
+            if (p._key == puzzle_key)
             {
                 Debug.Log("Dodajemy ten pokoj do pokoi skonczonych ale nie zapisanych!");
 
                 pokoje_nieZapisane.Add(p);
-                Debug.Log("instancja istnieje w liscie. usuwamy istniejacy pokoj");
-                Destroy(p.instancja_p);
-                Debug.Log("stawiamy go na nowo");
-                set_room(p);
+                //Debug.Log("instancja istnieje w liscie. usuwamy istniejacy pokoj");
+                
 
             }
         }
     }
-    public void ResetUnsavedRooms()
+    public void ResetUnsavedRooms_and_GetKeys()
     {
         foreach (_pokoj p in pokoje_nieZapisane)
         {
@@ -630,6 +627,10 @@ public class korytarzInstantiate : MonoBehaviour
 
 
         }
+        pokoje_nieZapisane.Clear();
+    }
+    public void save_rooms()
+    {
         pokoje_nieZapisane.Clear();
     }
 

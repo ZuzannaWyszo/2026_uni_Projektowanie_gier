@@ -1,6 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class HotbarController : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class HotbarController : MonoBehaviour
     public Image[] itemIcons;
 
     public ItemData[] items = new ItemData[5];
+    
 
     public int key = -1;
     public ItemData key_item;
@@ -33,6 +35,9 @@ public class HotbarController : MonoBehaviour
     private int selectedSlot = 0;
     private GameObject currentHeldObject;
     private int[] slotKeyIds;
+
+    //for saving
+    public Dictionary<Vector3,GameObject> unsaved_picked_up_items = new Dictionary<Vector3, GameObject>();
 
     void Awake()
     {

@@ -19,6 +19,8 @@ TagManager:
   - inventory
   - text_helper
   - item_spawn
+  - saver
+  - spawned_item
   layers:
   - Default
   - TransparentFX

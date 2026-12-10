@@ -127,7 +127,7 @@ public class simonSays : BasePuzzle
            
             if (player_order.Count == puzzle_order.Count)
             {
-                Debug.Log("win!");
+                //Debug.Log("win!");
                 simon_says_buffer = true;
                 OnPuzzleSolved();
                 
