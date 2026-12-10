@@ -288,7 +288,7 @@ public class korytarzInstantiate : MonoBehaviour
                 if (pokoje.ContainsKey(pom))
                 {
                     set_room(new Vector3(Poz_start.x + buffer_x, Poz_start.y, buffer_z), pokoje[pom], pokoje.Count,typ_pokoju);
-                    if (typ_pokoju >= puzzles.Count)
+                    if (typ_pokoju >= puzzles.Count-1)
                     {
                         typ_pokoju = 0;
                     }

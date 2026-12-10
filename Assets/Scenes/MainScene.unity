@@ -2138,12 +2138,10 @@ MonoBehaviour:
   k_bez_drzwi: {fileID: 1171072309350103000, guid: 158718e8d381e6e408471d9b4812045e, type: 3}
   k_z_drzwi: {fileID: 2948033646459394453, guid: 309082fdf3838b24097b82e7f1e06338, type: 3}
   liczba_pokoi: 5
-  przeciwnik: {fileID: 2923321886664787373, guid: bc502e06dc6873746a827a371fb73267, type: 3}
   p1: {fileID: 1171072309350103000, guid: fe26203636b98344598ffdcf2fa5a65b, type: 3}
   itemSpawner: {fileID: 1351024417}
   liczba_pomiedzy: 2
   liczba_drzwi: 2
-  Player_start: {x: 0, y: 0, z: 0}
   Poz_start: {x: 0, y: 0, z: 0}
   Poz_start_player: {x: 0, y: 0, z: 0}
   lista_pozycji_korytarza: []
@@ -2152,7 +2150,7 @@ MonoBehaviour:
   - {fileID: 2143569280528925388, guid: e7b0bc31c99535742bcaf57e4198d932, type: 3}
   - {fileID: 934908190326001418, guid: e253f54300bcb5940a58a2e5fe60e983, type: 3}
   - {fileID: 934908190326001418, guid: 4e48e81b21f54324f948e0cca4ba3805, type: 3}
-  - {fileID: 8181365937470605889, guid: 063bb62aed646a043b8fc8ddb2eae513, type: 3}
+  - {fileID: 934908190326001418, guid: d9fedf8437a77434cb50e63537ef40b5, type: 3}
 --- !u!114 &1351024416
 MonoBehaviour:
   m_ObjectHideFlags: 0
