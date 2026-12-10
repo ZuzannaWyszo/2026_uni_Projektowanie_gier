@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleController
   dystansKlikniecia: 10
+  room_type: -1
 --- !u!114 &3487539311676776281
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,10 +63,11 @@ MonoBehaviour:
   isSolved: 0
   key: 1
   inventory: {fileID: 0}
+  korytarz: {fileID: 0}
   spawnInMainRoomOnStart: 0
   mainRoomSpawnPoint: {fileID: 0}
-  width: 5
-  height: 5
+  width: 2
+  height: 3
   boardWidth: 1.1
   localZ: -0.52
   tileScaleMultiplier: 0.88
