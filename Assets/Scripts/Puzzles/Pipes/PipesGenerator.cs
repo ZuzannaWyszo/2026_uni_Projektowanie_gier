@@ -21,6 +21,7 @@ public class PipesGenerator : BasePuzzle
     }
 private void ApplyDifficultySettings()
 {
+    
     if (GameSessionConfig.Instance == null)
         return;
 

@@ -65,7 +65,7 @@ public class korytarzInstantiate : MonoBehaviour
     public class typ_pokoj
     {
         public GameObject p;
-        public int ilosc; // ilosc pokoi, -1 jezeli dowolna ilosc
+        public int ilosc;
         public typ_pokoj(GameObject p, int ilosc)
         {
             this.p = p;
@@ -78,11 +78,12 @@ public class korytarzInstantiate : MonoBehaviour
         public GameObject _p;
         public GameObject instancja_p;
 
+        public string puzzleName = "";
         public int id;
         public Vector2 location;
         public Vector3 location_v3;
-        public int _key = 0;  // <- ID obiejktow jakie mozna otrzymac po rozwiazaniu zagadki
-        public int _lock = 0; // <- ID objektu ktory odblokowuje do pokoju drzwi (gdy = 0 to nie potrzeba klucza)
+        public int _key = 0;
+        public int _lock = 0;
         public Color key_color;
         public Color lock_color;
         public bool checkpoint = false;
@@ -135,6 +136,22 @@ public class korytarzInstantiate : MonoBehaviour
             }
         }
 
+        public void set_puzzle_label()
+        {
+            if (instancja_p == null)
+                return;
+
+            Transform puzzleInfoObj = find_child(instancja_p, "puzzle_admin_plane");
+            if (puzzleInfoObj != null)
+            {
+                TextMeshPro tmp = puzzleInfoObj.GetComponentInChildren<TextMeshPro>(true);
+                if (tmp != null)
+                {
+                    tmp.text = puzzleName;
+                }
+            }
+        }
+
         public void set_door_keys()
         {
             door_key(find_child(instancja_p, "door_left"));
@@ -176,7 +193,6 @@ public class korytarzInstantiate : MonoBehaviour
 
     public void stworz_korytarz_z_graf()
     {
-        // resetowanie
         HotbarController inventory = GameObject.FindGameObjectWithTag("inventory").GetComponent<HotbarController>();
         if (inventory == null) Debug.Log("cannot find inventory");
         else inventory.key = -1;
@@ -313,7 +329,6 @@ public class korytarzInstantiate : MonoBehaviour
             }
         }
 
-        // losowanie checkpointow po wygenerowaniu pozycji korytarza
         if (lista_pozycji_korytarza.Count > 0)
         {
             for (int i = 0; i < ile_checkpoints; i++)
@@ -476,10 +491,34 @@ public class korytarzInstantiate : MonoBehaviour
         pokoj.instancja_p = a;
         instancje.Add(a);
 
+        switch (pokoj.typ_puzli)
+        {
+            case 0:
+                pokoj.puzzleName = "Simon Says";
+                break;
+            case 1:
+                pokoj.puzzleName = "Pipes";
+                break;
+            case 2:
+                pokoj.puzzleName = "Lights Out";
+                break;
+            case 3:
+                pokoj.puzzleName = "Memory";
+                break;
+            case 4:
+                pokoj.puzzleName = "Sliding";
+                break;
+            default:
+                pokoj.puzzleName = (puzzles != null && pokoj.typ_puzli >= 0 && pokoj.typ_puzli < puzzles.Count && puzzles[pokoj.typ_puzli] != null)
+                    ? puzzles[pokoj.typ_puzli].name
+                    : "None";
+                break;
+        }
+
         Transform puzzleBox = find_child(a, "puzzlebox");
         if (puzzleBox != null)
         {
-            if (puzzles.Count > pokoj.typ_puzli)
+            if (puzzles.Count > pokoj.typ_puzli && pokoj.typ_puzli >= 0)
             {
                 GameObject puzzle_i = Instantiate(puzzles[pokoj.typ_puzli], puzzleBox.position, Quaternion.identity, a.transform);
                 if (pokoj.typ_puzli == 4)
@@ -501,6 +540,7 @@ public class korytarzInstantiate : MonoBehaviour
 
         pokoj.set_door_keys();
         pokoj.set_sprite_colors();
+        pokoj.set_puzzle_label();
     }
 
     private Vector3 get_width(GameObject pom)

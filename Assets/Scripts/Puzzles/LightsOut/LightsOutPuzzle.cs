@@ -24,8 +24,11 @@ public class LightsOutPuzzle : BasePuzzle
     }
     private void ApplyDifficultySettings()
 {
+    if (GameSessionConfig.Instance == null)
+        return;
      switch (GameSessionConfig.Instance.currentDifficulty)
     {
+        
         case GameDifficulty.Easy:
         width = 3;
         height = 4;
@@ -33,15 +36,15 @@ public class LightsOutPuzzle : BasePuzzle
             break;
 
         case GameDifficulty.Normal:
-              width = 5;
-        height = 5;
+              width = 3;
+        height = 4;
         scrambleMoves = 10;
             break;
 
         case GameDifficulty.Hard:
-             width = 7;
-        height = 7;
-        scrambleMoves = 10;
+             width = 5;
+        height = 5;
+        scrambleMoves = 15;
             break;
     }
 }

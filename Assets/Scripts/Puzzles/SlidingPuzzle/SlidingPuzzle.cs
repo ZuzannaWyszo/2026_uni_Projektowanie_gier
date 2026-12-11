@@ -40,6 +40,8 @@ public class SlidingPuzzle : BasePuzzle
     }
 private void ApplyDifficultySettings()
 {
+    if (GameSessionConfig.Instance == null)
+        return;
      switch (GameSessionConfig.Instance.currentDifficulty)
     {
         case GameDifficulty.Easy:
@@ -49,15 +51,15 @@ private void ApplyDifficultySettings()
             break;
 
         case GameDifficulty.Normal:
-  width = 7;
-        height = 7;
-        scrambleMoves = 8;
+  width = 6;
+        height = 6;
+        scrambleMoves = 10;
             break;
 
         case GameDifficulty.Hard:
-  width = 10;
-        height = 10;
-        scrambleMoves = 10;
+  width = 6;
+        height = 6;
+        scrambleMoves = 150;
             break;
     }
    

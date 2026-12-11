@@ -52,6 +52,8 @@ public class MemoryPuzzle : BasePuzzle
     }
 private void ApplyDifficultySettings()
 {
+    if (GameSessionConfig.Instance == null)
+        return;
      switch (GameSessionConfig.Instance.currentDifficulty)
     {
         case GameDifficulty.Easy:

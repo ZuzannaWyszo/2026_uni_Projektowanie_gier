@@ -21,6 +21,7 @@ TagManager:
   - item_spawn
   - saver
   - spawned_item
+  - puzzle_admin_plane
   layers:
   - Default
   - TransparentFX
