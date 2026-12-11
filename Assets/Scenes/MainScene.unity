@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.2830189, g: 0.24697402, b: 0.24697402, a: 1}
+  m_AmbientSkyColor: {r: 0.20754719, g: 0.1771983, b: 0.1771983, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -712,6 +712,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -69.633865
       objectReference: {fileID: 0}
+    - target: {fileID: 3214868772164575747, guid: 301175f5ce1081d4bbfedfafa51e5b69, type: 3}
+      propertyPath: polishText
+      value: "LPM - Otw\xF3rz drzwi / rozwi\u0105\u017C"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214868772164575747, guid: 301175f5ce1081d4bbfedfafa51e5b69, type: 3}
+      propertyPath: englishText
+      value: LMB - Open door / solve
+      objectReference: {fileID: 0}
     - target: {fileID: 3603825696613763346, guid: 301175f5ce1081d4bbfedfafa51e5b69, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -925,7 +933,7 @@ PrefabInstance:
     - {fileID: 9160229161629402612, guid: 301175f5ce1081d4bbfedfafa51e5b69, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3603825696613763346, guid: 301175f5ce1081d4bbfedfafa51e5b69, type: 3}
-      insertIndex: -1
+      insertIndex: 6
       addedObject: {fileID: 864486728}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 301175f5ce1081d4bbfedfafa51e5b69, type: 3}
@@ -1344,8 +1352,16 @@ PrefabInstance:
       value: EnemyPrefab
       objectReference: {fileID: 0}
     - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: moveSpeed
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
       propertyPath: hauntDuration
-      value: 20
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: timeBetweenHaunts
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

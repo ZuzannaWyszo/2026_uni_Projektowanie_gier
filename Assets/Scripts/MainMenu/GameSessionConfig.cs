@@ -7,6 +7,13 @@ public enum GameLanguage
     English
 }
 
+public enum GameDifficulty
+{
+    Easy,
+    Normal,
+    Hard
+}
+
 public class GameSessionConfig : MonoBehaviour
 {
     public static GameSessionConfig Instance { get; private set; }
@@ -20,7 +27,11 @@ public class GameSessionConfig : MonoBehaviour
     [Header("Język")]
     public GameLanguage currentLanguage = GameLanguage.Polish;
 
+    [Header("Poziom trudności")]
+    public GameDifficulty currentDifficulty = GameDifficulty.Normal;
+
     public event Action OnLanguageChanged;
+    public event Action<GameDifficulty> OnDifficultyChanged;
 
     void Awake()
     {
@@ -35,6 +46,7 @@ public class GameSessionConfig : MonoBehaviour
 
         currentLanguage = (GameLanguage)PlayerPrefs.GetInt("GameLanguage", (int)GameLanguage.Polish);
         startingRoomsCount = PlayerPrefs.GetInt("StartingRoomsCount", 5);
+        currentDifficulty = (GameDifficulty)PlayerPrefs.GetInt("GameDifficulty", (int)GameDifficulty.Normal);
     }
 
     public void SetStartingRooms(int rooms)
@@ -42,6 +54,14 @@ public class GameSessionConfig : MonoBehaviour
         startingRoomsCount = Mathf.Max(1, rooms);
         PlayerPrefs.SetInt("StartingRoomsCount", startingRoomsCount);
         PlayerPrefs.Save();
+    }
+
+    public void SetDifficulty(GameDifficulty difficulty)
+    {
+        currentDifficulty = difficulty;
+        PlayerPrefs.SetInt("GameDifficulty", (int)currentDifficulty);
+        PlayerPrefs.Save();
+        OnDifficultyChanged?.Invoke(currentDifficulty);
     }
 
     public void SetLanguage(GameLanguage language)

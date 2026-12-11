@@ -11,6 +11,43 @@ public class Enemy : MonoBehaviour
         Hunting
     }
 
+    [System.Serializable]
+public struct EnemyDifficultyPreset
+{
+    public float timeBetweenHaunts;
+    public float hauntDuration;
+    public float moveSpeed;
+    public float minSpawnDistance;
+    public float maxSpawnDistance;
+}
+
+[Header("Difficulty Presets")]
+public bool applyDifficultyFromConfig = true;
+public EnemyDifficultyPreset easyPreset = new EnemyDifficultyPreset
+{
+    timeBetweenHaunts = 30f,
+    hauntDuration = 20f,
+    moveSpeed = 20f,
+    minSpawnDistance = 12f,
+    maxSpawnDistance = 40f
+};
+public EnemyDifficultyPreset normalPreset = new EnemyDifficultyPreset
+{
+    timeBetweenHaunts = 20f,
+    hauntDuration = 30f,
+    moveSpeed = 30f,
+    minSpawnDistance = 10f,
+    maxSpawnDistance = 30f
+};
+public EnemyDifficultyPreset hardPreset = new EnemyDifficultyPreset
+{
+    timeBetweenHaunts = 15,
+    hauntDuration = 40f,
+    moveSpeed = 45f,
+    minSpawnDistance = 10f,
+    maxSpawnDistance = 20f
+};
+
     [Header("Movement and Attack")]
     public float moveSpeed = 6.5f;
     public float attackRange = 1.6f;
@@ -83,12 +120,29 @@ public class Enemy : MonoBehaviour
 
         if (blinkSystem == null)
             blinkSystem = FindFirstObjectByType<BlinkSystem>();
-
+ApplyDifficultyPreset();
         currentState = enableHauntCycle ? HauntState.WaitingForExit : HauntState.Hunting;
         stateTimer = timeBetweenHaunts;
         SetEnemyVisible(!enableHauntCycle);
     }
+private void ApplyDifficultyPreset()
+{
+    if (!applyDifficultyFromConfig || GameSessionConfig.Instance == null)
+        return;
 
+    EnemyDifficultyPreset preset = GameSessionConfig.Instance.currentDifficulty switch
+    {
+        GameDifficulty.Easy => easyPreset,
+        GameDifficulty.Hard => hardPreset,
+        _ => normalPreset
+    };
+
+    timeBetweenHaunts = preset.timeBetweenHaunts;
+    hauntDuration = preset.hauntDuration;
+    moveSpeed = preset.moveSpeed;
+    minSpawnDistance = preset.minSpawnDistance;
+    maxSpawnDistance = preset.maxSpawnDistance;
+}
     void SetState(HauntState nextState)
     {
         currentState = nextState;

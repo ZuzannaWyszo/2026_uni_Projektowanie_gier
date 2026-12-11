@@ -49,6 +49,8 @@ public class MainMenuController : MonoBehaviour
         else if (rooms >= hardRooms) currentDifficultyIndex = 2;
         else currentDifficultyIndex = 1;
 
+        GameSessionConfig.Instance.SetDifficulty((GameDifficulty)currentDifficultyIndex);
+
         ShowMainPanel();
         SetupLanguageUI();
         ApplyDifficultyVisuals();
@@ -135,6 +137,7 @@ public class MainMenuController : MonoBehaviour
     public void SelectEasy()
     {
         currentDifficultyIndex = 0;
+        GameSessionConfig.Instance.SetDifficulty(GameDifficulty.Easy);
         GameSessionConfig.Instance.SetStartingRooms(easyRooms);
         ApplyDifficultyVisuals();
     }
@@ -142,6 +145,7 @@ public class MainMenuController : MonoBehaviour
     public void SelectNormal()
     {
         currentDifficultyIndex = 1;
+        GameSessionConfig.Instance.SetDifficulty(GameDifficulty.Normal);
         GameSessionConfig.Instance.SetStartingRooms(normalRooms);
         ApplyDifficultyVisuals();
     }
@@ -149,6 +153,7 @@ public class MainMenuController : MonoBehaviour
     public void SelectHard()
     {
         currentDifficultyIndex = 2;
+        GameSessionConfig.Instance.SetDifficulty(GameDifficulty.Hard);
         GameSessionConfig.Instance.SetStartingRooms(hardRooms);
         ApplyDifficultyVisuals();
     }
