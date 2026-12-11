@@ -19,9 +19,30 @@ public class PipesGenerator : BasePuzzle
     {
         GeneratePuzzle();
     }
+private void ApplyDifficultySettings()
+{
+    if (GameSessionConfig.Instance == null)
+        return;
 
+    switch (GameSessionConfig.Instance.currentDifficulty)
+    {
+        case GameDifficulty.Easy:
+            break;
+
+        case GameDifficulty.Normal:
+             width = 7;
+             height = 7;
+            break;
+
+        case GameDifficulty.Hard:
+             width = 9;
+             height = 9;
+            break;
+    }
+}
     public void GeneratePuzzle()
     {
+        ApplyDifficultySettings();
         gridConnections = new int[width, height];
         visited = new bool[width, height];
 

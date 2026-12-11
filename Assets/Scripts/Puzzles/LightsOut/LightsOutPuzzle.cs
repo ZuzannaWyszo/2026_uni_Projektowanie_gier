@@ -22,6 +22,29 @@ public class LightsOutPuzzle : BasePuzzle
         GeneratePuzzle();
         //instance_on_board(mainRoomSpawnPoint);
     }
+    private void ApplyDifficultySettings()
+{
+     switch (GameSessionConfig.Instance.currentDifficulty)
+    {
+        case GameDifficulty.Easy:
+        width = 3;
+        height = 4;
+        scrambleMoves = 6;
+            break;
+
+        case GameDifficulty.Normal:
+              width = 5;
+        height = 5;
+        scrambleMoves = 10;
+            break;
+
+        case GameDifficulty.Hard:
+             width = 7;
+        height = 7;
+        scrambleMoves = 10;
+            break;
+    }
+}
     public void instance_on_board(Transform pos)
     {
         transform.position = pos.position+new Vector3(0f,0f,-0.5f);
@@ -32,6 +55,7 @@ public class LightsOutPuzzle : BasePuzzle
 
     public void GeneratePuzzle()
     {
+        ApplyDifficultySettings();
         if (grid != null)
         {
             for (int x = 0; x < grid.GetLength(0); x++)

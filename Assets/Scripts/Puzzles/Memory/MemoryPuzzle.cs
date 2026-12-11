@@ -50,9 +50,33 @@ public class MemoryPuzzle : BasePuzzle
             GeneratePuzzle();
         }
     }
+private void ApplyDifficultySettings()
+{
+     switch (GameSessionConfig.Instance.currentDifficulty)
+    {
+        case GameDifficulty.Easy:
+        
+        width = 4;
+        height = 4;
+            break;
 
+        case GameDifficulty.Normal:
+            
+        width = 6;
+        height = 6;
+            break;
+
+        case GameDifficulty.Hard:
+             
+        width = 8;
+        height = 8;
+            break;
+    }
+   
+}
     public void GeneratePuzzle()
     {
+        ApplyDifficultySettings();
         StopAllCoroutines();
         firstSelected = null;
         secondSelected = null;

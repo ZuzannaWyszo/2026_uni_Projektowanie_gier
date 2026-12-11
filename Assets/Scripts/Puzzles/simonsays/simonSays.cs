@@ -39,13 +39,35 @@ public class simonSays : BasePuzzle
 
     public void GeneratePuzzle()
     {
-
+ApplyDifficultySettings();
         //order_length = 5;
         //ile_kolorow = 5;
         BuildButtons(ile_kolorow);
     }
 
    
+private void ApplyDifficultySettings()
+{
+    if (GameSessionConfig.Instance == null)
+        return;
+
+    switch (GameSessionConfig.Instance.currentDifficulty)
+    {
+        case GameDifficulty.Easy:
+            break;
+
+        case GameDifficulty.Normal:
+             ile_kolorow = 5;
+             order_length = 4;
+            break;
+
+        case GameDifficulty.Hard:
+             ile_kolorow = 7;
+             order_length = 6;
+            break;
+    }
+}
+
     //works
     void BuildButtons(int x)
     {

@@ -36,6 +36,8 @@ public class PuzzleController : MonoBehaviour
 
     }
 
+
+
     void Update()
     {
         if (isInPuzzle)

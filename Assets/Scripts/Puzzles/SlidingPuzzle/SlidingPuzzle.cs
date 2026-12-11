@@ -38,9 +38,33 @@ public class SlidingPuzzle : BasePuzzle
             GeneratePuzzle();
         }
     }
+private void ApplyDifficultySettings()
+{
+     switch (GameSessionConfig.Instance.currentDifficulty)
+    {
+        case GameDifficulty.Easy:
+        width = 5;
+        height = 5;
+        scrambleMoves = 6;
+            break;
 
+        case GameDifficulty.Normal:
+  width = 7;
+        height = 7;
+        scrambleMoves = 8;
+            break;
+
+        case GameDifficulty.Hard:
+  width = 10;
+        height = 10;
+        scrambleMoves = 10;
+            break;
+    }
+   
+}
     public void GeneratePuzzle()
     {
+        ApplyDifficultySettings();
         if (grid != null)
         {
             for (int x = 0; x < grid.GetLength(0); x++)
