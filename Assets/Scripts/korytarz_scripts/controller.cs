@@ -15,7 +15,7 @@ public class RaycastController : MonoBehaviour
     private EventSystem eventSystem;
     public CinemachineCamera AdminCamera;
     private korytarzInstantiate korytarz_script;
-    public float interactDistance = 3f;
+    public float interactDistance = 1.5f;
 
     private bool AdminView = false;
     void Start()

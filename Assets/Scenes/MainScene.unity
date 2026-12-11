@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.14150941, g: 0.12482198, b: 0.12482198, a: 1}
+  m_AmbientSkyColor: {r: 0.4339623, g: 0.36641157, b: 0.36641157, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -285,22 +285,6 @@ MonoBehaviour:
   key: 0
   key_item: {fileID: 11400000, guid: 91ff830c0a4a66a41930f43aa85db591, type: 2}
   defaultKeyCardPrefab: {fileID: 4700110485472514761, guid: 4947830b6634b554fb70d91fbcfd146a, type: 3}
-  keyCardPrefabs:
-  - {fileID: 901243213672358698, guid: 50e3baf98fa2f724f805d7f8b04eb9ff, type: 3}
-  - {fileID: 1531874916728125744, guid: 1afd96ad7e2314a4583fd0377fbbbf93, type: 3}
-  - {fileID: 8709817078334510444, guid: 95bed6ccb9556c24db40c547078efb6e, type: 3}
-  - {fileID: 3217308538363139962, guid: 66d3245211e29a543b6a4aefcf814b47, type: 3}
-  - {fileID: 3374094561450294568, guid: e74910cd992c23b4dac7c964486e082c, type: 3}
-  - {fileID: 2826250566392228203, guid: 19852ff151d1ce24a87ede5ef5931f37, type: 3}
-  - {fileID: 4700110485472514761, guid: 6271ce5ca80a3564fbd83c0b8d985e8e, type: 3}
-  keyCardColors:
-  - {r: 0.48235297, g: 0.20392159, b: 0.48235297, a: 0}
-  - {r: 0.48235297, g: 0.20392159, b: 0.4784314, a: 0}
-  - {r: 0.48235297, g: 0.45882356, b: 0.24313727, a: 0}
-  - {r: 0.27058825, g: 0.48235297, b: 0.32941177, a: 0}
-  - {r: 0.5019608, g: 0.16862746, b: 0.18039216, a: 0}
-  - {r: 0.16078432, g: 0.17254902, b: 0.18431373, a: 0}
-  - {r: 0.52156866, g: 0.52156866, b: 0.5254902, a: 0}
   keyCardLocalPosition: {x: 0.38, y: -0.12, z: 0.3}
   keyCardLocalEuler: {x: -10.12, y: 90, z: 0}
   keyCardLocalScale: {x: 0.15, y: 0.15, z: 0.15}
@@ -586,8 +570,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 00
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -938,8 +922,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 00
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1075,8 +1059,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 00
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2531,6 +2515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Raycastdoor
   AdminCamera: {fileID: 642165192}
+  interactDistance: 3
 --- !u!114 &1351024417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2615,8 +2600,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 00
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3295,8 +3280,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 00
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 24051d6e361994d459db948b2aaa1b6c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
