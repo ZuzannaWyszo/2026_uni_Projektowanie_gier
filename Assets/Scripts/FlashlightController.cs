@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ public class FlashlightController : MonoBehaviour
 
     private HotbarController hotbar;
     private bool isHeldByPlayer;
+    private bool isFlickering;
+    private Coroutine flickerRoutine;
 
     void Awake()
     {
@@ -22,6 +25,7 @@ public class FlashlightController : MonoBehaviour
         if (!isHeldByPlayer)
         {
             isTurnedOn = false;
+            StopFlickerIfRunning();
             if (flashlightSpotlight != null)
                 flashlightSpotlight.enabled = false;
         }
@@ -32,7 +36,7 @@ public class FlashlightController : MonoBehaviour
             if (pickup != null)
                 pickup.enabled = false;
 
-            if (flashlightSpotlight != null)
+            if (flashlightSpotlight != null && !isFlickering)
                 flashlightSpotlight.enabled = isTurnedOn;
         }
     }
@@ -44,8 +48,11 @@ public class FlashlightController : MonoBehaviour
 
     void Update()
     {
+        RefreshHeldState();
+
         if (!isHeldByPlayer)
         {
+            StopFlickerIfRunning();
             if (flashlightSpotlight != null && flashlightSpotlight.enabled)
                 flashlightSpotlight.enabled = false;
             return;
@@ -55,6 +62,54 @@ public class FlashlightController : MonoBehaviour
         {
             ToggleLight();
         }
+
+        if (flashlightSpotlight != null && !isFlickering)
+        {
+            flashlightSpotlight.enabled = isTurnedOn;
+        }
+    }
+
+    public void TriggerSpawnFlicker(float duration = 1.2f, float flickerInterval = 0.08f)
+    {
+        RefreshHeldState();
+        if (!isHeldByPlayer || flashlightSpotlight == null || !isTurnedOn)
+            return;
+
+        StopFlickerIfRunning();
+        flickerRoutine = StartCoroutine(FlickerCoroutine(duration, flickerInterval));
+    }
+
+    private IEnumerator FlickerCoroutine(float duration, float flickerInterval)
+    {
+        isFlickering = true;
+        float elapsed = 0f;
+        bool state = false;
+
+        while (elapsed < duration && isHeldByPlayer && isTurnedOn)
+        {
+            state = !state;
+            if (flashlightSpotlight != null)
+                flashlightSpotlight.enabled = state;
+
+            yield return new WaitForSeconds(flickerInterval);
+            elapsed += flickerInterval;
+        }
+
+        isFlickering = false;
+        flickerRoutine = null;
+
+        if (flashlightSpotlight != null)
+            flashlightSpotlight.enabled = isHeldByPlayer && isTurnedOn;
+    }
+
+    private void StopFlickerIfRunning()
+    {
+        if (flickerRoutine != null)
+        {
+            StopCoroutine(flickerRoutine);
+            flickerRoutine = null;
+        }
+        isFlickering = false;
     }
 
     private void RefreshHeldState()
@@ -89,7 +144,7 @@ public class FlashlightController : MonoBehaviour
     private void ToggleLight()
     {
         isTurnedOn = !isTurnedOn;
-        if (flashlightSpotlight != null)
+        if (flashlightSpotlight != null && !isFlickering)
         {
             flashlightSpotlight.enabled = isTurnedOn;
         }

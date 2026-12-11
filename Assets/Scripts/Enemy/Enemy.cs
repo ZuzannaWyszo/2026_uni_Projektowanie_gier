@@ -24,7 +24,6 @@ public class Enemy : MonoBehaviour
     public float maxSightDistance = 25f;
     public LayerMask obstacleMask = ~0;
     public BlinkSystem blinkSystem;
-    public bool drawSightDebugRay = true;
 
     [Header("Corridor Haunt Cycle")]
     public bool enableHauntCycle = true;
@@ -38,38 +37,25 @@ public class Enemy : MonoBehaviour
     [Range(0f, 1f)]
     public float spawnAvoidLookDot = 0.25f;
 
-    [Header("Debug / Test Mode")]
-    public bool debugSpawnNearPlayerInRoom = false;
-    public float debugSpawnOffsetDistance = 3.0f;
-    public bool enableDebugLogs = true;
-
     [Header("Door Opening")]
     public float doorCheckDistance = 1.6f;
     public LayerMask doorLayerMask = ~0;
 
-    [Header("Screen Dim Flicker on Spawn")]
-    public CanvasGroup screenDimOverlay;
-    public bool dimScreenOnSpawn = true;
-    [Range(0f, 1f)]
-    public float maxDimAlpha = 0.85f;
-    public float dimInDuration = 0.08f;
-    public float dimHoldDuration = 0.08f;
-    public float dimOutDuration = 0.25f;
+    [Header("Flashlight Flicker on Spawn")]
+    public bool flickerFlashlightOnSpawn = true;
+    public float spawnFlickerDuration = 1.2f;
+    public float spawnFlickerInterval = 0.08f;
 
     private Transform player;
     private Camera playerCamera;
     private PlayerHealth playerHealth;
+    private HotbarController hotbarController;
     private CharacterController controller;
     private float verticalVelocity = 0f;
 
     private HauntState currentState = HauntState.WaitingForExit;
     private float stateTimer = 0f;
     private float notLookingTimer = 0f;
-    private bool? lastLookingState = null;
-    private string lastBlockReason = "";
-
-    private float dimTimer = 0f;
-    private float currentDimAlpha = 0f;
 
     void Awake()
     {
@@ -83,6 +69,9 @@ public class Enemy : MonoBehaviour
         if (corridorGenerator == null)
             corridorGenerator = FindFirstObjectByType<korytarzInstantiate>();
 
+        if (hotbarController == null)
+            hotbarController = FindFirstObjectByType<HotbarController>();
+
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
@@ -95,31 +84,14 @@ public class Enemy : MonoBehaviour
         if (blinkSystem == null)
             blinkSystem = FindFirstObjectByType<BlinkSystem>();
 
-        if (screenDimOverlay != null)
-        {
-            screenDimOverlay.alpha = 0f;
-            screenDimOverlay.blocksRaycasts = false;
-            screenDimOverlay.interactable = false;
-        }
-
         currentState = enableHauntCycle ? HauntState.WaitingForExit : HauntState.Hunting;
         stateTimer = timeBetweenHaunts;
         SetEnemyVisible(!enableHauntCycle);
     }
 
-    void LogDebug(string msg)
-    {
-        if (enableDebugLogs)
-            Debug.Log($"[EnemyDebug] {msg}");
-    }
-
     void SetState(HauntState nextState)
     {
-        if (currentState != nextState)
-        {
-            LogDebug($"State change: {currentState} -> {nextState}");
-            currentState = nextState;
-        }
+        currentState = nextState;
     }
 
     void SetEnemyVisible(bool visible)
@@ -141,28 +113,12 @@ public class Enemy : MonoBehaviour
         notLookingTimer = 0f;
 
         if (controller != null) controller.enabled = wasEnabled;
-
-        LogDebug($"TeleportTo -> {targetPosition}");
     }
 
     bool TryGetSpawnPoint(out Vector3 result)
     {
         result = Vector3.zero;
-        if (player == null) return false;
-
-        if (debugSpawnNearPlayerInRoom)
-        {
-            Vector3 forwardFlat = player.forward;
-            forwardFlat.y = 0f;
-            if (forwardFlat.sqrMagnitude < 0.001f) forwardFlat = Vector3.forward;
-            forwardFlat.Normalize();
-
-            result = player.position + forwardFlat * debugSpawnOffsetDistance;
-            result.y = player.position.y;
-            return true;
-        }
-
-        if (corridorGenerator == null) return false;
+        if (player == null || corridorGenerator == null) return false;
 
         List<Vector3> points = corridorGenerator.lista_pozycji_korytarza;
         if (points == null || points.Count == 0) return false;
@@ -204,56 +160,29 @@ public class Enemy : MonoBehaviour
         return true;
     }
 
-    void TriggerScreenDim()
+    private void TriggerSpawnFlashlightFlicker()
     {
-        if (!dimScreenOnSpawn || screenDimOverlay == null) return;
-        dimTimer = 0.0001f;
-    }
+        if (!flickerFlashlightOnSpawn) return;
 
-    void UpdateScreenDim()
-    {
-        if (screenDimOverlay == null) return;
+        FlashlightController flashlight = null;
 
-        if (dimTimer <= 0f)
-        {
-            if (currentDimAlpha != 0f)
-            {
-                currentDimAlpha = 0f;
-                screenDimOverlay.alpha = 0f;
-            }
-            return;
-        }
+        if (hotbarController == null)
+            hotbarController = FindFirstObjectByType<HotbarController>();
 
-        dimTimer += Time.deltaTime;
-        float totalDuration = dimInDuration + dimHoldDuration + dimOutDuration;
+        if (hotbarController != null && hotbarController.itemHolder != null)
+            flashlight = hotbarController.itemHolder.GetComponentInChildren<FlashlightController>(true);
 
-        if (dimTimer <= dimInDuration)
-        {
-            float t = dimInDuration > 0f ? Mathf.Clamp01(dimTimer / dimInDuration) : 1f;
-            currentDimAlpha = Mathf.Lerp(0f, maxDimAlpha, t);
-        }
-        else if (dimTimer <= dimInDuration + dimHoldDuration)
-        {
-            currentDimAlpha = maxDimAlpha;
-        }
-        else if (dimTimer <= totalDuration)
-        {
-            float t = dimOutDuration > 0f ? Mathf.Clamp01((dimTimer - dimInDuration - dimHoldDuration) / dimOutDuration) : 1f;
-            currentDimAlpha = Mathf.Lerp(maxDimAlpha, 0f, t);
-        }
-        else
-        {
-            dimTimer = 0f;
-            currentDimAlpha = 0f;
-        }
+        if (flashlight == null)
+            flashlight = FindFirstObjectByType<FlashlightController>();
 
-        screenDimOverlay.alpha = currentDimAlpha;
+        if (flashlight != null)
+            flashlight.TriggerSpawnFlicker(spawnFlickerDuration, spawnFlickerInterval);
     }
 
     private void CheckAndOpenDoorAhead()
     {
         Vector3 origin = transform.position + Vector3.up * 1.0f;
-        if (Physics.SphereCast(origin, 0.35f, transform.forward, out RaycastHit hit, 1.6f))
+        if (Physics.SphereCast(origin, 0.35f, transform.forward, out RaycastHit hit, doorCheckDistance, doorLayerMask, QueryTriggerInteraction.Ignore))
         {
             door_data door = hit.collider.GetComponentInParent<door_data>();
             if (door != null && door.isUnlocked && !door.IsOpen)
@@ -265,8 +194,6 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        UpdateScreenDim();
-
         if (player == null) return;
         if (playerCamera == null) playerCamera = Camera.main;
 
@@ -274,13 +201,6 @@ public class Enemy : MonoBehaviour
         {
             if (currentState == HauntState.WaitingForExit)
             {
-                if (debugSpawnNearPlayerInRoom)
-                {
-                    SetState(HauntState.Cooldown);
-                    stateTimer = 1f;
-                    return;
-                }
-
                 if (corridorGenerator == null) return;
 
                 Vector3 playerXZ = new Vector3(player.position.x, 0f, player.position.z);
@@ -305,7 +225,7 @@ public class Enemy : MonoBehaviour
                         SetEnemyVisible(true);
                         SetState(HauntState.Hunting);
                         stateTimer = hauntDuration;
-                        TriggerScreenDim();
+                        TriggerSpawnFlashlightFlicker();
                     }
                     else
                     {
@@ -338,12 +258,6 @@ public class Enemy : MonoBehaviour
 
         bool playerIsBlinking = blinkSystem != null && blinkSystem.IsBlinking;
         bool lookingNow = IsPlayerLookingAtMe();
-
-        if (!lastLookingState.HasValue || lastLookingState.Value != lookingNow)
-        {
-            lastLookingState = lookingNow;
-            LogDebug($"Looking={lookingNow}, blinking={playerIsBlinking}, dist={Vector3.Distance(transform.position, player.position):F2} ({lastBlockReason})");
-        }
 
         if (lookingNow)
         {
@@ -381,7 +295,6 @@ public class Enemy : MonoBehaviour
 
         if (distance <= attackRange && playerHealth != null)
         {
-            LogDebug($"Attack triggered at dist={distance:F2}");
             playerHealth.TakeDamage(damage);
         }
     }
@@ -389,16 +302,10 @@ public class Enemy : MonoBehaviour
     bool IsPlayerLookingAtMe()
     {
         if (playerCamera == null)
-        {
-            lastBlockReason = "noCamera";
             return false;
-        }
 
         if (blinkSystem != null && blinkSystem.IsBlinking)
-        {
-            lastBlockReason = "blinking";
             return false;
-        }
 
         Vector3 camPos = playerCamera.transform.position;
         Vector3[] checkPoints = new Vector3[]
@@ -407,59 +314,34 @@ public class Enemy : MonoBehaviour
             transform.position + Vector3.up * 1.5f
         };
 
-        string lastReason = "";
-
         foreach (Vector3 targetPoint in checkPoints)
         {
             Vector3 toEnemy = targetPoint - camPos;
             float dist = toEnemy.magnitude;
 
             if (dist < 0.01f)
-            {
-                lastBlockReason = "ok_close";
                 return true;
-            }
 
             if (dist > maxSightDistance)
-            {
-                lastReason = $"tooFar({dist:F1}>{maxSightDistance})";
                 continue;
-            }
 
             Vector3 dirToEnemy = toEnemy / dist;
             float dot = Vector3.Dot(playerCamera.transform.forward, dirToEnemy);
             if (dot < viewThreshold)
-            {
-                lastReason = $"angle(dot={dot:F2}<{viewThreshold})";
                 continue;
-            }
 
             if (Physics.Raycast(camPos, dirToEnemy, out RaycastHit hit, dist, obstacleMask, QueryTriggerInteraction.Ignore))
             {
                 bool hitSelf = hit.transform == transform || hit.transform.IsChildOf(transform);
-                if (drawSightDebugRay)
-                    Debug.DrawLine(camPos, hit.point, hitSelf ? Color.green : Color.red);
-
                 if (hitSelf)
-                {
-                    lastBlockReason = "ok_hitSelf";
                     return true;
-                }
-
-                string rootName = hit.transform.root != null ? hit.transform.root.name : "none";
-                int hitLayer = hit.collider != null ? hit.collider.gameObject.layer : hit.transform.gameObject.layer;
-                lastReason = $"hit:{hit.transform.name}(root:{rootName},layer:{LayerMask.LayerToName(hitLayer)})";
             }
             else
             {
-                if (drawSightDebugRay)
-                    Debug.DrawLine(camPos, targetPoint, Color.green);
-                lastBlockReason = "ok_clear";
                 return true;
             }
         }
 
-        lastBlockReason = lastReason;
         return false;
     }
 }
