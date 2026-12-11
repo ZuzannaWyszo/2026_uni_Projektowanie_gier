@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8181365937470605889
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1814462113965893739}
+  - component: {fileID: 640462972410598510}
+  - component: {fileID: -7865273110559503697}
+  m_Layer: 0
+  m_Name: SimonSays
+  m_TagString: puzzlebox
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1814462113965893739
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8181365937470605889}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.072, y: -0.35, z: -3.27}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &640462972410598510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8181365937470605889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c214b48b4bc14b944988b3bc15991564, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleController
+  dystansKlikniecia: 10
+  room_type: -1
+--- !u!114 &-7865273110559503697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8181365937470605889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99610833744f4424f9af5e036c472cad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::simonSays
+  isSolved: 0
+  key: -1
+  inventory: {fileID: 0}
+  width: 7
+  height: 7
+  tileSize: 0.42
+  ile_kolorow: 5
+  button: {fileID: 7280856944848753145, guid: 67374816c7adcbc4a97f8a147cbfe982, type: 3}
+  button_main: {fileID: 0}
+  puzzle_order: 
+  player_order: 
+  nodes: []
+  current_lvl: 0
+  node: {fileID: 559112442511745915, guid: 4c7faf60ff26de84a85b915f635f6611, type: 3}
+  order_length: 2
+  simon_says_buffer: 0
+  player_choosing: 0

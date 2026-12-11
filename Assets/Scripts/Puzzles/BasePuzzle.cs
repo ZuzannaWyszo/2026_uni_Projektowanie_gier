@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,6 +11,7 @@ public abstract class BasePuzzle : MonoBehaviour
     [Tooltip("Zostaw -1, jeśli zagadka nie ma dawać klucza")]
     public int key = -1;
     public HotbarController inventory;
+    public korytarzInstantiate korytarz;
 
     [Header("Dowolna inna nagroda / akcja (do nadpisania w Inspektorze)")]
     public UnityEvent onPuzzleSolvedEvent;
@@ -23,9 +25,7 @@ public abstract class BasePuzzle : MonoBehaviour
             GiveKeyReward();
             Debug.Log("🎉 Zagadka rozwiązana!, otrzymujesz klucz " + key);
         }
-        onPuzzleSolvedEvent?.Invoke(); //Metoda do nadpisania jesli nagroda nie jest klucz
-
-      
+        onPuzzleSolvedEvent?.Invoke(); // Metoda do nadpisania jesli nagroda nie jest klucz
     }
 
     private void GiveKeyReward()
@@ -41,6 +41,22 @@ public abstract class BasePuzzle : MonoBehaviour
             if (inventory.key < key)
             {
                 inventory.set_key(key);
+            }
+        }
+
+        if (korytarz == null)
+        {
+            korytarz = FindFirstObjectByType<korytarzInstantiate>();
+        }
+
+        if (korytarz != null)
+        {
+            korytarz.AddRoomDone(key);
+
+            if (korytarz.final_room != null && key == korytarz.final_room._key) // gdy pokoj jest ostatni
+            {
+                korytarz.finish_procedure();
+                Debug.Log("You've finished the game!<3");
             }
         }
     }

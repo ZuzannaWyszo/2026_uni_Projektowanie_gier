@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -268,8 +269,11 @@ public class PickupItem : MonoBehaviour
 
         if (hotbar.addItem(itemData))
         {
+
             if (selectSlotOnPickup)
             {
+                hotbar.unsaved_picked_up_items[gameObject.transform.localPosition] = itemData.prefab3D;
+
                 for (int i = 0; i < hotbar.items.Length; i++)
                 {
                     if (hotbar.items[i] == itemData)
@@ -282,6 +286,11 @@ public class PickupItem : MonoBehaviour
 
             wasShowingHandForThisItem = false;
             SetHandVisible(false);
+
+            //for resetting the item if player dies and the item is not saved
+           
+
+
             Destroy(gameObject);
         }
         else

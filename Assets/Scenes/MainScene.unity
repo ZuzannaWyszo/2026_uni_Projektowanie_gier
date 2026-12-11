@@ -385,15 +385,19 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyPrefab
       objectReference: {fileID: 0}
-    - target: {fileID: 3519914686411241626, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+- target: {fileID: 2923321886664787373, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+- target: {fileID: 3519914686411241626, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+- target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
       propertyPath: moveSpeed
       value: 20
       objectReference: {fileID: 0}
-    - target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+- target: {fileID: 6084005680545424593, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
       propertyPath: hauntDuration
       value: 40
       objectReference: {fileID: 0}
@@ -1697,6 +1701,10 @@ MonoBehaviour:
   invulnerabilityTime: 1
   restartDelay: 0.25
   unlockCursorOnDeath: 0
+  korytarz: {fileID: 1351024415}
+  remembered_health: 0
+  inventory: {fileID: 0}
+  itemspawner: {fileID: 1351024417}
 --- !u!114 &973405400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2114,6 +2122,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1303063580}
   m_CullTransparentMesh: 1
+--- !u!1 &1328044950 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2923321886664787373, guid: 4354b3dcc6563ef4b80b35c0e6e6c548, type: 3}
+  m_PrefabInstance: {fileID: 106811490}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1351024412
 GameObject:
   m_ObjectHideFlags: 0
@@ -2162,15 +2175,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::main
   k_bez_drzwi: {fileID: 1171072309350103000, guid: 158718e8d381e6e408471d9b4812045e, type: 3}
   k_z_drzwi: {fileID: 2948033646459394453, guid: 309082fdf3838b24097b82e7f1e06338, type: 3}
-  przeciwnik: {fileID: 2923321886664787373, guid: bc502e06dc6873746a827a371fb73267, type: 3}
+  liczba_pokoi: 2
   p1: {fileID: 1171072309350103000, guid: fe26203636b98344598ffdcf2fa5a65b, type: 3}
   itemSpawner: {fileID: 1351024417}
-  liczba_pomiedzy: 2
-  liczba_drzwi: 2
-  Player_start: {x: 0, y: 0, z: 0}
   Poz_start: {x: 0, y: 0, z: 0}
   Poz_start_player: {x: 0, y: 0, z: 0}
   lista_pozycji_korytarza: []
+  puzzles:
+  - {fileID: 934908190326001418, guid: 3dff787b8ff789e459c1017e194aadf6, type: 3}
+  - {fileID: 2143569280528925388, guid: e7b0bc31c99535742bcaf57e4198d932, type: 3}
+  - {fileID: 934908190326001418, guid: e253f54300bcb5940a58a2e5fe60e983, type: 3}
+  - {fileID: 934908190326001418, guid: 4e48e81b21f54324f948e0cca4ba3805, type: 3}
+  - {fileID: 8181365937470605889, guid: 063bb62aed646a043b8fc8ddb2eae513, type: 3}
+  ile_checkpoints: 0
+  enemy: {fileID: 1328044950}
+  finale_instance: {fileID: 8392823572765123590, guid: 3aab403af35a72040a38550d13600c68, type: 3}
 --- !u!114 &1351024416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2184,6 +2203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Raycastdoor
   AdminCamera: {fileID: 642165192}
+  health_script: {fileID: 973405393}
 --- !u!114 &1351024417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2203,6 +2223,11 @@ MonoBehaviour:
     spawnInStartRoom: 1
     count: 1
     localOffset: {x: 2, y: -2, z: 2}
+  - label: saver
+    pickupPrefab: {fileID: 264484196418918893, guid: 421c9656fbc3a5a47a889ca69cb50553, type: 3}
+    spawnInStartRoom: 0
+    count: 2
+    localOffset: {x: 0, y: 0, z: 0}
   spawnPointTag: item_spawn
 --- !u!1 &1473574138
 GameObject:

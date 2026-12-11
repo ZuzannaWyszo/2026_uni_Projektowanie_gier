@@ -38,6 +38,7 @@ public class MemoryPuzzle : BasePuzzle
 
     void Start()
     {
+        GeneratePuzzle();
         if (spawnInMainRoomOnStart)
         {
             if (mainRoomSpawnPoint != null)
@@ -187,4 +188,5 @@ public class MemoryPuzzle : BasePuzzle
         secondSelected = null;
         isBusy = false;
     }
+    
 }

@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 99610833744f4424f9af5e036c472cad
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - inventory: {instanceID: 0}
+  - button: {fileID: 7280856944848753145, guid: 67374816c7adcbc4a97f8a147cbfe982, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

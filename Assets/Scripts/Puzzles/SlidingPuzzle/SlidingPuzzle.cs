@@ -26,6 +26,7 @@ public class SlidingPuzzle : BasePuzzle
 
     void Start()
     {
+        GeneratePuzzle();
         if (spawnInMainRoomOnStart)
         {
             if (mainRoomSpawnPoint != null)
@@ -256,8 +257,10 @@ public class SlidingPuzzle : BasePuzzle
 
     public void CheckWinCondition()
     {
+        
         if (!isSolved && IsBoardSolved())
         {
+            Debug.Log("win");
             OnPuzzleSolved();
         }
     }
