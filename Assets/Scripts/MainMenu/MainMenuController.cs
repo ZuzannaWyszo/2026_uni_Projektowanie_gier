@@ -13,6 +13,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject mainButtonsPanel;
     public GameObject difficultyPanel;
     public GameObject optionsPanel;
+    public GameObject controlPanel;
     public GameObject noSaveMessageObject;
 
     [Header("Poziom trudności (liczba pokoi)")]
@@ -25,15 +26,15 @@ public class MainMenuController : MonoBehaviour
     public Button easyButton;
     public Button mediumButton;
     public Button hardButton;
-    public Color easyColor = new Color(0.22f, 0.72f, 0.35f, 1f);   
-    public Color mediumColor = new Color(0.95f, 0.58f, 0.15f, 1f); 
-    public Color hardColor = new Color(0.85f, 0.22f, 0.22f, 1f);   
+    public Color easyColor = new Color(0.22f, 0.72f, 0.35f, 1f);
+    public Color mediumColor = new Color(0.95f, 0.58f, 0.15f, 1f);
+    public Color hardColor = new Color(0.85f, 0.22f, 0.22f, 1f);
     public Color unselectedColor = Color.white;
 
     [Header("Język")]
     public TMP_Dropdown languageDropdown;
 
-    private int currentDifficultyIndex = 1; 
+    private int currentDifficultyIndex = 1;
 
     void Start()
     {
@@ -54,13 +55,13 @@ public class MainMenuController : MonoBehaviour
         RefreshAllLocalizedTexts();
     }
 
-
     public void OnStartClicked()
     {
         if (noSaveMessageObject != null) noSaveMessageObject.SetActive(false);
         if (mainButtonsPanel != null) mainButtonsPanel.SetActive(false);
         if (difficultyPanel != null) difficultyPanel.SetActive(true);
         if (optionsPanel != null) optionsPanel.SetActive(false);
+        if (controlPanel != null) controlPanel.SetActive(false);
 
         ApplyDifficultyVisuals();
         RefreshAllLocalizedTexts();
@@ -87,8 +88,25 @@ public class MainMenuController : MonoBehaviour
         if (mainButtonsPanel != null) mainButtonsPanel.SetActive(false);
         if (difficultyPanel != null) difficultyPanel.SetActive(false);
         if (optionsPanel != null) optionsPanel.SetActive(true);
+        if (controlPanel != null) controlPanel.SetActive(false);
 
         RefreshAllLocalizedTexts();
+    }
+
+    public void OnControlsClicked()
+    {
+        if (noSaveMessageObject != null) noSaveMessageObject.SetActive(false);
+        if (mainButtonsPanel != null) mainButtonsPanel.SetActive(false);
+        if (difficultyPanel != null) difficultyPanel.SetActive(false);
+        if (optionsPanel != null) optionsPanel.SetActive(false);
+        if (controlPanel != null) controlPanel.SetActive(true);
+
+        RefreshAllLocalizedTexts();
+    }
+
+    public void OnBackFromControlsClicked()
+    {
+        OnOptionsClicked();
     }
 
     public void OnBackToMainClicked()
@@ -110,9 +128,9 @@ public class MainMenuController : MonoBehaviour
         if (mainButtonsPanel != null) mainButtonsPanel.SetActive(true);
         if (difficultyPanel != null) difficultyPanel.SetActive(false);
         if (optionsPanel != null) optionsPanel.SetActive(false);
+        if (controlPanel != null) controlPanel.SetActive(false);
         if (noSaveMessageObject != null) noSaveMessageObject.SetActive(false);
     }
-
 
     public void SelectEasy()
     {
