@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.4339623, g: 0.36641157, b: 0.36641157, a: 1}
+  m_AmbientSkyColor: {r: 0.2830189, g: 0.24697402, b: 0.24697402, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -1607,8 +1607,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "ctrl+click dla widoku admin\nw Admin:\nx- nowy korytarz \nz- wyjscie z
-    admin\n\nsterowanie: \nE - podnie\u015B\nclick - otw\xF3rz (drzwi), u\u017Cyj
-    (zagadki)\nQ -  wyrzu\u0107 przedmiot\nspace - mrugni\u0119cie\nK - reset poziomu"
+    admin\n\nsterowanie: \nE - podnie\u015B\nPPM - otw\xF3rz (drzwi), u\u017Cyj (zagadki)\nLPM
+    - w\u0142\u0105cz (latark\u0119)\nQ -  wyrzu\u0107 przedmiot\nspace - mrugni\u0119cie\nK
+    - reset poziomu \nP - zapis"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1635,8 +1636,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20.77
-  m_fontSizeBase: 20.77
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
