@@ -15,6 +15,7 @@ public class RaycastController : MonoBehaviour
     private EventSystem eventSystem;
     public CinemachineCamera AdminCamera;
     private korytarzInstantiate korytarz_script;
+    public float interactDistance = 3f;
 
     private bool AdminView = false;
     void Start()
@@ -41,6 +42,7 @@ public class RaycastController : MonoBehaviour
             if (uiModule == null || Mouse.current == null) return;
             if (Keyboard.current.xKey.wasPressedThisFrame)
             {
+                
                 korytarz_script.stworz_korytarz_z_graf();
             }
         }
@@ -65,7 +67,7 @@ public class RaycastController : MonoBehaviour
 
                     Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0f));
 
-                    if (Physics.Raycast(ray, out RaycastHit hit))
+                    if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
                     {
                         PipePiece pipe = hit.collider.GetComponentInParent<PipePiece>();
 

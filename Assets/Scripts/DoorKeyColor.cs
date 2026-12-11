@@ -1,54 +1,49 @@
+using TMPro;
 using UnityEngine;
 
 public class DoorKeyColor : MonoBehaviour
 {
     public int requiredKey = -1;
-    public Renderer doorRenderer;
-    public Color[] keyColors;
-    public Color unlockedOrDefaultColor = Color.white;
-
-    private MaterialPropertyBlock propBlock;
+    public TMP_Text[] keyNumberTexts;
+    public bool autoFindChildTexts = true;
+    public bool hideNumberWhenNoKey = true;
 
     void Awake()
     {
-        if (doorRenderer == null)
-            doorRenderer = GetComponentInChildren<Renderer>(true);
-
-        propBlock = new MaterialPropertyBlock();
-        ApplyColor();
+        FindTextsIfNeeded();
+        ApplyKeyNumber();
     }
 
     void OnValidate()
     {
-        if (doorRenderer == null)
-            doorRenderer = GetComponentInChildren<Renderer>(true);
+        FindTextsIfNeeded();
+        ApplyKeyNumber();
+    }
 
-        if (propBlock == null)
-            propBlock = new MaterialPropertyBlock();
-
-        ApplyColor();
+    private void FindTextsIfNeeded()
+    {
+        if (autoFindChildTexts && (keyNumberTexts == null || keyNumberTexts.Length == 0))
+            keyNumberTexts = GetComponentsInChildren<TMP_Text>(true);
     }
 
     public void SetRequiredKey(int newKey)
     {
         requiredKey = newKey;
-        ApplyColor();
+        ApplyKeyNumber();
     }
 
-    public void ApplyColor()
+    public void ApplyKeyNumber()
     {
-        if (doorRenderer == null) return;
+        if (keyNumberTexts == null) return;
 
-        Color targetColor = unlockedOrDefaultColor;
-        if (requiredKey >= 0 && keyColors != null && requiredKey < keyColors.Length)
+        bool showNumber = requiredKey > 0 || (!hideNumberWhenNoKey && requiredKey >= 0);
+        string label = requiredKey.ToString();
+
+        foreach (TMP_Text txt in keyNumberTexts)
         {
-            targetColor = keyColors[requiredKey];
-            targetColor.a = 1f;
+            if (txt == null) continue;
+            txt.text = showNumber ? label : string.Empty;
+            txt.gameObject.SetActive(showNumber);
         }
-
-        doorRenderer.GetPropertyBlock(propBlock);
-        propBlock.SetColor("_BaseColor", targetColor);
-        propBlock.SetColor("_Color", targetColor);
-        doorRenderer.SetPropertyBlock(propBlock);
     }
 }

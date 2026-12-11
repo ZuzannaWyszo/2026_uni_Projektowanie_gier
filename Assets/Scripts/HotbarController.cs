@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -7,14 +8,13 @@ public class HotbarController : MonoBehaviour
 {
     public Image[] slotBackgrounds;
     public Image[] itemIcons;
+    public TMP_Text[] slotNumberTexts;
 
     public ItemData[] items = new ItemData[5];
-    
 
     public int key = -1;
     public ItemData key_item;
-    public GameObject[] keyCardPrefabs;
-    public Color[] keyCardColors;
+    public GameObject defaultKeyCardPrefab;
     public Vector3 keyCardLocalPosition = new Vector3(0.38f, -0.12f, 0.3f);
     public Vector3 keyCardLocalEuler = new Vector3(-10.12f, 90f, 0f);
     public Vector3 keyCardLocalScale = new Vector3(0.15f, 0.15f, 0.15f);
@@ -36,8 +36,8 @@ public class HotbarController : MonoBehaviour
     private GameObject currentHeldObject;
     private int[] slotKeyIds;
 
-    //for saving
-    public Dictionary<Vector3,GameObject> unsaved_picked_up_items = new Dictionary<Vector3, GameObject>();
+    // for saving
+    public Dictionary<Vector3, GameObject> unsaved_picked_up_items = new Dictionary<Vector3, GameObject>();
 
     void Awake()
     {
@@ -113,6 +113,28 @@ public class HotbarController : MonoBehaviour
         }
     }
 
+    private GameObject ResolveKeyCardPrefab()
+    {
+        if (defaultKeyCardPrefab != null)
+            return defaultKeyCardPrefab;
+
+        return key_item != null ? key_item.prefab3D : null;
+    }
+
+    private void ApplyKeyNumberToObject(GameObject target, int cardKeyId, bool isKey)
+    {
+        if (target == null) return;
+
+        bool showNumber = isKey && cardKeyId >= 0;
+        string label = showNumber ? cardKeyId.ToString() : string.Empty;
+
+        foreach (TMP_Text tmp in target.GetComponentsInChildren<TMP_Text>(true))
+        {
+            tmp.text = label;
+            tmp.gameObject.SetActive(showNumber);
+        }
+    }
+
     public void SelectSlot(int index)
     {
         if (slotBackgrounds == null || slotBackgrounds.Length == 0) return;
@@ -145,11 +167,7 @@ public class HotbarController : MonoBehaviour
         bool isKey = (activeItem == key_item);
         int activeKeyId = isKey ? slotKeyIds[selectedSlot] : -1;
 
-        GameObject prefabToSpawn = activeItem.prefab3D;
-        if (isKey && activeKeyId >= 0 && keyCardPrefabs != null && activeKeyId < keyCardPrefabs.Length && keyCardPrefabs[activeKeyId] != null)
-        {
-            prefabToSpawn = keyCardPrefabs[activeKeyId];
-        }
+        GameObject prefabToSpawn = isKey ? ResolveKeyCardPrefab() : activeItem.prefab3D;
 
         if (prefabToSpawn != null)
         {
@@ -167,6 +185,8 @@ public class HotbarController : MonoBehaviour
                 currentHeldObject.transform.localRotation = Quaternion.Euler(defaultItemLocalEuler);
                 currentHeldObject.transform.localScale = defaultItemLocalScale;
             }
+
+            ApplyKeyNumberToObject(currentHeldObject, activeKeyId, isKey);
 
             foreach (Collider col in currentHeldObject.GetComponentsInChildren<Collider>(true))
                 col.enabled = false;
@@ -188,28 +208,23 @@ public class HotbarController : MonoBehaviour
             Image icon = itemIcons[i];
             if (icon == null) continue;
 
+            TMP_Text numText = (slotNumberTexts != null && i < slotNumberTexts.Length) ? slotNumberTexts[i] : null;
+
             bool hasItem = i < items.Length && items[i] != null && items[i].itemIcon != null;
             if (hasItem)
             {
                 icon.sprite = items[i].itemIcon;
                 icon.preserveAspect = true;
+                icon.color = Color.white;
                 icon.enabled = true;
 
                 int slotKey = slotKeyIds[i];
-                if (items[i] == key_item && slotKey >= 0 && keyCardColors != null && slotKey < keyCardColors.Length)
+                bool isKeySlot = (items[i] == key_item && slotKey >= 0);
+
+                if (numText != null)
                 {
-                    Color c = keyCardColors[slotKey];
-                    c.a = 1f;
-                    icon.color = c;
-                }
-                else
-                {
-                    Color c = icon.color;
-                    c.r = 1f;
-                    c.g = 1f;
-                    c.b = 1f;
-                    c.a = 1f;
-                    icon.color = c;
+                    numText.text = isKeySlot ? slotKey.ToString() : string.Empty;
+                    numText.gameObject.SetActive(isKeySlot);
                 }
             }
             else
@@ -217,6 +232,12 @@ public class HotbarController : MonoBehaviour
                 icon.sprite = null;
                 icon.color = Color.white;
                 icon.enabled = false;
+
+                if (numText != null)
+                {
+                    numText.text = string.Empty;
+                    numText.gameObject.SetActive(false);
+                }
             }
         }
     }
@@ -303,7 +324,6 @@ public class HotbarController : MonoBehaviour
         if (TryAddKeyCardToFreeSlot(newKey))
             return;
 
-        //Debug.Log("Inventory is full — auto-dropping key card " + newKey);
         SpawnDroppedWorldObject(key_item, newKey);
     }
 
@@ -316,7 +336,6 @@ public class HotbarController : MonoBehaviour
         {
             if (items[i] == item)
             {
-                //Debug.Log("You have " + item.itemName + " in your inventory already");
                 return false;
             }
         }
@@ -326,14 +345,12 @@ public class HotbarController : MonoBehaviour
         {
             items[freeSlot] = item;
             slotKeyIds[freeSlot] = -1;
-            //Debug.Log(item.itemName + " added");
             UpdateUI();
             if (freeSlot == selectedSlot)
                 UpdateHeldItem();
             return true;
         }
 
-        //Debug.Log("Inventory is full");
         return false;
     }
 
@@ -361,9 +378,9 @@ public class HotbarController : MonoBehaviour
     private void SpawnDroppedWorldObject(ItemData item, int cardKeyId)
     {
         GameObject prefabToSpawn = null;
-        if (cardKeyId >= 0 && keyCardPrefabs != null && cardKeyId < keyCardPrefabs.Length && keyCardPrefabs[cardKeyId] != null)
+        if (cardKeyId >= 0)
         {
-            prefabToSpawn = keyCardPrefabs[cardKeyId];
+            prefabToSpawn = ResolveKeyCardPrefab();
         }
         else if (item != null && item.prefab3D != null)
         {
@@ -390,14 +407,10 @@ public class HotbarController : MonoBehaviour
         Vector3 spawnPos = origin.position + flatForward * dropForwardOffset + Vector3.up * dropDownOffset;
         GameObject dropped = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
 
-        if (cardKeyId >= 0)
-        {
-            dropped.transform.localScale = Vector3.one * 0.15f;
-        }
-        else
-        {
-            dropped.transform.localScale = defaultItemLocalScale;
-        }
+        bool isKey = cardKeyId >= 0;
+        dropped.transform.localScale = isKey ? Vector3.one * 0.15f : defaultItemLocalScale;
+        ApplyKeyNumberToObject(dropped, cardKeyId, isKey);
+
         PickupItem oldPickup = dropped.GetComponentInChildren<PickupItem>(true);
         if (oldPickup != null)
             oldPickup.enabled = false;
@@ -406,10 +419,6 @@ public class HotbarController : MonoBehaviour
         if (pickup == null)
             pickup = dropped.AddComponent<DroppedItemPickup>();
 
-        Color? cardColor = null;
-        if (cardKeyId >= 0 && keyCardColors != null && cardKeyId < keyCardColors.Length)
-            cardColor = keyCardColors[cardKeyId];
-
-        pickup.InitializeDropped(item, cardKeyId, cardColor);
+        pickup.InitializeDropped(item, cardKeyId, null);
     }
 }
