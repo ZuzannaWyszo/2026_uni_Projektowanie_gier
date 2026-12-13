@@ -232,8 +232,8 @@ public class PauseExitPromptUI : MonoBehaviour
         if (lastSaveRealtime < 0f)
         {
             saveInfo = isPolish
-                ? "Ostatni zapis: brak zapisu w tej sesji."
-                : "Last save: no save in this session.";
+                ? "Nie będziesz mógł wrócić do tego zapisu"
+                : "You will not be able to return to this save.";
         }
         else
         {
@@ -241,14 +241,14 @@ public class PauseExitPromptUI : MonoBehaviour
             if (isPolish)
             {
                 saveInfo = minutes <= 0
-                    ? "Ostatni zapis: mniej niz minute temu."
-                    : $"Ostatni zapis: {minutes} min temu.";
+                    ? "Nie będziesz mógł wrócić do tego zapisu"
+                          : "You will not be able to return to this save.";
             }
             else
             {
                 saveInfo = minutes <= 0
-                    ? "Last save: less than a minute ago."
-                    : $"Last save: {minutes} min ago.";
+                    ? "Nie będziesz mógł wrócić do tego zapisu"
+                            : "You will not be able to return to this save.";
             }
         }
 
@@ -256,8 +256,7 @@ public class PauseExitPromptUI : MonoBehaviour
         {
             bodyText.text =
                 "<b>Czy na pewno chcesz wyjsc do menu?</b>\n" +
-                "<size=82%>Niezapisany postep od ostatniego punktu kontrolnego zostanie utracony.</size>\n\n" +
-                $"<color=#FFA500>{saveInfo}</color>\n\n" +
+                "<size=82%>Nie będziesz mógł wrócić do tego zapisu.</size>\n\n" +
                 "Nacisnij <b>[Y]</b> aby wyjsc lub <b>[N]</b> aby wrocic do gry.";
 
             if (yesButtonText != null) yesButtonText.text = "Tak [Y]";
@@ -267,8 +266,7 @@ public class PauseExitPromptUI : MonoBehaviour
         {
             bodyText.text =
                 "<b>Are you sure you want to exit to the menu?</b>\n" +
-                "<size=82%>Any unsaved progress since your last checkpoint will be lost.</size>\n\n" +
-                $"<color=#FFA500>{saveInfo}</color>\n\n" +
+                "<size=82%>You will not be able to return to this save.</size>\n\n" +
                 "Press <b>[Y]</b> to exit or <b>[N]</b> to return to the game.";
 
             if (yesButtonText != null) yesButtonText.text = "Yes [Y]";

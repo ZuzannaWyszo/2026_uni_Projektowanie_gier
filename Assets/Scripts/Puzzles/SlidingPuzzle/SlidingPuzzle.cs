@@ -45,15 +45,15 @@ private void ApplyDifficultySettings()
      switch (GameSessionConfig.Instance.currentDifficulty)
     {
         case GameDifficulty.Easy:
-        width = 5;
-        height = 5;
-        scrambleMoves = 6;
+        width = 4;
+        height = 4;
+        scrambleMoves = 150;
             break;
 
         case GameDifficulty.Normal:
   width = 6;
         height = 6;
-        scrambleMoves = 10;
+        scrambleMoves = 150;
             break;
 
         case GameDifficulty.Hard:

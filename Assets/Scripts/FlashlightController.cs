@@ -7,9 +7,15 @@ public class FlashlightController : MonoBehaviour
     public Light flashlightSpotlight;
     public bool isTurnedOn = true;
 
+    [Header("Proximity Flicker")]
+    public float baseFlickerInterval = 0.14f;
+    public float minFlickerInterval = 0.045f;
+    public bool accelerateNearEnemy = true;
+
     private HotbarController hotbar;
     private bool isHeldByPlayer;
     private bool isFlickering;
+    private float proximityCloseness;
     private Coroutine flickerRoutine;
 
     void Awake()
@@ -25,7 +31,7 @@ public class FlashlightController : MonoBehaviour
         if (!isHeldByPlayer)
         {
             isTurnedOn = false;
-            StopFlickerIfRunning();
+            StopFlicker();
             if (flashlightSpotlight != null)
                 flashlightSpotlight.enabled = false;
         }
@@ -52,7 +58,7 @@ public class FlashlightController : MonoBehaviour
 
         if (!isHeldByPlayer)
         {
-            StopFlickerIfRunning();
+            StopFlicker();
             if (flashlightSpotlight != null && flashlightSpotlight.enabled)
                 flashlightSpotlight.enabled = false;
             return;
@@ -63,36 +69,47 @@ public class FlashlightController : MonoBehaviour
             ToggleLight();
         }
 
-        if (flashlightSpotlight != null && !isFlickering)
+        if (!isTurnedOn || !isFlickering)
         {
-            flashlightSpotlight.enabled = isTurnedOn;
+            if (flashlightSpotlight != null)
+                flashlightSpotlight.enabled = isHeldByPlayer && isTurnedOn;
         }
     }
 
-    public void TriggerSpawnFlicker(float duration = 1.2f, float flickerInterval = 0.08f)
+    public void SetProximityFlicker(bool shouldFlicker, float closeness = 0f)
     {
+        proximityCloseness = Mathf.Clamp01(closeness);
         RefreshHeldState();
-        if (!isHeldByPlayer || flashlightSpotlight == null || !isTurnedOn)
-            return;
 
-        StopFlickerIfRunning();
-        flickerRoutine = StartCoroutine(FlickerCoroutine(duration, flickerInterval));
+        if (!shouldFlicker || !isHeldByPlayer || !isTurnedOn || flashlightSpotlight == null)
+        {
+            StopFlicker();
+            return;
+        }
+
+        if (!isFlickering)
+        {
+            flickerRoutine = StartCoroutine(ProximityFlickerLoop());
+        }
     }
 
-    private IEnumerator FlickerCoroutine(float duration, float flickerInterval)
+    private IEnumerator ProximityFlickerLoop()
     {
         isFlickering = true;
-        float elapsed = 0f;
-        bool state = false;
+        bool lightState = false;
 
-        while (elapsed < duration && isHeldByPlayer && isTurnedOn)
+        while (isHeldByPlayer && isTurnedOn && flashlightSpotlight != null)
         {
-            state = !state;
-            if (flashlightSpotlight != null)
-                flashlightSpotlight.enabled = state;
+            lightState = !lightState;
+            flashlightSpotlight.enabled = lightState;
 
-            yield return new WaitForSeconds(flickerInterval);
-            elapsed += flickerInterval;
+            float interval = baseFlickerInterval;
+            if (accelerateNearEnemy)
+            {
+                interval = Mathf.Lerp(baseFlickerInterval, minFlickerInterval, proximityCloseness);
+            }
+
+            yield return new WaitForSeconds(Mathf.Max(0.02f, interval));
         }
 
         isFlickering = false;
@@ -102,14 +119,18 @@ public class FlashlightController : MonoBehaviour
             flashlightSpotlight.enabled = isHeldByPlayer && isTurnedOn;
     }
 
-    private void StopFlickerIfRunning()
+    private void StopFlicker()
     {
         if (flickerRoutine != null)
         {
             StopCoroutine(flickerRoutine);
             flickerRoutine = null;
         }
+
         isFlickering = false;
+
+        if (flashlightSpotlight != null)
+            flashlightSpotlight.enabled = isHeldByPlayer && isTurnedOn;
     }
 
     private void RefreshHeldState()
@@ -144,9 +165,13 @@ public class FlashlightController : MonoBehaviour
     private void ToggleLight()
     {
         isTurnedOn = !isTurnedOn;
-        if (flashlightSpotlight != null && !isFlickering)
+        if (!isTurnedOn)
         {
-            flashlightSpotlight.enabled = isTurnedOn;
+            StopFlicker();
+        }
+        else if (flashlightSpotlight != null && !isFlickering)
+        {
+            flashlightSpotlight.enabled = true;
         }
     }
 }

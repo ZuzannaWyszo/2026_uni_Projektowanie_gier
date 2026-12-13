@@ -65,6 +65,18 @@ public class MainMenuController : MonoBehaviour
         ApplyDifficultyVisuals();
         RefreshAllLocalizedTexts();
     }
+
+    public void OnStartClicked()
+    {
+        if (noSaveMessageObject != null) noSaveMessageObject.SetActive(false);
+        if (mainButtonsPanel != null) mainButtonsPanel.SetActive(false);
+        if (difficultyPanel != null) difficultyPanel.SetActive(true);
+        if (optionsPanel != null) optionsPanel.SetActive(false);
+        if (controlPanel != null) controlPanel.SetActive(false);
+
+        ApplyDifficultyVisuals();
+        RefreshAllLocalizedTexts();
+    }
 public void ApplySavedFullscreen()
 {
     bool savedFullscreen = PlayerPrefs.GetInt("FullscreenEnabled", Screen.fullScreen ? 1 : 0) == 1;
@@ -85,20 +97,19 @@ public void SetFullscreen(bool isFullscreen)
 
 private void ApplyFullscreenState(bool isFullscreen)
 {
-    Screen.fullScreen = isFullscreen;
-    Screen.fullScreenMode = isFullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
-}
-    public void OnStartClicked()
-    {
-        if (noSaveMessageObject != null) noSaveMessageObject.SetActive(false);
-        if (mainButtonsPanel != null) mainButtonsPanel.SetActive(false);
-        if (difficultyPanel != null) difficultyPanel.SetActive(true);
-        if (optionsPanel != null) optionsPanel.SetActive(false);
-        if (controlPanel != null) controlPanel.SetActive(false);
+    FullScreenMode mode = isFullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
 
-        ApplyDifficultyVisuals();
-        RefreshAllLocalizedTexts();
+    if (isFullscreen)
+    {
+        Resolution res = Screen.currentResolution;
+        Screen.SetResolution(res.width, res.height, mode);
     }
+    else
+    {
+        Screen.fullScreenMode = mode;
+        Screen.fullScreen = false;
+    }
+}
 
     public void OnContinueClicked()
     {

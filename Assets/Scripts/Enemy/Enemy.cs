@@ -12,41 +12,41 @@ public class Enemy : MonoBehaviour
     }
 
     [System.Serializable]
-public struct EnemyDifficultyPreset
-{
-    public float timeBetweenHaunts;
-    public float hauntDuration;
-    public float moveSpeed;
-    public float minSpawnDistance;
-    public float maxSpawnDistance;
-}
+    public struct EnemyDifficultyPreset
+    {
+        public float timeBetweenHaunts;
+        public float hauntDuration;
+        public float moveSpeed;
+        public float minSpawnDistance;
+        public float maxSpawnDistance;
+    }
 
-[Header("Difficulty Presets")]
-public bool applyDifficultyFromConfig = true;
-public EnemyDifficultyPreset easyPreset = new EnemyDifficultyPreset
-{
-    timeBetweenHaunts = 30f,
-    hauntDuration = 20f,
-    moveSpeed = 20f,
-    minSpawnDistance = 12f,
-    maxSpawnDistance = 40f
-};
-public EnemyDifficultyPreset normalPreset = new EnemyDifficultyPreset
-{
-    timeBetweenHaunts = 20f,
-    hauntDuration = 30f,
-    moveSpeed = 30f,
-    minSpawnDistance = 10f,
-    maxSpawnDistance = 30f
-};
-public EnemyDifficultyPreset hardPreset = new EnemyDifficultyPreset
-{
-    timeBetweenHaunts = 15,
-    hauntDuration = 40f,
-    moveSpeed = 45f,
-    minSpawnDistance = 10f,
-    maxSpawnDistance = 20f
-};
+    [Header("Difficulty Presets")]
+    public bool applyDifficultyFromConfig = true;
+    public EnemyDifficultyPreset easyPreset = new EnemyDifficultyPreset
+    {
+        timeBetweenHaunts = 30f,
+        hauntDuration = 20f,
+        moveSpeed = 20f,
+        minSpawnDistance = 12f,
+        maxSpawnDistance = 40f
+    };
+    public EnemyDifficultyPreset normalPreset = new EnemyDifficultyPreset
+    {
+        timeBetweenHaunts = 20f,
+        hauntDuration = 30f,
+        moveSpeed = 30f,
+        minSpawnDistance = 10f,
+        maxSpawnDistance = 30f
+    };
+    public EnemyDifficultyPreset hardPreset = new EnemyDifficultyPreset
+    {
+        timeBetweenHaunts = 15f,
+        hauntDuration = 40f,
+        moveSpeed = 45f,
+        minSpawnDistance = 10f,
+        maxSpawnDistance = 20f
+    };
 
     [Header("Movement and Attack")]
     public float moveSpeed = 6.5f;
@@ -78,10 +78,9 @@ public EnemyDifficultyPreset hardPreset = new EnemyDifficultyPreset
     public float doorCheckDistance = 1.6f;
     public LayerMask doorLayerMask = ~0;
 
-    [Header("Flashlight Flicker on Spawn")]
-    public bool flickerFlashlightOnSpawn = true;
-    public float spawnFlickerDuration = 1.2f;
-    public float spawnFlickerInterval = 0.08f;
+    [Header("Flashlight Proximity Flicker")]
+    public bool flickerWhenNearPlayer = true;
+    public float proximityFlickerDistance = 12f;
 
     private Transform player;
     private Camera playerCamera;
@@ -97,6 +96,30 @@ public EnemyDifficultyPreset hardPreset = new EnemyDifficultyPreset
     void Awake()
     {
         controller = GetComponent<CharacterController>();
+    }
+
+    public void ResetForPlayerDeath()
+    {
+        StopAllCoroutines();
+        notLookingTimer = 0f;
+        verticalVelocity = 0f;
+
+        FlashlightController flashlight = GetFlashlightController();
+        if (flashlight != null)
+            flashlight.SetProximityFlicker(false, 0f);
+
+        if (enableHauntCycle)
+        {
+            SetEnemyVisible(false);
+            SetState(HauntState.Cooldown);
+            stateTimer = timeBetweenHaunts;
+        }
+        else
+        {
+            SetEnemyVisible(true);
+            SetState(HauntState.Hunting);
+            stateTimer = hauntDuration;
+        }
     }
 
     void Start()
@@ -120,29 +143,32 @@ public EnemyDifficultyPreset hardPreset = new EnemyDifficultyPreset
 
         if (blinkSystem == null)
             blinkSystem = FindFirstObjectByType<BlinkSystem>();
-ApplyDifficultyPreset();
+
+        ApplyDifficultyPreset();
         currentState = enableHauntCycle ? HauntState.WaitingForExit : HauntState.Hunting;
         stateTimer = timeBetweenHaunts;
         SetEnemyVisible(!enableHauntCycle);
     }
-private void ApplyDifficultyPreset()
-{
-    if (!applyDifficultyFromConfig || GameSessionConfig.Instance == null)
-        return;
 
-    EnemyDifficultyPreset preset = GameSessionConfig.Instance.currentDifficulty switch
+    private void ApplyDifficultyPreset()
     {
-        GameDifficulty.Easy => easyPreset,
-        GameDifficulty.Hard => hardPreset,
-        _ => normalPreset
-    };
+        if (!applyDifficultyFromConfig || GameSessionConfig.Instance == null)
+            return;
 
-    timeBetweenHaunts = preset.timeBetweenHaunts;
-    hauntDuration = preset.hauntDuration;
-    moveSpeed = preset.moveSpeed;
-    minSpawnDistance = preset.minSpawnDistance;
-    maxSpawnDistance = preset.maxSpawnDistance;
-}
+        EnemyDifficultyPreset preset = GameSessionConfig.Instance.currentDifficulty switch
+        {
+            GameDifficulty.Easy => easyPreset,
+            GameDifficulty.Hard => hardPreset,
+            _ => normalPreset
+        };
+
+        timeBetweenHaunts = preset.timeBetweenHaunts;
+        hauntDuration = preset.hauntDuration;
+        moveSpeed = preset.moveSpeed;
+        minSpawnDistance = preset.minSpawnDistance;
+        maxSpawnDistance = preset.maxSpawnDistance;
+    }
+
     void SetState(HauntState nextState)
     {
         currentState = nextState;
@@ -214,23 +240,46 @@ private void ApplyDifficultyPreset()
         return true;
     }
 
-    private void TriggerSpawnFlashlightFlicker()
+    private FlashlightController GetFlashlightController()
     {
-        if (!flickerFlashlightOnSpawn) return;
-
-        FlashlightController flashlight = null;
-
         if (hotbarController == null)
             hotbarController = FindFirstObjectByType<HotbarController>();
 
         if (hotbarController != null && hotbarController.itemHolder != null)
-            flashlight = hotbarController.itemHolder.GetComponentInChildren<FlashlightController>(true);
+        {
+            FlashlightController inHolder = hotbarController.itemHolder.GetComponentInChildren<FlashlightController>(true);
+            if (inHolder != null) return inHolder;
+        }
 
-        if (flashlight == null)
-            flashlight = FindFirstObjectByType<FlashlightController>();
+        return FindFirstObjectByType<FlashlightController>();
+    }
 
-        if (flashlight != null)
-            flashlight.TriggerSpawnFlicker(spawnFlickerDuration, spawnFlickerInterval);
+    private void UpdateProximityFlashlightFlicker()
+    {
+        FlashlightController flashlight = GetFlashlightController();
+        if (flashlight == null) return;
+
+        bool enemyActiveAndVisible = !enableHauntCycle || currentState == HauntState.Hunting;
+        if (enableHauntCycle)
+        {
+            Renderer r = GetComponentInChildren<Renderer>(true);
+            if (r != null && !r.enabled)
+                enemyActiveAndVisible = false;
+        }
+
+        if (!flickerWhenNearPlayer || !enemyActiveAndVisible || player == null)
+        {
+            flashlight.SetProximityFlicker(false, 0f);
+            return;
+        }
+
+        float dist = Vector3.Distance(transform.position, player.position);
+        bool shouldFlicker = dist <= proximityFlickerDistance;
+        float closeness = shouldFlicker
+            ? 1f - Mathf.Clamp01(dist / Mathf.Max(0.01f, proximityFlickerDistance))
+            : 0f;
+
+        flashlight.SetProximityFlicker(shouldFlicker, closeness);
     }
 
     private void CheckAndOpenDoorAhead()
@@ -251,6 +300,12 @@ private void ApplyDifficultyPreset()
         if (player == null) return;
         if (playerCamera == null) playerCamera = Camera.main;
 
+        if (playerHealth != null && playerHealth.IsDead)
+        {
+            UpdateProximityFlashlightFlicker();
+            return;
+        }
+
         if (enableHauntCycle)
         {
             if (currentState == HauntState.WaitingForExit)
@@ -265,6 +320,7 @@ private void ApplyDifficultyPreset()
                     SetState(HauntState.Cooldown);
                     stateTimer = timeBetweenHaunts;
                 }
+                UpdateProximityFlashlightFlicker();
                 return;
             }
 
@@ -279,13 +335,13 @@ private void ApplyDifficultyPreset()
                         SetEnemyVisible(true);
                         SetState(HauntState.Hunting);
                         stateTimer = hauntDuration;
-                        TriggerSpawnFlashlightFlicker();
                     }
                     else
                     {
                         stateTimer = 1.5f;
                     }
                 }
+                UpdateProximityFlashlightFlicker();
                 return;
             }
 
@@ -298,10 +354,13 @@ private void ApplyDifficultyPreset()
                     SetState(HauntState.Cooldown);
                     stateTimer = timeBetweenHaunts;
                     notLookingTimer = 0f;
+                    UpdateProximityFlashlightFlicker();
                     return;
                 }
             }
         }
+
+        UpdateProximityFlashlightFlicker();
 
         if (controller == null || !controller.enabled) return;
 

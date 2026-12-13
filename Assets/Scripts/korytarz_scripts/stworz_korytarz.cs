@@ -615,7 +615,7 @@ ApplyDifficultyCheckpoints();
         {
             if (p._key == puzzle_key)
             {
-                Debug.Log("Dodajemy ten pokoj do pokoi skonczonych ale nie zapisanych!");
+              //  Debug.Log("Dodajemy ten pokoj do pokoi skonczonych ale nie zapisanych!");
                 pokoje_nieZapisane.Add(p);
             }
         }

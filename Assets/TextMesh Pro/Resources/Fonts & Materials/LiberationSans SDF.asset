@@ -29,7 +29,7 @@ Material:
     - _BumpFace: 0.5
     - _BumpOutline: 0.5
     - _FaceDilate: 0.24
-    - _OutlineWidth: 0
+    - _OutlineWidth: 0.229
     - _ScaleRatioB: 0.51525
     - _ScaleRatioC: 0.51525
     - _UnderlayDilate: 0.52
@@ -38,6 +38,7 @@ Material:
     - _UnderlaySoftness: 0
     m_Colors:
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
     - _UnderlayColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
