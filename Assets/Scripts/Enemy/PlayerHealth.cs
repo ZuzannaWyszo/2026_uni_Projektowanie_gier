@@ -36,7 +36,17 @@ public class PlayerHealth : MonoBehaviour
 
 
 
+void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
 
+        if (starterInputs != null)
+        {
+            starterInputs.cursorInputForLook = true;
+            starterInputs.cursorLocked = true;
+        }
+    }
     void Update()
     {
   

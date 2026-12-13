@@ -15,6 +15,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject optionsPanel;
     public GameObject controlPanel;
     public GameObject noSaveMessageObject;
+    public Toggle fullscreenToggle;
 
     [Header("Poziom trudności (liczba pokoi)")]
     public int easyRooms = 7;
@@ -60,10 +61,33 @@ public class MainMenuController : MonoBehaviour
 
         ShowMainPanel();
         SetupLanguageUI();
+        ApplySavedFullscreen();
         ApplyDifficultyVisuals();
         RefreshAllLocalizedTexts();
     }
+public void ApplySavedFullscreen()
+{
+    bool savedFullscreen = PlayerPrefs.GetInt("FullscreenEnabled", Screen.fullScreen ? 1 : 0) == 1;
+    ApplyFullscreenState(savedFullscreen);
 
+    if (fullscreenToggle != null)
+    {
+        fullscreenToggle.SetIsOnWithoutNotify(savedFullscreen);
+    }
+}
+
+public void SetFullscreen(bool isFullscreen)
+{
+    ApplyFullscreenState(isFullscreen);
+    PlayerPrefs.SetInt("FullscreenEnabled", isFullscreen ? 1 : 0);
+    PlayerPrefs.Save();
+}
+
+private void ApplyFullscreenState(bool isFullscreen)
+{
+    Screen.fullScreen = isFullscreen;
+    Screen.fullScreenMode = isFullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+}
     public void OnStartClicked()
     {
         if (noSaveMessageObject != null) noSaveMessageObject.SetActive(false);

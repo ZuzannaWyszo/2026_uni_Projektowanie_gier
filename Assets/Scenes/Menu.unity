@@ -3423,7 +3423,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1481890157}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
-        m_MethodName: OnFullscreenChanged
+        m_MethodName: SetFullscreen
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5287,6 +5287,7 @@ MonoBehaviour:
   optionsPanel: {fileID: 2035135688}
   controlPanel: {fileID: 2041672995}
   noSaveMessageObject: {fileID: 392574001}
+  fullscreenToggle: {fileID: 0}
   easyRooms: 7
   normalRooms: 11
   hardRooms: 20
