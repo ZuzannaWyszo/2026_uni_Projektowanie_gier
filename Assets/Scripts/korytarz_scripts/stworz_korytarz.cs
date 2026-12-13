@@ -28,6 +28,9 @@ public class korytarzInstantiate : MonoBehaviour
     private Dictionary<int, Vector3> checkPoints = new Dictionary<int, Vector3>();
     private Vector3 current_checkpoint;
     public int ile_checkpoints = 2;
+    public int easyCheckpoints = 1;
+public int normalCheckpoints = 2;
+public int hardCheckpoints = 4;
     public _pokoj final_room;
 
     public GameObject enemy;
@@ -47,10 +50,23 @@ public class korytarzInstantiate : MonoBehaviour
         {
             ile_checkpoints = 2;
         }
-
+ApplyDifficultyCheckpoints();
         stworz_korytarz_z_graf();
         gameFinished = false;
     }
+
+    private void ApplyDifficultyCheckpoints()
+{
+    if (GameSessionConfig.Instance == null)
+        return;
+
+    ile_checkpoints = GameSessionConfig.Instance.currentDifficulty switch
+    {
+        GameDifficulty.Easy => easyCheckpoints,
+        GameDifficulty.Hard => hardCheckpoints,
+        _ => normalCheckpoints
+    };
+}
 
     public void new_checkpoint(Vector3 pos)
     {
@@ -609,9 +625,9 @@ public class korytarzInstantiate : MonoBehaviour
     {
         foreach (_pokoj p in pokoje_nieZapisane)
         {
-            Debug.Log("instancja istnieje w liscie. usuwamy istniejacy pokoj");
+           // Debug.Log("instancja istnieje w liscie. usuwamy istniejacy pokoj");
             Destroy(p.instancja_p);
-            Debug.Log("stawiamy go na nowo");
+          //  Debug.Log("stawiamy go na nowo");
             set_room(p);
         }
         pokoje_nieZapisane.Clear();

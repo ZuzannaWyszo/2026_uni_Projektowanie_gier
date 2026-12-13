@@ -57,8 +57,8 @@ public class RaycastController : MonoBehaviour
                     //Debug.Log("Admin view!");
                     if (AdminCamera)
                     {
-                        AdminCamera.Priority = 20;
-                        AdminView = true;
+                       // AdminCamera.Priority = 20;
+                       // AdminView = true;
                         //if (adminUi) { adminUi.change_admin_text(false); }
                         
                     }
@@ -75,7 +75,7 @@ public class RaycastController : MonoBehaviour
 
                         if (hit.collider.gameObject.CompareTag("door_btn") || hit.collider.gameObject.CompareTag("door"))
                         {
-                            Debug.Log("hit door");
+                           // Debug.Log("hit door");
                             door_data door = hit.collider.gameObject.GetComponentInParent<door_data>();
                             
                             if (door != null)
@@ -112,7 +112,7 @@ public class RaycastController : MonoBehaviour
 
                             if (health_script)
                             {
-                                Debug.Log("hit saver");
+                                //Debug.Log("hit saver");
                                 health_script.save_data(hit.collider.transform.position);
                                 Destroy(hit.collider.gameObject);
                             }

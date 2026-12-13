@@ -23,7 +23,7 @@ public abstract class BasePuzzle : MonoBehaviour
         if (key != -1)
         {
             GiveKeyReward();
-            Debug.Log("🎉 Zagadka rozwiązana!, otrzymujesz klucz " + key);
+         //   Debug.Log("🎉 Zagadka rozwiązana!, otrzymujesz klucz " + key);
         }
         onPuzzleSolvedEvent?.Invoke(); // Metoda do nadpisania jesli nagroda nie jest klucz
     }
@@ -40,7 +40,7 @@ public abstract class BasePuzzle : MonoBehaviour
         {
             if (inventory.key < key)
             {
-                Debug.Log("setting key!");
+           //     Debug.Log("setting key!");
                 inventory.set_key(key);
             }
         }
@@ -57,7 +57,7 @@ public abstract class BasePuzzle : MonoBehaviour
             if (korytarz.final_room != null && key == korytarz.final_room._key) // gdy pokoj jest ostatni
             {
                 korytarz.finish_procedure();
-                Debug.Log("You've finished the game!<3");
+             //   Debug.Log("You've finished the game!<3");
             }
         }
     }

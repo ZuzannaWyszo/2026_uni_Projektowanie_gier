@@ -71,7 +71,7 @@ public class WorldItemSpawner : MonoBehaviour
 
             if (entry.spawnInStartRoom)
             {
-                Debug.Log("spawning in start room");
+               // Debug.Log("spawning in start room");
                 Vector3 pos = startPlayerPos + entry.localOffset;
                 GameObject obj = Instantiate(entry.pickupPrefab, pos, Quaternion.identity);
                 

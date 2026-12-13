@@ -39,17 +39,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Update()
     {
-        // Tymczasowo
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            TakeDamage(100);
-        }
-        //tymczasowe 
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            save_data(korytarz.get_checkpoint());
-        }
-        
+  
     }
 
 
@@ -141,7 +131,7 @@ public void Heal(int amount)
             korytarz.ustaw_gracz(korytarz.get_checkpoint());
         }
         else { Debug.Log("Nie widze skryptu korytarza"); }
-        Debug.Log("this is the remembered health whcich has now reset: " + remembered_health);
+        //Debug.Log("this is the remembered health whcich has now reset: " + remembered_health);
 
 
         if (inventory != null)
@@ -169,7 +159,9 @@ public void Heal(int amount)
         remembered_health = currentHealth;
         korytarz.save_rooms();
         korytarz.new_checkpoint(pos);
-        Debug.Log("saving data");
+        //Debug.Log("saving data");
+        SaveTVHoverIcon.ShowSavingSpinnerAny(1.2f);
+        PauseExitPromptUI.NotifyGameSaved();
         saved_key_lvl=inventory.key;
         
 
