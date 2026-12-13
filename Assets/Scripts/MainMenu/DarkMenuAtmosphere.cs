@@ -27,22 +27,8 @@ public class DarkMenuAtmosphere : MonoBehaviour
     public Vector2 eyeScaleRange = new Vector2(0.75f, 1.35f);
     public bool useFullScreenArea = true;
 
-    [Header("Postać")]
-    public RectTransform shadowFigure;
-    public float figureMoveSpeed = 45f;
-    public float figureSwayAmount = 8f;
-    public float figureSwaySpeed = 1.6f;
-    public float figureMinAlpha = 0.25f;
-    public float figureMaxAlpha = 0.65f;
-    public Vector2 figurePauseInterval = new Vector2(2f, 5f);
-
     private readonly List<GameObject> activeEyes = new List<GameObject>();
     private float spawnTimer = 0.1f;
-
-    private int moveDirection = 1;
-    private float figureBaseY;
-    private CanvasGroup figureCanvasGroup;
-    private Image figureImage;
 
     void Start()
     {
@@ -50,35 +36,6 @@ public class DarkMenuAtmosphere : MonoBehaviour
         {
             backgroundPanel.color = backgroundColor;
         }
-
-        SetupShadowFigure();
-    }
-
-    private void SetupShadowFigure()
-    {
-        if (shadowFigure == null)
-            return;
-
-        shadowFigure.gameObject.SetActive(true);
-        figureBaseY = shadowFigure.anchoredPosition.y;
-
-        figureCanvasGroup = shadowFigure.GetComponent<CanvasGroup>();
-        if (figureCanvasGroup == null)
-            figureCanvasGroup = shadowFigure.gameObject.AddComponent<CanvasGroup>();
-
-        figureCanvasGroup.alpha = figureMaxAlpha;
-        figureCanvasGroup.blocksRaycasts = false;
-
-        figureImage = shadowFigure.GetComponent<Image>();
-        if (figureImage != null)
-        {
-            figureImage.raycastTarget = false;
-            Color c = figureImage.color;
-            c.a = 1f;
-            figureImage.color = c;
-        }
-
-        StartCoroutine(AnimateShadowFigureRoutine());
     }
 
     void Update()
@@ -200,52 +157,5 @@ public class DarkMenuAtmosphere : MonoBehaviour
         }
 
         Destroy(eyeObj);
-    }
-
-    private IEnumerator AnimateShadowFigureRoutine()
-    {
-        while (shadowFigure != null)
-        {
-            Rect area = GetSpawnAreaRect();
-            float halfWidth = Mathf.Max(150f, area.width * 0.45f);
-
-            bool fromLeft = Random.value > 0.5f;
-            moveDirection = fromLeft ? 1 : -1;
-
-            float startX = fromLeft ? -halfWidth : halfWidth;
-            float endX = fromLeft ? halfWidth : -halfWidth;
-
-            Vector3 scale = shadowFigure.localScale;
-            scale.x = Mathf.Abs(scale.x) * (fromLeft ? 1f : -1f);
-            shadowFigure.localScale = scale;
-
-            shadowFigure.anchoredPosition = new Vector2(startX, figureBaseY);
-
-            while ((fromLeft && shadowFigure.anchoredPosition.x < endX) ||
-                   (!fromLeft && shadowFigure.anchoredPosition.x > endX))
-            {
-                Vector2 pos = shadowFigure.anchoredPosition;
-                pos.x += moveDirection * figureMoveSpeed * Time.unscaledDeltaTime;
-                pos.y = figureBaseY + Mathf.Sin(Time.unscaledTime * figureSwaySpeed) * figureSwayAmount;
-                shadowFigure.anchoredPosition = pos;
-
-                if (figureCanvasGroup != null)
-                {
-                    float pulse = (Mathf.Sin(Time.unscaledTime * 1.2f) + 1f) * 0.5f;
-                    figureCanvasGroup.alpha = Mathf.Lerp(figureMinAlpha, figureMaxAlpha, pulse);
-                }
-
-                yield return null;
-            }
-
-            if (figureCanvasGroup != null)
-                figureCanvasGroup.alpha = 0f;
-
-            float wait = Random.Range(
-                Mathf.Min(figurePauseInterval.x, figurePauseInterval.y),
-                Mathf.Max(figurePauseInterval.x, figurePauseInterval.y)
-            );
-            yield return new WaitForSecondsRealtime(wait);
-        }
     }
 }

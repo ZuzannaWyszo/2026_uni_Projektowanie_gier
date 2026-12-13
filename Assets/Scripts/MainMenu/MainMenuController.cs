@@ -36,6 +36,13 @@ public class MainMenuController : MonoBehaviour
 
     private int currentDifficultyIndex = 1;
 
+    void Awake()
+    {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     void Start()
     {
         if (GameSessionConfig.Instance == null)
