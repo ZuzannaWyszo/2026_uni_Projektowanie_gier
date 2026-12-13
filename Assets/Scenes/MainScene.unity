@@ -2560,6 +2560,7 @@ MonoBehaviour:
   remembered_health: 0
   inventory: {fileID: 0}
   itemspawner: {fileID: 1351024417}
+  saved_key_lvl: -1
 --- !u!114 &973405400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3027,7 +3028,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::main
   k_bez_drzwi: {fileID: 1171072309350103000, guid: 158718e8d381e6e408471d9b4812045e, type: 3}
   k_z_drzwi: {fileID: 2948033646459394453, guid: 309082fdf3838b24097b82e7f1e06338, type: 3}
-  liczba_pokoi: 2
+  liczba_pokoi: 3
   p1: {fileID: 1171072309350103000, guid: fe26203636b98344598ffdcf2fa5a65b, type: 3}
   itemSpawner: {fileID: 1351024417}
   Poz_start: {x: 0, y: 0, z: 0}
@@ -3078,10 +3079,10 @@ MonoBehaviour:
     count: 1
     localOffset: {x: 2, y: -2, z: 2}
   - label: saver
-    pickupPrefab: {fileID: 264484196418918893, guid: 421c9656fbc3a5a47a889ca69cb50553, type: 3}
+    pickupPrefab: {fileID: 45899423279290469, guid: 9b57aaf3469c30c44bf257f97f8ab09a, type: 3}
     spawnInStartRoom: 0
     count: 2
-    localOffset: {x: 0, y: 0, z: 0}
+    localOffset: {x: 0, y: -1, z: 0}
   spawnPointTag: item_spawn
 --- !u!1 &1372518349
 GameObject:
