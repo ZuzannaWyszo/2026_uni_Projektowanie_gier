@@ -31,7 +31,7 @@ public class PlayerHealth : MonoBehaviour
     public HotbarController inventory;
     private ItemData[] saved_items = new ItemData[5];
     public WorldItemSpawner itemspawner;
-   
+    public int saved_key_lvl=-1;
 
 
 
@@ -147,6 +147,7 @@ public void Heal(int amount)
         if (inventory != null)
         {
             inventory.items= (ItemData[])saved_items.Clone();
+            inventory.key = saved_key_lvl;
             
             inventory.UpdateUI();
             inventory.UpdateHeldItem();
@@ -169,6 +170,7 @@ public void Heal(int amount)
         korytarz.save_rooms();
         korytarz.new_checkpoint(pos);
         Debug.Log("saving data");
+        saved_key_lvl=inventory.key;
         
 
         if (inventory != null)

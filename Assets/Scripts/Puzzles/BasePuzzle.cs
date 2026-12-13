@@ -40,6 +40,7 @@ public abstract class BasePuzzle : MonoBehaviour
         {
             if (inventory.key < key)
             {
+                Debug.Log("setting key!");
                 inventory.set_key(key);
             }
         }

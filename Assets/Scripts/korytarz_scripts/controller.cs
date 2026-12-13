@@ -16,6 +16,8 @@ public class RaycastController : MonoBehaviour
     public CinemachineCamera AdminCamera;
     private korytarzInstantiate korytarz_script;
     public float interactDistance = 1.5f;
+    public PlayerHealth health_script;
+
 
     private bool AdminView = false;
     void Start()
@@ -73,7 +75,7 @@ public class RaycastController : MonoBehaviour
 
                         if (hit.collider.gameObject.CompareTag("door_btn") || hit.collider.gameObject.CompareTag("door"))
                         {
-                           // Debug.Log("hit door");
+                            Debug.Log("hit door");
                             door_data door = hit.collider.gameObject.GetComponentInParent<door_data>();
                             
                             if (door != null)
@@ -103,6 +105,20 @@ public class RaycastController : MonoBehaviour
                             else
                             {
                                 Debug.Log("button not found");
+                            }
+                        }
+                        else if (hit.collider.gameObject.CompareTag("saver"))
+                        {
+
+                            if (health_script)
+                            {
+                                Debug.Log("hit saver");
+                                health_script.save_data(hit.collider.transform.position);
+                                Destroy(hit.collider.gameObject);
+                            }
+                            else
+                            {
+                                Debug.Log("no health script assigned in inspector");
                             }
                         }
                     }

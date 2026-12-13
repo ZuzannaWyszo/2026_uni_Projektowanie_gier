@@ -3057,6 +3057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Raycastdoor
   AdminCamera: {fileID: 642165192}
   interactDistance: 3
+  health_script: {fileID: 973405393}
 --- !u!114 &1351024417
 MonoBehaviour:
   m_ObjectHideFlags: 0
