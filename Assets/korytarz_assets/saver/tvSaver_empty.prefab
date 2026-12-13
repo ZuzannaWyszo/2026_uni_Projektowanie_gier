@@ -103,10 +103,41 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7756622552503002125, guid: 1d992f4d059589c4bbbc0f9e62d885df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1535164157824505170}
   m_SourcePrefab: {fileID: 100100000, guid: 1d992f4d059589c4bbbc0f9e62d885df, type: 3}
 --- !u!4 &2408267668253691340 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6984766027159174839, guid: 1d992f4d059589c4bbbc0f9e62d885df, type: 3}
   m_PrefabInstance: {fileID: 4721246986284053371}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3035481140818450294 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7756622552503002125, guid: 1d992f4d059589c4bbbc0f9e62d885df, type: 3}
+  m_PrefabInstance: {fileID: 4721246986284053371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1535164157824505170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3035481140818450294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb2fdd597c0a6d7498ca8362f2855de9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveTVHoverIcon
+  hoverRange: 5
+  saveIconUI: {fileID: 0}
+  preferredSaveIconName: SaveIcon
+  preferredCanvasName: UI_Canvas_StarterAssetsInputs
+  autoGenerateSpinnerInTopRight: 1
+  topRightOffset: {x: -56, y: -56}
+  spinnerSize: 84
+  spinnerSpeed: 360
+  spinnerColor: {r: 1, g: 0.55, b: 0, a: 1}
+  savingDisplayDuration: 1.2
+  triggerSpinnerOnSaveKeys: 1
